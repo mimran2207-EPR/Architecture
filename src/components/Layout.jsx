@@ -20,6 +20,7 @@ export function SiteHeader() {
           <a href={routes.home}>כל הנושאים</a>
           <a href={routes.glossary}>מילון</a>
           <a href={routes.people}>המומחים</a>
+          <a href={routes.iyur}>איור</a>
           <a href={routes.explore}>הדמיה 3D</a>
           <a href={routes.film}>סרטון Login</a>
           <a href={routes.journey}>סרטון המסע</a>

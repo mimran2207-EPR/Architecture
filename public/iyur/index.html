@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ליבת הזהות · טכנולוגיה בגובה העיניים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;600;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+/* PLAN (mimran-design) · void #01040b, ink #f2f7ff, muted #8ea7c8, cyan #5ee7ff, gold #f2a54a · Heebo + JetBrains Mono · full-bleed 3D stage, editorial type on the start side, a part panel on the end side · principle: one real object, lit like a product shot */
+:root{color-scheme:dark;--ink:#f2f7ff;--muted:#8ea7c8;--cyan:#5ee7ff;--gold:#f2a54a;--mono:'JetBrains Mono',ui-monospace,Consolas,monospace;--ease:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#01040b;color:var(--ink);font:300 16px/1.7 Heebo,system-ui,Arial,sans-serif;overflow:hidden}
+canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
+.ui{position:fixed;inset:0;pointer-events:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;padding:clamp(18px,4vw,56px)}
+.copy{grid-column:1;grid-row:2;align-self:end;max-width:520px;opacity:0;transform:translateY(12px);transition:opacity 1.2s var(--ease) .9s,transform 1.2s var(--ease) .9s}
+.ready .copy{opacity:1;transform:none}
+.kicker{font:600 12px var(--mono);color:var(--gold);direction:ltr;text-align:end;margin:0 0 10px;letter-spacing:.08em}
+h1{font-size:clamp(34px,5.4vw,72px);line-height:1.02;font-weight:800;margin:0 0 14px;text-wrap:balance;text-shadow:0 0 40px #5ee7ff30}
+.copy p{color:var(--muted);font-size:clamp(15px,1.3vw,18px);margin:0 0 20px;max-width:46ch}
+.cta{pointer-events:auto;display:inline-flex;align-items:center;gap:12px;height:52px;padding-inline:22px 7px;border-radius:999px;border:1px solid #ffffff26;background:#04102acc;color:var(--ink);font:500 15px Heebo,sans-serif;cursor:pointer;backdrop-filter:blur(10px);transition:transform .14s var(--ease),border-color .2s}
+.cta .ic{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#f2a54a2e;color:var(--gold);transition:transform .2s var(--ease)}
+.cta svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.cta:active{transform:scale(.97)}
+.cta:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.cta:hover{border-color:#ffffff4d}.cta:hover .ic{transform:translate(-3px,-2px) scale(1.05)}}
+.panel{grid-column:1;grid-row:1;justify-self:start;align-self:start;margin-top:28px;width:min(360px,100%);pointer-events:none;padding:6px;border-radius:24px;background:linear-gradient(180deg,#ffffff12,#ffffff04);box-shadow:0 0 0 1px #ffffff14;opacity:0;transform:translateX(-14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.panel.on{opacity:1;transform:none;pointer-events:auto}
+.chips{pointer-events:auto;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.chips button{font:500 13px Heebo,sans-serif;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid #ffffff22;background:#04102acc;color:var(--ink);cursor:pointer;transition:transform .14s var(--ease),border-color .2s}
+.chips button b{font:600 10.5px var(--mono);color:var(--gold);margin-inline-end:6px}
+.chips button[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 16px -6px var(--gold)}
+.chips button:active{transform:scale(.97)}
+.chips button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.panel .core{border-radius:18px;background:linear-gradient(180deg,#081c43f0,#040f27f0);box-shadow:inset 0 1px 1px #ffffff1f;padding:18px 20px}
+.panel .lv{font:600 11px var(--mono);color:var(--gold);direction:ltr;text-align:end}
+.panel h2{margin:4px 0 2px;font-size:22px;font-weight:600}
+.panel h2 small{display:block;font:600 12.5px var(--mono);color:var(--cyan);margin-top:2px;direction:ltr;text-align:end}
+.panel p{margin:8px 0 0;color:#c4d3ec;font-size:14.5px}
+.lb{position:fixed;transform:translate(-50%,-50%);pointer-events:none;font:500 12.5px Heebo,sans-serif;white-space:nowrap;padding:3px 10px;border-radius:999px;background:#020a1ccc;border:1px solid #5ee7ff44;color:#e9f5ff;opacity:0;transition:opacity .3s}
+.lb b{color:var(--gold);font:600 11px var(--mono);margin-inline-end:6px}
+.lb.on{border-color:var(--gold);box-shadow:0 0 18px -6px var(--gold)}
+.lb.tile{transform:translate(-50%,-100%);border-radius:6px;padding:3px 9px;text-align:start;border-color:#5ee7ff55}
+.lb.tile small,.lb.sub small{display:block;font:600 9.5px var(--mono);color:var(--cyan)}
+.lb.tile b{font:600 10px var(--mono);color:var(--gold)}
+.lb.sub{border-radius:6px;padding:4px 10px;text-align:start;border-color:#ffc98a88;background:#0a0a14e6;max-width:220px;white-space:normal}
+.lb.sub.on{border-color:var(--gold);box-shadow:0 0 18px -6px var(--gold)}
+#plabels{position:fixed;inset:0;pointer-events:none}.lockopen #plabels .lb.tile,.lockopen #plabels .lb.sub{pointer-events:auto;cursor:pointer}@media(hover:hover){.lockopen #plabels .lb.tile:hover,.lockopen #plabels .lb.sub:hover{border-color:#ffc98a;background:#0a1a3acc}}
+.lockcta{margin-inline-end:8px}
+.chips[hidden]{display:none}
+@media(max-width:760px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.chips li{flex:none}.lockopen .copy p,.lockopen .kicker{display:none}.lockopen .copy h1{font-size:24px}.lb.tile small{display:none}.lb.tile{font-size:10.5px;padding:2px 6px}}
+.lb.part{border-radius:6px;border-color:#5ee7ff66;background:#020a1ce6;padding:4px 10px;text-align:start}
+.lb.part small{display:block;font:600 10px var(--mono);color:var(--cyan)}
+.lb.part::before{content:"";position:absolute;top:50%;width:26px;height:1px;background:#5ee7ff88;inset-inline-end:100%}
+.lb.part.l::before{inset-inline-end:auto;inset-inline-start:100%}
+.hint{position:fixed;inset-inline-start:clamp(18px,4vw,56px);top:clamp(18px,3vw,34px);font:500 12px var(--mono);color:#8ea7c8;direction:ltr;opacity:.8}
+.load{position:fixed;inset:0;display:grid;place-items:center;font:600 12px var(--mono);color:var(--cyan);letter-spacing:.3em;transition:opacity .8s}
+.ready .load{opacity:0;pointer-events:none}
+@media(max-height:820px) and (min-width:761px){.copy h1{font-size:clamp(30px,4.2vw,48px);margin-block:4px 8px}.copy p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;margin-block:0 10px}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-bottom:10px;padding-block:2px}.chips li{flex:none}.cta{height:46px}}@media(max-height:600px) and (min-width:761px){.copy p{display:none}.ui{padding-block:14px}}
+@media(max-width:760px){.ui{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:14px}.copy{grid-row:3;margin:0 -14px -14px;padding:40px 14px 14px;background:linear-gradient(180deg,transparent,#01040be6 30%)}.copy h1{font-size:34px}.copy p{font-size:14px}.panel{grid-row:1;justify-self:stretch;width:auto;margin-top:22px}.lb{font-size:11px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="load" aria-hidden="true">LOADING · IDENTITY CORE</div>
+<div class="hint" aria-hidden="true">DRAG · SCROLL · CLICK A STAGE</div>
+<div id="labels"></div>
+<div class="ui">
+  <div class="copy">
+    <p class="kicker">IDENTITY &amp; ACCESS · V2 · 15 COMPONENTS</p>
+    <h1>המערכת כולה, בתוך מנעול</h1>
+    <p>בתוך המנעול נמצאים כל 15 הרכיבים של הפתרון. פתחו אותו, ולחצו על כל רכיב כדי לפרק אותו לחלקים הפנימיים שלו. הנברשת היא ליבת הזהות: אפשר לפרק גם אותה, קומה אחר קומה.</p>
+    <ul class="chips" id="pchips" aria-label="רכיבי המערכת" hidden></ul>
+    <ul class="chips" id="chips" aria-label="קומות הליבה"></ul>
+    <button class="cta lockcta" id="lockbtn"><span id="ll">פתיחת המנעול</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></span></button>
+    <button class="cta" id="explode"><span id="xl">פירוק הליבה</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 8l7-5 7 5M5 16l7 5 7-5"/></svg></span></button>
+  </div>
+  <aside class="panel" id="panel" aria-live="polite"><div class="core"><div class="lv" id="plv"></div><h2 id="pt"></h2><p id="pd"></p></div></aside>
+</div>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { Reflector } from "three/addons/objects/Reflector.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { SMAAPass } from "three/addons/postprocessing/SMAAPass.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const small = () => innerWidth < 760;
+const ease = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const GOLD = 0xf2a54a, CYAN = 0x5ee7ff;
+
+const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x01040b);
+scene.fog = new THREE.FogExp2(0x020a1e, 0.045);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.03).texture;
+scene.environmentIntensity = 0.85;
+
+const cam = new THREE.PerspectiveCamera(24, 1, 0.1, 200);
+const controls = new OrbitControls(cam, renderer.domElement);
+controls.enableDamping = true; controls.dampingFactor = 0.06; controls.enablePan = false; controls.minDistance = 4; controls.maxDistance = 26; controls.minPolarAngle = 0.9; controls.maxPolarAngle = 1.75; controls.autoRotate = !still; controls.autoRotateSpeed = 0.35;
+controls.target.set(0, 2.35, 0);
+
+// ---------- lights: a product-shot rig ----------
+const key = new THREE.SpotLight(0xfff1dc, 110, 30, 0.5, 0.7, 1.6); key.position.set(4, 7, 5); key.target.position.set(0, 1.5, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0002; scene.add(key, key.target);
+const rimB = new THREE.PointLight(0x3aa0ff, 60, 16, 1.6); rimB.position.set(-4, 3, -3); scene.add(rimB);
+const rimC = new THREE.PointLight(0x5ee7ff, 25, 10, 1.6); rimC.position.set(2, -0.2, -2.5); scene.add(rimC);
+const fillW = new THREE.PointLight(0xffb36b, 18, 8, 1.8); fillW.position.set(-2, 1.2, 3); scene.add(fillW);
+
+// ---------- floor: mirror under a dark glass deck, with a network of light nodes ----------
+const mirror = new Reflector(new THREE.CircleGeometry(30, 64), { textureWidth: 1024, textureHeight: 1024, color: 0x334a66, clipBias: 0.003 });
+mirror.rotation.x = -Math.PI / 2; mirror.position.y = 0; scene.add(mirror);
+const deck = new THREE.Mesh(new THREE.CircleGeometry(30, 64), new THREE.MeshStandardMaterial({ color: 0x020814, metalness: 0.4, roughness: 0.55, transparent: true, opacity: 0.86 }));
+deck.rotation.x = -Math.PI / 2; deck.position.y = 0.003; deck.receiveShadow = true; scene.add(deck);
+const dotTex = (() => { const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d"); const r = x.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "#fff"); r.addColorStop(0.2, "rgba(150,215,255,.95)"); r.addColorStop(1, "rgba(30,120,255,0)"); x.fillStyle = r; x.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+const net = (() => {
+  const P = []; for (let i = 0; i < 260; i++) { const a = Math.random() * Math.PI * 2, r = 1.4 + Math.pow(Math.random(), 0.75) * 13; P.push(new THREE.Vector3(Math.cos(a) * r, 0.02, Math.sin(a) * r * 0.9)); }
+  const seg = []; P.forEach((a, i) => { let n = 0; for (let j = i + 1; j < P.length && n < 3; j++) if (a.distanceTo(P[j]) < 1.5) { seg.push(a.x, a.y, a.z, P[j].x, P[j].y, P[j].z); n++; } });
+  const lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.Float32BufferAttribute(seg, 3));
+  const lines = new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x2f8cff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false })); scene.add(lines);
+  const pm = new THREE.PointsMaterial({ map: dotTex, color: 0xa8e2ff, size: 0.22, sizeAttenuation: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const pts = new THREE.Points(new THREE.BufferGeometry().setFromPoints(P), pm); scene.add(pts); return { pm };
+})();
+// light-wave sweep lines on the floor edge (from the reference)
+for (let i = 0; i < 9; i++) { const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-14, 0.03, 3.6 + i * 0.07), new THREE.Vector3(2, 0.03, 3.6 + i * 0.07), new THREE.Vector3(5.5, 0.03, 2.4 + i * 0.05), new THREE.Vector3(7.5, 0.03, -2 + i * 0.06)]); scene.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 80, 0.006, 4), new THREE.MeshBasicMaterial({ color: i % 3 ? 0x2dd4bf : 0x38bdf8, transparent: true, opacity: 0.55 }))); }
+
+// ---------- out-of-focus server racks behind (real geometry, blurred by depth of field) ----------
+{
+  const rackM = new THREE.MeshStandardMaterial({ color: 0x040a18, metalness: 0.6, roughness: 0.4 });
+  const ledM = [0x2f7dff, 0x5ee7ff, 0x1f5fff].map((c) => new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(0.7) }));
+  for (let r = 0; r < 2; r++) for (let i = -7; i <= 7; i++) {
+    const x = i * 1.3 + (r ? 0.65 : 0), z = -9 - r * 3.5, h = 3.4 + Math.random() * 1.2;
+    const rk = new THREE.Mesh(new THREE.BoxGeometry(1.1, h, 0.9), rackM); rk.position.set(x, h / 2, z); scene.add(rk);
+    for (let k = 0; k < 14; k++) if (Math.random() < 0.7) { const led = new THREE.Mesh(new THREE.BoxGeometry(0.06 + Math.random() * 0.5, 0.025, 0.01), ledM[(Math.random() * 3) | 0]); led.position.set(x - 0.4 + Math.random() * 0.6, 0.3 + k * (h - 0.4) / 14, z + 0.46); scene.add(led); }
+    const strip = new THREE.Mesh(new THREE.BoxGeometry(0.03, h * 0.9, 0.01), ledM[1]); strip.position.set(x + 0.5, h / 2, z + 0.46); scene.add(strip);
+  }
+}
+
+// ---------- glass padlock with glowing circuit traces (authorization) ----------
+const circuit = (() => { const c = document.createElement("canvas"); c.width = c.height = 512; const x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, 512, 512); x.strokeStyle = "#9fe6ff"; x.fillStyle = "#e6fbff"; x.lineWidth = 3; x.lineCap = "round"; for (let i = 0; i < 40; i++) { let px = Math.round(Math.random() * 16) * 32, py = Math.round(Math.random() * 16) * 32; x.beginPath(); x.moveTo(px, py); for (let s = 0; s < 3; s++) { if (Math.random() < 0.5) px += (Math.random() < 0.5 ? -1 : 1) * 32 * (1 + ((Math.random() * 2) | 0)); else py += (Math.random() < 0.5 ? -1 : 1) * 32 * (1 + ((Math.random() * 2) | 0)); x.lineTo(px, py); } x.stroke(); x.beginPath(); x.arc(px, py, 6, 0, 7); x.fill(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
+
+
+// ---------- the Blender model: the quantum chandelier ----------
+const STAGES = {
+  Stage_0: ["L0", "נקודות החיבור", "Ports · BFF · Redis · DB", "המקום שבו הליבה מתחברת לשאר המערכת: שכבת התיווך פונה אליה עם אסימון השירות, והיא שומרת וקוראת מהזיכרון וממסד הניהול."],
+  Stage_1: ["L1", "מי זה?", "Authentication", "פותח ניסיון כניסה ובודק את רשימת המשתמשים המסונכרנת. חשבון שלא קיים מקבל אותה תשובה כמו חשבון קיים."],
+  Stage_2: ["L2", "קוד חד־פעמי", "OTP", "קוד אקראי, קשור למשתמש, לזמן קצוב ולמספר ניסיונות. נשמר מוגן, ונצרך פעם אחת."],
+  Stage_3: ["L3", "לאיזו רשות?", "Tenant Resolution", "קורא את השיוכים של המשתמש. כשיש כמה רשויות, המשתמש בוחר אחת."],
+  Stage_4: ["L4", "חיבור ואסימון", "Session · Signed User Token", "נוצרים חיבור ואסימון משתמש חתום, לרשות אחת בלבד, ונשמרים בזיכרון המערכת."],
+  Stage_5: ["L5", "מה מותר לו?", "Authorization", "מנהל הרשאות עסקיות וגישה למשאבים של כל רשות."],
+  Stage_6: ["CORE", "שירות הזהות", "IdentityService · Core", "הליבה עצמה: שירות אחד שעונה לכל המערכת על שלוש שאלות."],
+};
+const ROLE = {
+  Stage_0: { flange: ["חיבור לשכבת התיווך", "BFF port"], bolt: ["חיבור לזיכרון המערכת", "Redis port"], stem: ["חיבור למסד הניהול", "Management DB port"] },
+  Stage_1: { core: ["ניסיון כניסה", "Login attempt"], rim: ["תשובה אחידה לכל חשבון", "No account enumeration"], plate: ["רשימת משתמשים מסונכרנת", "Synced users"], coax: ["אסימון שירות משכבת התיווך", "Service token"], clamp: ["מונה ניסיונות", "Attempt counter"] },
+  Stage_2: { core: ["מחולל קוד אקראי", "Random generator"], rim: ["קשירה: משתמש · זמן · ניסיונות", "Binding"], plate: ["רשומה מוגנת בזיכרון", "Protected record"], clamp: ["בודק הקוד", "Verifier · single use"], coax: ["מסירה לשירות ההודעות", "Delivery handoff"] },
+  Stage_3: { core: ["קריאת שיוכים", "Read memberships"], plate: ["מסד הניהול", "Management DB"], rim: ["בחירת רשות", "Tenant selection"], coax: ["רשות אחת לחיבור", "One tenant per session"] },
+  Stage_4: { core: ["אסימון משתמש חתום", "Signed user token"], plate: ["חיבור", "Session"], rim: ["לרשות אחת בלבד", "Tenant-scoped"], coax: ["נשמר בזיכרון המערכת", "Stored in Redis"] },
+  Stage_5: { core: ["הרשאות עסקיות", "Business permissions"], plate: ["גישה למשאבים של הרשות", "Resource access"], rim: ["לכל רשות בנפרד", "Per tenant"], coax: ["נקרא ממסד הניהול", "From Management DB"] },
+  Stage_6: { identity_core: ["ליבת השירות", "Core"], core_glass: ["מעטפת", "Shell"], chamber: ["מי זה · לאיזו רשות · מה מותר", "Who · where · what"] },
+};
+// how each kind of piece moves when its stage comes apart: [dy, radial scale, spin]
+const MOVE = { rim: [0.3, 1.1, 0], glowring: [-0.26, 1.0, 0], core: [-0.42, 1.0, 0.6], bolt: [0.18, 1.18, 0], clamp: [-0.14, 1.42, 0], clamp_cap: [-0.06, 1.42, 0], coax: [0.1, 1.3, 0.15], rod: [0, 1.6, 0], plate: [0, 1, 0],
+  flange_ring: [0.22, 1.06, 0], flange_lip: [-0.16, 1.0, 0], stem: [0.55, 1, 0], stem_collar: [0.32, 1.25, 0], flange: [0, 1, 0],
+  chamber_cap: [-0.16, 1.0, 0], identity_core: [-0.4, 1.0, 0.8], core_glass: [-0.4, 1.7, 0], chamber: [0, 1, 0] };
+const kindOf = (n) => { const b = n.replace(/_Stage_\d+$/, "").replace(/_\d+$/, ""); return b; };
+const rig = new THREE.Group(); rig.position.set(0, 3.15, 0); scene.add(rig);
+const stages = []; let model = null;
+setTimeout(() => document.body.classList.add("ready"), 15000);
+new GLTFLoader().load("./chandelier.glb", (gltf) => {
+  model = gltf.scene; model.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; const m = o.material; if (m.name === "glass") { o.material = new THREE.MeshPhysicalMaterial({ color: 0xbfe9ff, roughness: 0.03, transmission: 1, thickness: 0.2, ior: 1.5 }); } if (m.emissive && m.name.startsWith("glow")) m.emissiveIntensity = 1.1; if (m.name === "gold" || m.name === "copper" || m.name === "coax") m.envMapIntensity = 0.9; if (m.metalness > 0.9) m.envMapIntensity = 1.25; } });
+  rig.add(model);
+  Object.keys(STAGES).forEach((name, i) => { const o = model.getObjectByName(name); if (!o) return;
+    const parts = o.children.filter((c) => c.isMesh || c.children.length).map((c) => { const k = kindOf(c.name); return { o: c, k, mv: MOVE[k] || [0, 1, 0], p: c.position.clone(), s: c.scale.clone(), r: c.rotation.y, role: (ROLE[name] || {})[k] || null }; });
+    stages.push({ name, o, base: o.position.clone(), open: 0, target: 0, hover: 0, i, parts }); });
+  // a soft glow under the core and a light that follows it
+  const core = model.getObjectByName("identity_core"); if (core) { const pl = new THREE.PointLight(0x5ee7ff, 6, 3, 2); core.add(pl); }
+  buildLabels(); document.body.classList.add("ready"); intro.t = 0;
+}, undefined, (err) => { console.error(err); document.body.classList.add("ready"); });
+
+// ---------- post: depth of field, controlled bloom, SMAA, ACES output ----------
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, cam));
+const bokeh = new BokehPass(scene, cam, { focus: 8.5, aperture: 0.0022, maxblur: 0.012 }); composer.addPass(bokeh);
+const bloom = new UnrealBloomPass(new THREE.Vector2(512, 512), 0.5, 0.55, 0.9); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+const smaa = new SMAAPass(1, 1); composer.addPass(smaa);
+
+// ---------- labels, panel, interaction ----------
+const lbBox = document.getElementById("labels"); let labels = [];
+function selectStage(s) { selected = s; if (!exploded) stages.forEach((q) => (q.target = q === s ? 1 : 0)); showStage(s); if (s) focusOn(s); else camTo({ tgt: [0, 2.35, 0], dist: 9.8 }); document.querySelectorAll("#chips button").forEach((b, i) => b.setAttribute("aria-pressed", String(stages[i] === s))); controls.autoRotate = false; }
+function buildChips() { const ul = document.getElementById("chips"); stages.forEach((s) => { const li = document.createElement("li"); const b = document.createElement("button"); b.setAttribute("aria-pressed", "false"); b.innerHTML = `<b>${STAGES[s.name][0]}</b>${STAGES[s.name][1]}`; b.onclick = () => selectStage(selected === s ? null : s); li.appendChild(b); ul.appendChild(li); }); }
+let partLabels = [];
+function buildPartLabels() { stages.forEach((s) => s.parts.filter((p) => p.role).forEach((p) => { const d = document.createElement("div"); d.className = "lb part"; d.innerHTML = `${p.role[0]}<small>${p.role[1]}</small>`; lbBox.appendChild(d); partLabels.push({ d, s, p }); })); }
+function buildLabels() { buildChips(); buildPartLabels(); labels = stages.map((s) => { const d = document.createElement("div"); d.className = "lb"; d.innerHTML = `<b>${STAGES[s.name][0]}</b>${STAGES[s.name][1]}`; lbBox.appendChild(d); return d; }); }
+const panel = document.getElementById("panel");
+function showStage(s) { if (!s) { panel.classList.remove("on"); return; } const [lv, t, term, d] = STAGES[s.name]; document.getElementById("plv").textContent = lv; document.getElementById("pt").innerHTML = `${t}<small>${term}</small>`; document.getElementById("pd").textContent = d; panel.classList.add("on"); }
+let selected = null, hovered = null, exploded = false; const selectedRef = () => selected;
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function pick(e) { ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam); if (!model) return null; const h = ray.intersectObject(model, true)[0]; if (!h) return null; let o = h.object; while (o && !STAGES[o.name]) o = o.parent; return o ? stages.find((s) => s.o === o) : null; }
+let down = null;
+renderer.domElement.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY }; controls.autoRotate = false; });
+renderer.domElement.addEventListener("pointerup", (e) => { if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return; const L = lock.visible ? pickLock(e) : null; if (L) { if (L.sub) { L.sub.p.subs.forEach((q) => (q.on = q === L.sub.s)); showPiece(L.sub.p, L.sub.s.sd); return; } if (LS.target < 0.5) { openLock(true); return; } if (L.piece) { selectPiece(LS.sel === L.piece ? null : L.piece); return; } return; } if (LS.target > 0.5) { if (LS.sel) selectPiece(null); return; } const s = pick(e); if (!s) { if (selected) selectStage(null); return; } selectStage(selected === s ? null : s); });
+renderer.domElement.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const L = lock.visible ? pickLock(e) : null; hoverPiece = L && L.piece ? L.piece : null; if (L) { renderer.domElement.style.cursor = "pointer"; hovered = null; return; } hovered = LS.target > 0.5 ? null : pick(e); renderer.domElement.style.cursor = hovered ? "pointer" : ""; });
+document.getElementById("lockbtn").addEventListener("click", () => openLock(LS.target < 0.5));
+document.getElementById("explode").addEventListener("click", () => { if (LS.target > 0.5) openLock(false); exploded = !exploded; stages.forEach((s, i) => { s.wait = i * 0.08; s.target = exploded ? 1 : 0; }); document.getElementById("xl").textContent = exploded ? "הרכבת הליבה" : "פירוק הליבה"; camTo(exploded ? { tgt: [0, 4.4, 0], dist: 22 } : { tgt: [0, 2.35, 0], dist: 9.8 }); if (!exploded) { selected = null; showStage(null); } });
+// ---------- the padlock that holds the whole system: 15 glass tiles, one per component ----------
+const SUBS = {
+  laptop: [
+    ["מסך הכניסה", "Login UI · OTP", "המקום שבו נועה מקלידה תעודת זהות, ואחר כך את הקוד החד־פעמי שנשלח אליה."],
+    ["עוגיית החיבור", "Session Cookie · HttpOnly, Secure", "הדבר היחיד שהדפדפן מחזיק: עוגייה מאובטחת ששכבת התיווך שמה בו אחרי כניסה מוצלחת."],
+    ["בלי אסימון משתמש", "No Access Token in Browser", "האסימון החתום של המשתמש לא מגיע לדפדפן. הוא נשאר בענן, בזיכרון המערכת."],
+    ["בלי פרטי גישה", "No Credentials on Client", "אין בדפדפן פרטי גישה למשאבים של הרשות."],
+    ["דלת אחת לענן", "Single Door · BFF", "כל בקשה של הדפדפן הולכת לשכבת התיווך בלבד, דרך חומת האש."],
+  ],
+  fw: [
+    ["כניסה יחידה", "Single Ingress Point", "הדרך היחידה מבחוץ לאזור הענן. כל בקשה עוברת כאן בדרך לשכבת התיווך."],
+    ["בקשה חשודה נחסמת", "Blocked Request · 403", "בקשה שנראית כמו תקיפה לא מגיעה לשרתים בכלל."],
+    ["בקשה תקינה ממשיכה", "Allowed Traffic → BFF", "בקשה רגילה ממשיכה פנימה, לשכבת התיווך."],
+    ["תוספת לתמונה", "Not in V2", "חומת האש לא מופיעה במסמך V2. הוספנו אותה לאיור כדי להראות איפה נכנסים לענן."],
+  ],
+  bff: [
+    ["השרת IIS", "IIS Web Server", "שכבת התיווך רצה כאתר על שרת IIS."],
+    ["הדלת של הדפדפן", "Backend for Frontend", "הדפדפן מדבר רק איתה. היא מדברת עם שירות הזהות ועם השירותים העסקיים, ושומרת על החיבור."],
+    ["עוגייה מאובטחת", "Secure HttpOnly Cookie", "אחרי כניסה מוצלחת היא שמה בדפדפן עוגייה. האסימון עצמו נשאר בענן."],
+    ["אסימון שירות", "Service Token · Client Credentials", "כשהיא פונה לשירות הזהות, היא מזדהה עם אסימון השירות שלה."],
+    ["הגנה מבקשות מזויפות", "CSRF Protection", "תהליך הכניסה קשור לדפדפן אחד בלבד, והיא מגינה עליו מפני בקשות מזויפות."],
+    ["שני אסימונים בכל בקשה", "Service Token + User Token", "כל בקשה לשירות עסקי יוצאת עם שני אסימונים: של השירות ושל המשתמש."],
+  ],
+  id: [
+    ["מי זה?", "Authentication", "מנהל את ההזדהות: פותח ניסיון כניסה, שולח קוד חד־פעמי ובודק אותו."],
+    ["לאיזו רשות?", "Tenant Resolution", "קורא את השיוכים של המשתמש. כשיש כמה רשויות, המשתמש בוחר אחת."],
+    ["מה מותר לו?", "Authorization", "מנהל הרשאות עסקיות וגישה למשאבים של כל רשות."],
+    ["קוד חד־פעמי", "OTP", "קוד אקראי, קשור למשתמש, לזמן קצוב ולמספר ניסיונות. קוד נכון נצרך פעם אחת."],
+    ["חיבור ואסימון חתום", "Session + Signed User Token", "אחרי בחירת רשות נוצרים חיבור ואסימון משתמש חתום, לרשות אחת בלבד."],
+    ["אותה תשובה לכולם", "No Account Enumeration", "חשבון שלא קיים מקבל אותה תשובה כמו חשבון קיים, כך שאי אפשר לנחש מי רשום."],
+  ],
+  mgmt: [
+    ["מסד PostgreSQL", "Management DB", "מסד הנתונים ששירות הזהות עובד מולו."],
+    ["משתמשים ושיוכים", "Users & Memberships", "העתק מסונכרן של המשתמשים ושל הרשויות שכל אחד שייך אליהן."],
+    ["הרשאות וחסימות", "Permissions & Lockouts", "גם ההרשאות והחסימות שמורות כאן."],
+    ["שירות הזהות קורא ממנו", "Read by IdentityService", "כשמישהו מנסה להיכנס, שירות הזהות בודק כאן אם הוא קיים ולאן הוא שייך."],
+    ["מתעדכן מהסנכרון", "Synced from PASS", "תהליך הסנכרון ברקע מעדכן אותו ממקור המשתמשים."],
+  ],
+  redis: [
+    ["חיבורים", "Sessions", "כל חיבור פתוח של משתמש נשמר כאן."],
+    ["האסימון החתום", "Signed User Token (JWT)", "כאן נשאר האסימון החתום של המשתמש, ולא בדפדפן."],
+    ["ניסיונות כניסה", "Login Attempts", "סופרים ניסיונות כדי לעצור ניחושים."],
+    ["קודים חד־פעמיים", "OTP Codes", "הקוד שנשלח נשמר כאן מוגן, עם תוקף ומספר ניסיונות."],
+    ["לזמן קצר", "TTL · Expiry", "כל מה שנשמר כאן נמחק אחרי זמן קצר."],
+    ["נפרד מהנתונים העסקיים", "Isolated Cache", "הזיכרון הזה לא מעורבב עם הנתונים העסקיים של הרשויות."],
+  ],
+  comms: [
+    ["SMS ומייל", "Notification Gateway", "שולח את ההודעות אל המשתמשים."],
+    ["לא יוצר קודים", "No OTP Logic", "הוא לא יוצר קוד ולא בודק קוד. את זה עושה שירות הזהות."],
+    ["דרך ספק משלוח", "Delivery Provider", "ההודעה יוצאת דרך חברה חיצונית שמעבירה אותה לטלפון או למייל."],
+    ["לפי המדיניות", "Channel Policy", "אם המדיניות מחייבת מייל, לא עוברים בשקט להודעה לטלפון."],
+    ["בלי מעבר שקט", "No Silent Failover", "אם הספק נכשל, לא עוברים בשקט לספק אחר."],
+  ],
+  tower: [
+    ["חברה חיצונית", "Third-party Delivery Provider", "הספק מעביר את ההודעה מהמערכת אל המשתמש."],
+    ["SMS לטלפון", "SMS", "הקוד מגיע לטלפון של נועה."],
+    ["מייל", "Email", "כשהמדיניות מחייבת, הקוד נשלח במייל."],
+    ["עדיין פתוח", "Open Decision", "איזה ספק ייבחר עדיין לא הוחלט."],
+  ],
+  tenant: [
+    ["מסד לכל רשות", "Database per Tenant · SQL Server", "לכל רשות יש מסד SQL Server נפרד משלה."],
+    ["מכונות וירטואליות", "AWS Virtual Machines", "המסדים יושבים על מכונות וירטואליות בענן AWS."],
+    ["חיבור אחד, רשות אחת", "Session Scoped to One Tenant", "כל חיבור של משתמש שייך לרשות אחת בלבד."],
+    ["חיבור ישיר מהשירותים", "Direct Connection from Backend", "השירותים העסקיים מתחברים ישירות למסד של הרשות."],
+    ["בחירת רשות", "Tenant Selection", "כשלמשתמש יש כמה רשויות, הוא בוחר באיזו לעבוד, ונפתח חיבור לרשות הזו."],
+  ],
+  biz: [
+    ["שני אסימונים", "Service Token + User Token", "כל בקשה נבדקת עם שני אסימונים: של השירות ושל המשתמש."],
+    ["אכיפת הרשאות", "Authorization · Policy Enforcement", "בודקים הרשאות ותנאים עסקיים לפני כל פעולה."],
+    ["חיבור ישיר למסד", "Direct Tenant DB", "מתחברים ישירות למשאבים של הרשות."],
+    ["מגיעים דרך שכבת התיווך", "Called via BFF", "הבקשות של המשתמש מגיעות אליהם דרך שכבת התיווך."],
+    ["צריכים משהו מהעמדה", "via Agent Gateway", "כשצריך משהו מעמדת המשתמש, פונים לשער הרכיב המקומי."],
+  ],
+  vault: [
+    ["סיסמאות ומפתחות", "Secrets & Keys", "כל הסודות של המערכת שמורים כאן."],
+    ["הפניה במקום סוד", "Secret Reference", "בקובצי ההגדרות יש רק הפניה לסוד, לא הסוד עצמו."],
+    ["נקרא בזמן ריצה", "Resolved at Runtime", "שכבת התיווך והשירותים מקבלים ממנו את הסודות שלהם כשהם רצים."],
+    ["פועל ברקע", "Always On", "הוא פועל לאורך כל הדרך, גם כשלא רואים אותו בזרימה."],
+  ],
+  agw: [
+    ["השער של הרכיב", "Agent Gateway", "הנקודה שדרכה המערכת מדברת עם הרכיב המקומי."],
+    ["הרכיב פונה אליו", "Agent → Gateway, not IdP", "הרכיב המקומי פונה לשער, ולא לשירות הזהות."],
+    ["פקודה עם הקשר", "Command + Approved Context", "כל פקודה לרכיב נשלחת עם הקשר שאושר מראש."],
+    ["מי שולח פקודות", "Backend Services", "שירות עסקי שצריך משהו מהעמדה פונה לשער."],
+    ["עדיין פתוח", "Tenant Switch · Open Issue", "התיאום עם השער כשמחליפים רשות עדיין לא סגור."],
+  ],
+  agent: [
+    ["תוכנה בעמדה", "Local Agent", "תוכנה שמותקנת בעמדת המשתמש."],
+    ["לא פונה לשירות הזהות", "No Direct IdP Access", "הרכיב המקומי לא מדבר עם שירות הזהות בכלל."],
+    ["הקשר מאושר מראש", "Pre-approved Context", "כל פקודה שמגיעה אליו כוללת הקשר שאושר מראש."],
+    ["דרך השער", "via Agent Gateway", "הוא מקבל פקודות רק דרך השער שלו."],
+  ],
+  pass: [
+    ["המקור המוסמך", "Source of Truth", "המקור הרשמי לפרטי המשתמשים."],
+    ["מה יש בו", "Users · Phone · Email · Memberships", "פרטי המשתמשים, הטלפון, המייל והשיוכים לרשויות."],
+    ["קריאה בלבד", "Read-only", "שירות הזהות קורא ממנו ולא עורך אותו."],
+    ["מועתק ברקע", "Synced to Management DB", "הסנכרון מעתיק ממנו אל מסד הניהול."],
+    ["עדיין פתוח", "Cloud Connectivity · Open", "איך השירות בענן ניגש אליו עדיין לא הוחלט."],
+  ],
+  sync: [
+    ["תהליך רקע", "Background Sync Job", "רץ ברקע, בלי שהמשתמש מרגיש."],
+    ["מה מועתק", "Users & Memberships", "משתמשים ושיוכים לרשויות."],
+    ["מהמקור לניהול", "PASS → Management DB", "מעתיק ממקור המשתמשים אל מסד הניהול."],
+    ["קונפליקט", "Conflict → Manual Review", "כשיש סתירה בין הנתונים, היא נשמרת לבירור אנושי."],
+  ],
+};
+const SYS = {
+  laptop: ["הדפדפן", "Browser", "המסך של המשתמש. מחזיק רק עוגיית חיבור: אין בו אסימון משתמש ואין בו פרטי גישה למשאבים.", "client"],
+  fw: ["חומת אש", "WAF", "הכניסה היחידה לאזור הענן. תוספת לאיור, לא מתוך מסמך V2.", "gate"],
+  bff: ["שכבת התיווך", "BFF · IIS", "הדלת היחידה של הדפדפן. מדברת עם שירות הזהות ועם השירותים העסקיים, ושומרת על החיבור.", "bff"],
+  comms: ["שירות ההודעות", "CommsGatewayService", "שולח SMS ומייל. לא יוצר קוד ולא בודק קוד. בכשל אין מעבר שקט לספק אחר.", "dish"],
+  tower: ["ספק משלוח", "Delivery Provider", "חברה חיצונית שמעבירה את ההודעה. איזה ספק ייבחר: עדיין פתוח.", "antenna"],
+  vault: ["כספת הסודות", "Secret Store", "שומרת סיסמאות ומפתחות. בקובצי ההגדרות יש רק הפניה לסוד.", "vault"],
+  redis: ["זיכרון המערכת", "System Redis", "שומר חיבורים, אסימוני משתמש, ניסיונות כניסה וקודים, לזמן קצר. נפרד מהנתונים העסקיים.", "cache"],
+  id: ["שירות הזהות", "IdentityService", "שירות אחד שעונה לכל המערכת: מי זה, לאיזו רשות, ומה מותר לו.", "core"],
+  agw: ["שער הרכיב המקומי", "Agent Gateway", "הרכיב המקומי פונה אליו, ולא לשירות הזהות.", "gatebox"],
+  agent: ["הרכיב המקומי", "Local Agent", "תוכנה בעמדת המשתמש. כל פקודה אליו נשלחת עם הקשר שאושר מראש.", "agent"],
+  biz: ["שירותים עסקיים", "Backend Services", "בודקים שני אסימונים, אוכפים הרשאות ומתחברים ישירות למשאבי הרשות.", "racks"],
+  mgmt: ["מסד הניהול", "Management DB · PostgreSQL", "העתק מסונכרן של משתמשים ושיוכים, וגם הרשאות וחסימות.", "db"],
+  tenant: ["מסדי הרשויות", "Tenant SQL Server", "מסד SQL Server נפרד לכל רשות, על מכונות וירטואליות ב-AWS. חיבור אחד הוא לרשות אחת.", "dbs"],
+  sync: ["סנכרון ברקע", "Background Synchronizer", "מעתיק משתמשים ושיוכים מהמקור אל מסד הניהול. קונפליקט נשמר לבירור אנושי.", "sync"],
+  pass: ["מקור המשתמשים", "PASS · Source DB", "המקור המוסמך. שירות הזהות קורא ממנו ולא עורך אותו.", "dblock"],
+};
+const GRID = [["laptop", "fw", "bff", "comms", "tower"], ["vault", "redis", "id", "agw", "agent"], ["biz", "mgmt", "tenant", "sync", "pass"]];
+const LINKS = [["laptop", "fw", 0], ["fw", "bff", 0], ["bff", "id", 1], ["bff", "biz", 0], ["bff", "redis", 1], ["id", "redis", 1], ["id", "mgmt", 0], ["id", "comms", 0], ["comms", "tower", 0], ["biz", "tenant", 0], ["biz", "agw", 0], ["agw", "agent", 1], ["pass", "sync", 0], ["sync", "mgmt", 0], ["vault", "bff", 1], ["vault", "biz", 1]];
+const TW = 0.36, TH = 0.32, TD = 0.44, GAP = 0.022;
+circuit.wrapS = circuit.wrapT = THREE.RepeatWrapping;
+const lock = new THREE.Group(); lock.position.set(1.45, 0.95, 0.95); lock.rotation.y = 0.63; scene.add(lock);
+const tileMat = (k) => { const t = circuit.clone(); t.needsUpdate = true; t.offset.set(Math.random(), Math.random()); t.repeat.set(0.55, 0.5); return new THREE.MeshPhysicalMaterial({ color: k === "id" ? 0x2a5a8a : 0x1d63c4, metalness: 0.2, roughness: 0.05, transparent: true, opacity: 0.4, clearcoat: 1, clearcoatRoughness: 0.05, emissive: k === "id" ? 0xffa64a : 0x47c4ff, emissiveMap: t, emissiveIntensity: 3.2, envMapIntensity: 1.6, depthWrite: false }); };
+const edgeMat = (c = 0x8fe6ff) => new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: 0.9 });
+const lit = (c, k = 2) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: k, metalness: 0.2, roughness: 0.4 });
+const dark = () => new THREE.MeshStandardMaterial({ color: 0x0a1630, metalness: 0.7, roughness: 0.3 });
+const goldM = () => new THREE.MeshStandardMaterial({ color: 0xffb35a, metalness: 1, roughness: 0.25 });
+function B(g, w, h, d, m, x = 0, y = 0, z = 0) { const o = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(w, h, d) * 0.18), m); o.position.set(x, y, z); g.add(o); return o; }
+function Cy(g, r, h, m, x = 0, y = 0, z = 0, seg = 24) { const o = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, seg), m); o.position.set(x, y, z); g.add(o); return o; }
+function Tor(g, r, t, m, x = 0, y = 0, z = 0, arc = Math.PI * 2) { const o = new THREE.Mesh(new THREE.TorusGeometry(r, t, 8, 40, arc), m); o.position.set(x, y, z); g.add(o); return o; }
+// a small glowing model of each component, revealed inside its tile when the lock opens
+const ICON = {
+  client(g) { B(g, 0.2, 0.012, 0.13, dark(), 0, -0.06, 0.02); const s = B(g, 0.2, 0.13, 0.01, dark(), 0, 0.01, -0.045); s.rotation.x = -0.25; const sc = B(g, 0.18, 0.11, 0.004, lit(0x5ee7ff, 1.4), 0, 0.012, -0.038); sc.rotation.x = -0.25; },
+  gate(g) { B(g, 0.04, 0.2, 0.05, dark(), -0.08, 0); B(g, 0.04, 0.2, 0.05, dark(), 0.08, 0); B(g, 0.22, 0.04, 0.06, dark(), 0, 0.11); for (let i = 0; i < 4; i++) B(g, 0.12, 0.008, 0.01, lit(0x5ee7ff), 0, -0.07 + i * 0.045); },
+  bff(g) { for (let i = 0; i < 3; i++) { B(g, 0.22, 0.045, 0.14, dark(), 0, -0.06 + i * 0.06); B(g, 0.2, 0.008, 0.005, lit(i === 1 ? 0xffa64a : 0x5ee7ff), 0, -0.06 + i * 0.06, 0.072); } },
+  dish(g) { B(g, 0.12, 0.16, 0.1, dark(), 0, -0.03); const d = new THREE.Mesh(new THREE.SphereGeometry(0.07, 20, 10, 0, Math.PI * 2, 0, 1.0), new THREE.MeshStandardMaterial({ color: 0xcfe3ff, metalness: 0.8, roughness: 0.25, side: THREE.DoubleSide })); d.position.set(0, 0.1, 0); d.rotation.x = -0.9; g.add(d); Cy(g, 0.008, 0.05, lit(0xffa64a), 0, 0.12, 0.03); },
+  antenna(g) { Cy(g, 0.008, 0.24, new THREE.MeshStandardMaterial({ color: 0xcfe3ff, metalness: 1, roughness: 0.3 }), 0, 0); for (let i = 0; i < 3; i++) { const t = Tor(g, 0.04 + i * 0.03, 0.004, lit(0x5ee7ff, 1.6), 0, 0.12, 0, Math.PI * 0.7); t.rotation.z = -Math.PI * 0.35; t.rotation.y = Math.PI / 2; } Cy(g, 0.012, 0.012, lit(0xffa64a, 3), 0, 0.125, 0); },
+  vault(g) { B(g, 0.18, 0.18, 0.14, dark(), 0, 0); const d = Cy(g, 0.06, 0.02, goldM(), 0, 0, 0.075, 32); d.rotation.x = Math.PI / 2; Tor(g, 0.06, 0.006, lit(0xffa64a, 2), 0, 0, 0.087); },
+  cache(g) { B(g, 0.22, 0.01, 0.14, dark(), 0, -0.07); for (let i = 0; i < 4; i++) { B(g, 0.012, 0.11, 0.13, new THREE.MeshStandardMaterial({ color: 0x0a3d2e, metalness: 0.4, roughness: 0.5 }), -0.075 + i * 0.05, -0.01); B(g, 0.014, 0.012, 0.13, lit(i === 1 ? 0x5ee7ff : 0x7af0c8, 1.6), -0.075 + i * 0.05, 0.05); } },
+  core(g) { const tiers = [[0.1, 0.06], [0.08, 0.02], [0.06, -0.02], [0.042, -0.055], [0.026, -0.085]]; tiers.forEach(([r, y]) => { Cy(g, r, 0.012, goldM(), 0, y, 0, 32); }); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; Cy(g, 0.003, 0.14, goldM(), Math.cos(a) * 0.05, -0.01, Math.sin(a) * 0.05, 6); } const c = new THREE.Mesh(new THREE.IcosahedronGeometry(0.025, 0), lit(0x5ee7ff, 3)); c.position.y = -0.11; g.add(c); Cy(g, 0.03, 0.06, new THREE.MeshStandardMaterial({ color: 0xdfe8f5, metalness: 1, roughness: 0.15 }), 0, 0.1, 0); },
+  gatebox(g) { B(g, 0.12, 0.2, 0.12, dark(), 0, 0); for (let i = 0; i < 4; i++) B(g, 0.1, 0.008, 0.004, lit(0x5ee7ff), 0, -0.06 + i * 0.04, 0.062); B(g, 0.18, 0.012, 0.012, lit(0xffa64a, 1.6), 0.07, 0.11, 0); },
+  agent(g) { B(g, 0.17, 0.06, 0.17, dark(), 0, -0.02); B(g, 0.03, 0.008, 0.004, lit(0xa78bfa, 2.4), 0.05, -0.01, 0.087); Tor(g, 0.07, 0.004, lit(0xa78bfa, 1.6), 0, 0.03, 0).rotation.x = Math.PI / 2; },
+  racks(g) { [-0.075, 0, 0.075].forEach((x, i) => { const h = [0.18, 0.22, 0.16][i]; B(g, 0.06, h, 0.1, dark(), x, -0.1 + h / 2); for (let k = 0; k < 4; k++) B(g, 0.04, 0.006, 0.004, lit(k % 2 ? 0xffa64a : 0x5ee7ff), x, -0.08 + k * h / 5, 0.052); }); },
+  db(g) { for (let i = 0; i < 3; i++) { Cy(g, 0.07, 0.045, dark(), 0, -0.06 + i * 0.055, 0, 32); Tor(g, 0.071, 0.004, lit(0x5ee7ff, 1.8), 0, -0.04 + i * 0.055, 0).rotation.x = Math.PI / 2; } },
+  dbs(g) { [[-0.07, 0], [0.07, 0], [0, 0.05]].forEach(([x, z], j) => { for (let i = 0; i < 2; i++) { Cy(g, 0.04, 0.035, dark(), x, -0.06 + i * 0.045, z, 24); Tor(g, 0.041, 0.003, lit(j === 2 ? 0xffa64a : 0x5ee7ff, 1.8), x, -0.045 + i * 0.045, z).rotation.x = Math.PI / 2; } }); },
+  sync(g) { Cy(g, 0.04, 0.12, lit(0x2dd4bf, 0.8), 0, 0); [0, 1].forEach((i) => { const a = Tor(g, 0.09, 0.008, lit(0x2dd4bf, 2), 0, 0, 0, Math.PI * 0.8); a.rotation.set(Math.PI / 2, 0, i * Math.PI); }); },
+  dblock(g) { ICON.db(g); B(g, 0.06, 0.05, 0.03, goldM(), 0, 0.1, 0); Tor(g, 0.02, 0.006, new THREE.MeshStandardMaterial({ color: 0xdfe8f5, metalness: 1, roughness: 0.2 }), 0, 0.13, 0, Math.PI); },
+};
+const pieces = [];
+GRID.forEach((row, r) => row.forEach((k, c) => {
+  const g = new THREE.Group(); lock.add(g);
+  const home = new THREE.Vector3((c - 2) * (TW + GAP), (1 - r) * (TH + GAP) + 0.33, 0);
+  const shell = new THREE.Mesh(new RoundedBoxGeometry(TW, TH, TD, 3, 0.03), tileMat(k)); g.add(shell);
+  const ed = new THREE.LineSegments(new THREE.EdgesGeometry(shell.geometry, 30), edgeMat(k === "id" ? 0xffc98a : 0x8fe6ff)); g.add(ed);
+  const icon = new THREE.Group(); icon.scale.setScalar(0.001); g.add(icon); ICON[SYS[k][3]](icon);
+  // exploded spot: three arcs, outer (client/edge), middle (core), inner (data), fanned in front of the racks
+  const ang = (c - 2) * 0.5, R = 2.35 + (r === 1 ? 0.3 : 0);
+  const away = new THREE.Vector3(Math.sin(ang) * R, 2.15 - r * 0.86, Math.cos(ang) * R - R + 0.35);
+  const piece = { k, g, shell, ed, icon, home, away, r, c, open: 0, sel: 0, hover: 0, subs: [] };
+  [shell].forEach((m) => (m.userData.piece = piece));
+  pieces.push(piece);
+}));
+// the shackle, and the keyhole on the identity tile
+const glassL = new THREE.MeshPhysicalMaterial({ color: 0x1d63c4, metalness: 0.2, roughness: 0.05, transparent: true, opacity: 0.42, clearcoat: 1, emissive: 0x47c4ff, emissiveMap: circuit, emissiveIntensity: 3, envMapIntensity: 1.6, depthWrite: false });
+const shackle = new THREE.Group(); shackle.position.set(-0.36, 0.85, 0); lock.add(shackle);
+{ const arc = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.075, 24, 64, Math.PI), glassL); arc.position.x = 0.36; shackle.add(arc); [0, 0.72].forEach((x) => { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.18, 24), glassL); leg.position.set(x, -0.07, 0); shackle.add(leg); }); shackle.add(new THREE.LineSegments(new THREE.EdgesGeometry(arc.geometry, 40), edgeMat())); shackle.children.forEach((m) => (m.userData.lockBody = true)); }
+const keyhole = new THREE.Group(); { const sh = new THREE.Shape(); sh.absarc(0, 0.03, 0.035, 0, Math.PI * 2); const t = new THREE.Shape(); t.moveTo(-0.02, 0.02); t.lineTo(0.02, 0.02); t.lineTo(0.03, -0.07); t.lineTo(-0.03, -0.07); [sh, t].forEach((s) => keyhole.add(new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: 0.01, bevelEnabled: false }), new THREE.MeshBasicMaterial({ color: 0x010614 })))); keyhole.position.set(0, 0, TD / 2 + 0.002); pieces.find((p) => p.k === "id").g.add(keyhole); }
+const lockHalo = new THREE.Mesh(new THREE.CircleGeometry(1.4, 48), new THREE.MeshBasicMaterial({ map: dotTex, color: 0x3aa0ff, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false })); lockHalo.rotation.x = -Math.PI / 2; lockHalo.position.y = -0.94; lock.add(lockHalo);
+// connections between components, visible once the lock is open
+const flowT = (() => { const c = document.createElement("canvas"); c.width = 128; c.height = 4; const x = c.getContext("2d"); const g = x.createLinearGradient(0, 0, 128, 0); g.addColorStop(0, "rgba(255,255,255,.1)"); g.addColorStop(0.8, "rgba(255,255,255,1)"); g.addColorStop(1, "rgba(255,255,255,.1)"); x.fillStyle = g; x.fillRect(0, 0, 128, 4); const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; return t; })();
+const links = LINKS.map(([a, b, tok]) => { const m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ color: tok ? 0xffa64a : 0x5ee7ff, map: flowT.clone(), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); m.material.map.needsUpdate = true; m.material.map.repeat.set(4, 1); lock.add(m); return { a: pieces.find((p) => p.k === a), b: pieces.find((p) => p.k === b), m, key: "" }; });
+// state
+const LS = { open: 0, target: 0, sel: null };
+const plb = document.createElement("div"); plb.id = "plabels"; document.body.appendChild(plb);
+pieces.forEach((p, i) => { const d = document.createElement("div"); d.className = "lb tile"; d.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}<small>${SYS[p.k][1]}</small>`; d.onclick = () => { if (LS.target < 0.5) { openLock(true); return; } selectPiece(LS.sel === p ? null : p); }; plb.appendChild(d); p.lb = d; });
+function lockView(d = 13.5) { const w = lock.localToWorld(new THREE.Vector3(0, 1.3, -0.55)); return { tgt: [w.x, w.y, w.z], dist: small() ? d * 1.35 : d }; }
+function openLock(on) { document.body.classList.toggle("lockopen", on); LS.target = on ? 1 : 0; if (!on) selectPiece(null); pieces.forEach((p, i) => (p.wait = (on ? i : 14 - i) * 0.045)); document.getElementById("ll").textContent = on ? "סגירת המנעול" : "פתיחת המנעול"; if (on) { exploded = false; stages.forEach((s) => (s.target = 0)); selected = null; showStage(null); camTo(lockView(), 1.8); } else camTo({ tgt: [0, 2.35, 0], dist: 9.8 }, 1.6); renderPieceChips(); }
+function clearSubs(p) { p.subs.forEach((s) => { p.g.remove(s.g); s.lb.remove(); }); p.subs = []; }
+function selectPiece(p) {
+  if (LS.sel && LS.sel !== p) clearSubs(LS.sel);
+  LS.sel = p; renderPieceChips();
+  if (!p) { if (LS.target) camTo(lockView(), 1.2); showPiece(null); return; }
+  // its sub-parts: small glass chips fanned around it, each with its own label
+  const list = SUBS[p.k] || []; p.subs = list.map((sd, j) => { const g = new THREE.Group(); p.g.add(g); const m = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.12, 0.05, 2, 0.02), tileMat(p.k)); m.material.emissiveIntensity = 2.2; g.add(m); g.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 30), edgeMat(0xffc98a))); g.scale.setScalar(0.001); const d = document.createElement("div"); d.className = "lb sub"; d.innerHTML = `${sd[0]}<small>${sd[1]}</small>`; plb.appendChild(d); const s = { g, m, lb: d, sd, j, n: list.length, t: 0 }; m.userData.sub = { p, s }; d.onclick = () => { p.subs.forEach((q) => (q.on = q === s)); showPiece(p, sd); }; return s; });
+  showPiece(p);
+  const wp = new THREE.Vector3(); lock.localToWorld(wp.set(0, 1.25, 1.2)); camTo({ tgt: [wp.x, wp.y, wp.z], dist: 6.4 }, 1.3);
+}
+function showPiece(p, sub) { if (!p) { panel.classList.remove("on"); return; } const [n, term, desc] = SYS[p.k]; document.getElementById("plv").textContent = sub ? `${String(pieces.indexOf(p) + 1).padStart(2, "0")} · ${n}` : `${String(pieces.indexOf(p) + 1).padStart(2, "0")} / 15`; document.getElementById("pt").innerHTML = sub ? `${sub[0]}<small>${sub[1]}</small>` : `${n}<small>${term}</small>`; document.getElementById("pd").textContent = sub ? sub[2] : desc + ` · ${(SUBS[p.k] || []).length} חלקים פנימיים: לחצו על אחד מהם.`; panel.classList.add("on"); }
+function renderPieceChips() { const ul = document.getElementById("pchips"); ul.innerHTML = ""; ul.hidden = !LS.target; document.getElementById("chips").hidden = !!LS.target; pieces.forEach((p, i) => { const li = document.createElement("li"); const b = document.createElement("button"); b.setAttribute("aria-pressed", String(LS.sel === p)); b.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}`; b.onclick = () => selectPiece(LS.sel === p ? null : p); li.appendChild(b); ul.appendChild(li); }); }
+function pickLock(e) { ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam); const hits = ray.intersectObject(lock, true); for (const h of hits) { if (h.object.isLine || h.object.isPoints || !h.object.visible) continue; if (h.object.userData.sub) return { sub: h.object.userData.sub }; if (h.object.userData.piece) return { piece: h.object.userData.piece }; if (h.object.userData.lockBody) return { body: true }; } return null; }
+const _lw = new THREE.Vector3();
+function tickLock(dt, t) {
+  LS.open += Math.sign(LS.target - LS.open) * Math.min(Math.abs(LS.target - LS.open), dt * (still ? 100 : 0.75));
+  const o = ease(LS.open);
+  shackle.position.y = 0.85 + 0.35 * ease(Math.min(1, LS.open * 2.2)); shackle.rotation.y = -1.3 * ease(Math.min(1, Math.max(0, LS.open * 2.2 - 0.4))); shackle.children.forEach((m) => { if (m.material.opacity !== undefined) m.material.opacity = 0.42 * (1 - Math.max(0, o - 0.6) / 0.4 * 0.85); });
+  keyhole.visible = o < 0.35; lockHalo.material.opacity = 0.5 * (1 - o * 0.6);
+  lock.position.y = 0.95 + Math.sin(t * 0.8) * 0.05 * (1 - o); lock.rotation.y = 0.63 + Math.sin(t * 0.4) * 0.08 * (1 - o);
+  const right = _lw.setFromMatrixColumn(cam.matrixWorld, 0).clone();
+  pieces.forEach((p, i) => {
+    if (p.wait > 0) p.wait -= dt; else p.open += Math.sign(LS.target - p.open) * Math.min(Math.abs(LS.target - p.open), dt * (still ? 100 : 0.9));
+    p.sel += ((LS.sel === p ? 1 : 0) - p.sel) * Math.min(1, dt * 4); p.hover += ((hoverPiece === p ? 1 : 0) - p.hover) * Math.min(1, dt * 10);
+    const e = ease(p.open), s = ease(p.sel), dim = LS.sel && LS.sel !== p ? 1 : 0;
+    p.g.position.copy(p.home).lerp(p.away, e); p.g.position.y += Math.sin(t * 1.1 + i) * 0.03 * e;
+    if (s > 0.001) p.g.position.lerp(new THREE.Vector3(0, 1.25, 1.2), s);
+    if (dim) { p.g.position.z -= 1.6; p.g.position.y -= 0.3; }
+    p.g.rotation.y = -(p.c - 2) * 0.42 * e * (1 - s) + Math.sin(t * 0.5 + i) * 0.12 * e * (1 - s);
+    const sc = 1 + 0.4 * e + 1.1 * s + 0.08 * p.hover - (dim ? 0.3 : 0) * e; p.g.scale.setScalar(sc);
+    p.shell.material.opacity = 0.4 - 0.16 * e - (dim ? 0.18 : 0); p.ed.material.opacity = dim ? 0.25 : 0.9; p.icon.visible = !dim; p.shell.material.emissiveIntensity = 3.2 - 1.6 * e + 1.2 * p.hover;
+    p.icon.scale.setScalar(Math.max(0.001, ease(Math.max(0, e - 0.3) / 0.7)) * (1 + 0.15 * s)); p.icon.rotation.y = t * 0.6 * e;
+    // sub-parts orbit the chosen piece
+    p.subs.forEach((q) => { q.t = Math.min(1, q.t + dt * 1.4); const a = (q.j / q.n) * Math.PI * 2 + Math.PI / 2; const r = 0.42; q.g.position.set(Math.cos(a) * r, Math.sin(a) * r * 0.72, 0.32); q.g.scale.setScalar(Math.max(0.001, ease(Math.max(0, q.t - q.j * 0.08)) / sc * 2.1)); q.g.rotation.y = Math.sin(t + q.j) * 0.2; });
+    // tile labels
+    const show = e > 0.6 && !LS.sel; p.g.getWorldPosition(_lw); _lw.y += 0.2 * sc + 0.05; _lw.project(cam); p.lb.style.left = (_lw.x + 1) / 2 * innerWidth + "px"; p.lb.style.top = (1 - _lw.y) / 2 * innerHeight + "px"; p.lb.style.opacity = show && _lw.z < 1 ? 1 : 0; p.lb.classList.toggle("on", p.hover > 0.5);
+    p.subs.forEach((q) => { q.g.getWorldPosition(_lw); const side = Math.cos((q.j / q.n) * Math.PI * 2 + Math.PI / 2) >= 0 ? 1 : -1; _lw.addScaledVector(right, side * 0.32); _lw.project(cam); q.lb.style.left = Math.min(innerWidth - 120, Math.max(120, (_lw.x + 1) / 2 * innerWidth)) + "px"; q.lb.style.top = (1 - _lw.y) / 2 * innerHeight + "px"; q.lb.style.opacity = q.t > 0.6 ? 1 : 0; q.lb.classList.toggle("l", side < 0); q.lb.classList.toggle("on", q.on); });
+  });
+  // links: re-route to where the tiles are, fade in once open, hidden while a single component is open
+  const lv = Math.max(0, (o - 0.7) / 0.3) * (LS.sel ? 0 : 1);
+  links.forEach((L) => { L.m.material.opacity = 0.85 * lv; L.m.visible = lv > 0.01; if (!L.m.visible) return; const a = L.a.g.position, b = L.b.g.position; const key = a.x.toFixed(2) + a.y.toFixed(2) + b.x.toFixed(2) + b.y.toFixed(2); if (key !== L.key) { L.key = key; const mid = a.clone().lerp(b, 0.5); mid.z += 0.35; const cv = new THREE.QuadraticBezierCurve3(a.clone(), mid, b.clone()); L.m.geometry.dispose(); L.m.geometry = new THREE.TubeGeometry(cv, 24, 0.008, 5); } L.m.material.map.offset.x = -t * 0.8; });
+}
+let hoverPiece = null;
+
+// camera choreography
+const camAnim = { t: 1 };
+function camTo({ tgt, dist }, dur = 1.6) { camAnim.t = 0; camAnim.dur = still ? 0.01 : dur; camAnim.t0 = controls.target.clone(); camAnim.t1 = new THREE.Vector3(...tgt); camAnim.d0 = cam.position.distanceTo(controls.target); camAnim.d1 = dist; }
+function focusOn(s) { const p = new THREE.Vector3(); s.o.getWorldPosition(p); const dy = exploded ? 0 : -0.75; camTo({ tgt: [p.x, p.y + dy, p.z], dist: exploded ? 11 : 10 }, 1.3); }
+const intro = { t: -1 };
+function layout() { mirror.visible = !small(); deck.material.opacity = small() ? 1 : 0.86; bokeh.enabled = !small(); const w = innerWidth, h = innerHeight; renderer.setSize(w, h); composer.setSize(w, h); cam.aspect = w / h; cam.fov = small() ? 34 : 24; if (small()) cam.clearViewOffset(); else cam.setViewOffset(w, h, w * 0.18, 0, w, h); cam.updateProjectionMatrix(); bloom.resolution.set(w, h); }
+addEventListener("resize", layout); layout();
+cam.position.set(6.5, 4.4, 9.5); controls.update();
+
+const clock = new THREE.Clock(); const _p = new THREE.Vector3(); let T = 0, xe = 0, lockFade = 1;
+function update(dt) {
+  T += dt; const t = T;
+  if (intro.t >= 0 && intro.t < 1) { intro.t = Math.min(1, intro.t + dt / (still ? 0.01 : 3.2)); const u = ease(intro.t); const a0 = new THREE.Vector3(9, 8, 13), a1 = new THREE.Vector3(5.7, 3.0, 7.9); cam.position.copy(a0.lerp(a1, u)); }
+  if (camAnim.t < 1) { camAnim.t = Math.min(1, camAnim.t + dt / camAnim.dur); const u = ease(camAnim.t); const tg = camAnim.t0.clone().lerp(camAnim.t1, u); const off = cam.position.clone().sub(controls.target).normalize(); controls.target.copy(tg); cam.position.copy(tg).addScaledVector(off, camAnim.d0 + (camAnim.d1 - camAnim.d0) * u); }
+  if (model) {
+    model.rotation.y += dt * 0.08; xe += ((exploded ? 1 : 0) - xe) * Math.min(1, dt * 1.6); rig.position.y = 3.15 + 3.9 * ease(xe);
+    stages.forEach((s, i) => {
+      if (s.wait > 0) s.wait -= dt; else s.open += Math.sign(s.target - s.open) * Math.min(Math.abs(s.target - s.open), dt * (still ? 100 : 0.9));
+      s.hover += ((hovered === s ? 1 : 0) - s.hover) * Math.min(1, dt * 8);
+      const e = ease(s.open);
+      s.o.position.copy(s.base); s.o.position.y -= s.hover * 0.04;
+      if (exploded) s.o.position.y -= ease(xe) * i * 0.78;
+      else { const sel = stages.find((q) => q.target === 1 || q.open > 0.001); if (sel) { const k = ease(sel.open); if (i > sel.i) s.o.position.y -= k * 1.5; if (i === sel.i) s.o.position.y -= k * 0.75; } }
+      s.o.rotation.y = e * (i % 2 ? 0.2 : -0.2);
+      const pe = exploded ? ease(xe) * (selected === s ? 1 : 0.75) : e;
+      s.pe = pe;
+      s.parts.forEach((p) => { p.o.position.y = p.p.y + p.mv[0] * pe; const sc = 1 + (p.mv[1] - 1) * pe; p.o.scale.set(p.s.x * sc, p.s.y, p.s.z * sc); p.o.rotation.y = p.r + p.mv[2] * pe * Math.sin(t * 0.6); });
+      const lb = labels[i]; if (lb) { s.o.getWorldPosition(_p); _p.x += 0; const r = [1.05, 0.86, 0.7, 0.56, 0.43, 0.31, 0.2][i] || 0.3; const side = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0); _p.addScaledVector(side, -(r + 0.25)); _p.project(cam); lb.style.left = ((_p.x + 1) / 2 * innerWidth) + "px"; lb.style.top = ((1 - _p.y) / 2 * innerHeight) + "px"; lb.style.opacity = (exploded || s.open > 0.3 || s.hover > 0.3 || selected === s) && _p.z < 1 ? 1 : 0; lb.classList.toggle("on", selected === s || s.hover > 0.5); }
+    });
+  }
+  if (model) { const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0); const sides = {};
+    partLabels.forEach(({ d, s, p }) => { const show = s.pe > 0.55 && (selected === s || (!selected && exploded && s.hover > 0.5)); if (!show) { d.style.opacity = 0; return; }
+      const n = (sides[s.name] = (sides[s.name] || 0) + 1); const side = n % 2 ? 1 : -1; const R = [1.05, 0.86, 0.7, 0.56, 0.43, 0.31, 0.2][s.i] || 0.3;
+      p.o.getWorldPosition(_p); const sc = 1 + (p.mv[1] - 1) * s.pe; _p.addScaledVector(right, side * (R * sc + 0.35)); _p.y += (n - 3) * 0.13; _p.project(cam);
+      const lx = Math.min(innerWidth - 110, Math.max(110, (_p.x + 1) / 2 * innerWidth)); d.style.left = lx + "px"; d.style.top = ((1 - _p.y) / 2 * innerHeight) + "px"; d.style.opacity = s.pe; d.classList.toggle("l", side < 0); }); }
+  const busyView = exploded || stages.some((q) => q.open > 0.05); lockFade += ((busyView ? 0 : 1) - lockFade) * Math.min(1, dt * 3); lock.visible = lockFade > 0.02; lock.scale.setScalar(0.6 + 0.4 * lockFade);
+  bokeh.uniforms.aperture.value = 0.0022 * (1 - 0.7 * ease(xe)) * (1 - 0.6 * ease(LS.open));
+  tickLock(dt, t); rig.visible = LS.open < 0.35; plb.style.display = lock.visible ? '' : 'none';
+  net.pm.size = 0.2 + Math.sin(t * 1.5) * 0.04;
+  controls.update();
+  bokeh.uniforms.focus.value = cam.position.distanceTo(controls.target);
+}
+function frame() { update(Math.min(clock.getDelta(), 1 / 20)); composer.render(); requestAnimationFrame(frame); }
+frame();
+if (location.search.includes("test")) window.__adv = (sec) => { for (let i = 0; i < sec * 30; i++) update(1 / 30); };
+</script>
+</body>
+</html>

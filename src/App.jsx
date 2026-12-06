@@ -15,6 +15,7 @@ import { HomePage } from "./pages/Home.jsx";
 import { PathPage } from "./pages/Path.jsx";
 import { PeoplePage } from "./pages/people/People.jsx";
 import { QuizPage } from "./pages/Quiz.jsx";
+import { IyurPage } from "./pages/Iyur.jsx";
 import { ResidentPage } from "./pages/Resident.jsx";
 import { SolutionPage } from "./pages/solution/Solution.jsx";
 import { useRoute } from "./router.js";
@@ -103,7 +104,9 @@ export function App() {
               ? "מילון מהיר"
               : o.page === "people"
                 ? "המומחים"
-                : o.page === "gallery"
+                : o.page === "iyur"
+                  ? "איור: המערכת בתוך מנעול"
+                  : o.page === "gallery"
                   ? "האנשים שבנו את העתיד"
                   : o.page === "home"
                     ? "כל הנושאים"
@@ -137,6 +140,7 @@ export function App() {
         {o.page === "solution" && <SolutionPage />}
         {o.page === "film" && <FilmPage />}
         {o.page === "resident" && <ResidentPage />}
+        {o.page === "iyur" && <IyurPage />}
         {o.page === "explore" && (
           <ExplorerErrorBoundary>
             <React.Suspense

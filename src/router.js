@@ -60,6 +60,10 @@ export function parseHash(o) {
                               ? {
                                   page: "resident",
                                 }
+                              : e === "iyur"
+                              ? {
+                                  page: "iyur",
+                                }
                               : {
                                   page: "solution",
                                 };
@@ -73,6 +77,7 @@ export const routes = {
   film: "#/film",
   explore: "#/explore",
   resident: "#/resident",
+  iyur: "#/iyur",
   home: "#/topics",
   category: (o) => `#/category/${o}`,
   concept: (o) => `#/concept/${o}`,

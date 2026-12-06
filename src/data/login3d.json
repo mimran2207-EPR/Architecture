@@ -1,0 +1,1210 @@
+{
+  "_generated": "by scripts/build-login3d.mjs from film/src/beats.json and src/data/login3d-catalog.json — do not edit",
+  "nodes": [
+    {
+      "id": "phone",
+      "name": "הטלפון",
+      "sub": "של המשתמשת",
+      "color": "#94a3b8",
+      "x": -12.7,
+      "z": -9,
+      "device": "phone",
+      "does": [
+        "מקבל את קוד ה-OTP ב-SMS או ב-Email",
+        "המשתמשת מקלידה את הקוד בדפדפן"
+      ],
+      "ref": "V2 §6, שלב 5"
+    },
+    {
+      "id": "provider",
+      "name": "Delivery Provider",
+      "sub": "ספק משלוח",
+      "color": "#94a3b8",
+      "x": -3,
+      "z": -9,
+      "device": "router",
+      "does": [
+        "ספק חיצוני שמוסר את ההודעה לטלפון",
+        "מקבל את ההודעה רק מ-CommsGateway"
+      ],
+      "ref": "CommsGatewayService V2"
+    },
+    {
+      "id": "comms",
+      "name": "CommsGateway",
+      "sub": "משלוח SMS / Email",
+      "color": "#60a5fa",
+      "x": 7,
+      "z": -9,
+      "device": "switch",
+      "does": [
+        "שולח OTP בלבד, בשם IdentityService",
+        "אינו מאמת את הקוד",
+        "מקבל מ-IdentityService רק Service JWT, בלי User JWT"
+      ],
+      "ref": "V2 §2, מבנה Access Tokens"
+    },
+    {
+      "id": "browser",
+      "name": "Browser · Angular",
+      "sub": "SPA בדפדפן",
+      "color": "#f43f5e",
+      "x": -12.7,
+      "z": 0.3,
+      "device": "desktop",
+      "does": [
+        "מתקשר רק עם ה-BFF, באמצעות Session Cookie אטום",
+        "אינו מחזיק User JWT פנימי או Credentials למשאבים"
+      ],
+      "ref": "V2 §2"
+    },
+    {
+      "id": "bff",
+      "name": "BFF",
+      "sub": "Backend for Frontend",
+      "color": "#f5b942",
+      "x": -3.8,
+      "z": 0.3,
+      "device": "rack",
+      "does": [
+        "פותח את תהליך ה-Login ומגן עליו (Pre-auth Binding, CSRF)",
+        "פונה ל-IdentityService ול-Backend Services עם Service JWT",
+        "בודק Session ב-Redis לפני כל בקשה בשם משתמש"
+      ],
+      "ref": "V2 §2, §6, §7"
+    },
+    {
+      "id": "identity",
+      "name": "IdentityService",
+      "sub": "הזדהות · Sessions · Tokens",
+      "color": "#2dd4bf",
+      "x": 5,
+      "z": 0.3,
+      "device": "rack",
+      "does": [
+        "מנהל Authentication, Sessions, JWT והרשאות עסקיות",
+        "יוצר LoginAttempt ו-OTP Challenge ומאמת את הקוד",
+        "מנפיק User JWT ומחשב entitlements מ-Roles ו-Allow/Deny"
+      ],
+      "ref": "V2 §1, §6"
+    },
+    {
+      "id": "mgmt",
+      "name": "Management DB",
+      "sub": "PostgreSQL",
+      "color": "#818cf8",
+      "x": 13.8,
+      "z": 0.3,
+      "device": "storage",
+      "does": [
+        "Projection של משתמשים ו-Memberships",
+        "Identity Links, הרשאות וחסימות",
+        "נקרא מחדש בכל חידוש JWT"
+      ],
+      "ref": "V2 §2, §7"
+    },
+    {
+      "id": "tenantdb",
+      "name": "Tenant SQL Server",
+      "sub": "מסד לכל Tenant",
+      "color": "#94a3b8",
+      "x": -12.7,
+      "z": 8.7,
+      "device": "storage",
+      "does": [
+        "נתוני העבודה של כל רשות",
+        "Backend Services מתחברים אליו ישירות"
+      ],
+      "ref": "V2 §2"
+    },
+    {
+      "id": "backend",
+      "name": "Backend Services",
+      "sub": "אימות JWT · Permissions",
+      "color": "#4ade80",
+      "x": -3.8,
+      "z": 8.7,
+      "device": "rack",
+      "does": [
+        "מאמתים Service JWT ב-Authorization ו-User JWT ב-X-User-Token",
+        "אוכפים entitlements ותנאים עסקיים, כמו בעלות על רשומה"
+      ],
+      "ref": "V2 §2, מבנה Access Tokens"
+    },
+    {
+      "id": "redis",
+      "name": "System Redis",
+      "sub": "Sessions · Challenges",
+      "color": "#fb7a5a",
+      "x": 5,
+      "z": 8.7,
+      "device": "appliance",
+      "does": [
+        "Sessions, והמקום היחיד לשימוש חוזר ב-User JWT",
+        "LoginAttempts, Challenges ומוני ניסיונות"
+      ],
+      "ref": "V2 §2"
+    }
+  ],
+  "edges": [
+    [
+      "browser",
+      "bff"
+    ],
+    [
+      "bff",
+      "identity"
+    ],
+    [
+      "identity",
+      "comms"
+    ],
+    [
+      "comms",
+      "provider"
+    ],
+    [
+      "provider",
+      "phone"
+    ],
+    [
+      "identity",
+      "redis"
+    ],
+    [
+      "identity",
+      "mgmt"
+    ],
+    [
+      "bff",
+      "redis"
+    ],
+    [
+      "bff",
+      "backend"
+    ],
+    [
+      "backend",
+      "tenantdb"
+    ]
+  ],
+  "stops": [
+    {
+      "id": "intro",
+      "chip": "IdentityService · V2",
+      "title": "Login באמצעות OTP"
+    },
+    {
+      "id": "cast",
+      "chip": "הרכיבים",
+      "title": "מי מדבר עם מי"
+    },
+    {
+      "id": "pre",
+      "chip": "תנאי מקדים",
+      "title": "Service JWT ל-BFF"
+    },
+    {
+      "id": "1",
+      "chip": "שלב 1 מתוך 10",
+      "title": "בקשת Login"
+    },
+    {
+      "id": "2",
+      "chip": "שלב 2 מתוך 10",
+      "title": "LoginAttempt"
+    },
+    {
+      "id": "3",
+      "chip": "שלב 3 מתוך 10",
+      "title": "ערוץ המשלוח"
+    },
+    {
+      "id": "4",
+      "chip": "שלב 4 מתוך 10",
+      "title": "OTP Challenge"
+    },
+    {
+      "id": "5",
+      "chip": "שלב 5 מתוך 10",
+      "title": "משלוח הקוד"
+    },
+    {
+      "id": "6",
+      "chip": "שלב 6 מתוך 10",
+      "title": "אימות הקוד"
+    },
+    {
+      "id": "7",
+      "chip": "שלבים 7–8 מתוך 10",
+      "title": "בחירת Tenant"
+    },
+    {
+      "id": "9",
+      "chip": "שלב 9 מתוך 10",
+      "title": "Session + User JWT"
+    },
+    {
+      "id": "10",
+      "chip": "שלב 10 מתוך 10",
+      "title": "Session Cookie"
+    },
+    {
+      "id": "jwt",
+      "chip": "Access Token פנימי",
+      "title": "מבנה User JWT"
+    },
+    {
+      "id": "biz",
+      "chip": "אחרי ה-Login",
+      "title": "בקשה עסקית"
+    },
+    {
+      "id": "end",
+      "chip": "סיכום",
+      "title": "מה נשמר איפה"
+    }
+  ],
+  "kinds": {
+    "req": {
+      "name": "בקשה / תשובה",
+      "color": "#e8ecf6"
+    },
+    "svc": {
+      "name": "Service JWT",
+      "color": "#5eead4"
+    },
+    "usr": {
+      "name": "User JWT",
+      "color": "#c084fc"
+    },
+    "cookie": {
+      "name": "Session Cookie",
+      "color": "#f5b942"
+    },
+    "secret": {
+      "name": "סוד (Handle / Token)",
+      "color": "#fb7185"
+    },
+    "otp": {
+      "name": "OTP",
+      "color": "#fb923c"
+    },
+    "state": {
+      "name": "מצב שנשמר",
+      "color": "#93c5fd"
+    }
+  },
+  "beats": [
+    {
+      "id": "a1",
+      "stop": "intro",
+      "text": "Login באמצעות OTP. מקצה לקצה.",
+      "focus": [
+        "phone",
+        "provider",
+        "comms",
+        "browser",
+        "bff",
+        "identity",
+        "mgmt",
+        "tenantdb",
+        "backend",
+        "redis"
+      ],
+      "packets": [],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/a1.mp3",
+      "hold": 5300
+    },
+    {
+      "id": "a2",
+      "stop": "intro",
+      "text": "שבעה רכיבים. עשרה שלבים. שני סוגי Tokens.",
+      "focus": [
+        "phone",
+        "provider",
+        "comms",
+        "browser",
+        "bff",
+        "identity",
+        "mgmt",
+        "tenantdb",
+        "backend",
+        "redis"
+      ],
+      "packets": [],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/a2.mp3",
+      "hold": 7367
+    },
+    {
+      "id": "c1",
+      "stop": "cast",
+      "text": "בדפדפן רץ Angular. הוא מדבר רק עם ה-BFF.",
+      "focus": [
+        "browser",
+        "bff"
+      ],
+      "packets": [],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/c1.mp3",
+      "hold": 6233
+    },
+    {
+      "id": "c2",
+      "stop": "cast",
+      "text": "ה-BFF פונה ל-IdentityService ול-Backend Services.",
+      "focus": [
+        "bff",
+        "identity",
+        "backend"
+      ],
+      "packets": [],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/c2.mp3",
+      "hold": 4367
+    },
+    {
+      "id": "c3",
+      "stop": "cast",
+      "text": "לצד Identity: System Redis ו-Management DB, שהוא PostgreSQL.",
+      "focus": [
+        "identity",
+        "redis",
+        "mgmt"
+      ],
+      "packets": [],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/c3.mp3",
+      "hold": 5800
+    },
+    {
+      "id": "c4",
+      "stop": "cast",
+      "text": "ו-CommsGateway, ששולח את הקוד ולא מאמת אותו.",
+      "focus": [
+        "comms",
+        "provider",
+        "phone"
+      ],
+      "packets": [],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/c4.mp3",
+      "hold": 5100
+    },
+    {
+      "id": "p1",
+      "stop": "pre",
+      "text": "לפני הכול: ה-BFF מזדהה עם Client ID ו-Client Secret.",
+      "focus": [
+        "bff",
+        "identity"
+      ],
+      "packets": [
+        {
+          "from": "bff",
+          "to": "identity",
+          "label": "POST /service-tokens",
+          "kind": "req"
+        }
+      ],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/p1.mp3",
+      "hold": 5467
+    },
+    {
+      "id": "p2",
+      "stop": "pre",
+      "text": "ומקבל Service JWT, שנשמר אצלו עד התפוגה.",
+      "focus": [
+        "bff",
+        "identity"
+      ],
+      "packets": [
+        {
+          "from": "identity",
+          "to": "bff",
+          "label": "Service JWT",
+          "kind": "svc"
+        }
+      ],
+      "gain": [
+        [
+          "bff",
+          "Service JWT",
+          "svc"
+        ]
+      ],
+      "lose": [],
+      "audio": "audio/login3d/p2.mp3",
+      "hold": 5333
+    },
+    {
+      "id": "s1a",
+      "stop": "1",
+      "text": "שלב אחת. Angular שולח תעודת זהות, ו-Tenant ID אופציונלי.",
+      "focus": [
+        "browser",
+        "bff"
+      ],
+      "packets": [
+        {
+          "from": "browser",
+          "to": "bff",
+          "label": "nationalId · tenantId?",
+          "kind": "req"
+        }
+      ],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/s1a.mp3",
+      "hold": 7233
+    },
+    {
+      "id": "s1b",
+      "stop": "1",
+      "text": "ה-BFF יוצר Pre-auth Binding, ומגן על התהליך ב-CSRF.",
+      "focus": [
+        "browser",
+        "bff"
+      ],
+      "packets": [],
+      "gain": [
+        [
+          "bff",
+          "Pre-auth Binding",
+          "state"
+        ]
+      ],
+      "lose": [],
+      "audio": "audio/login3d/s1b.mp3",
+      "hold": 6833
+    },
+    {
+      "id": "s2a",
+      "stop": "2",
+      "text": "שלב שתיים. ה-BFF קורא ל-login-attempts, עם ה-Service JWT.",
+      "focus": [
+        "bff",
+        "identity"
+      ],
+      "packets": [
+        {
+          "from": "bff",
+          "to": "identity",
+          "label": "POST /login-attempts",
+          "kind": "svc"
+        }
+      ],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/s2a.mp3",
+      "hold": 6233
+    },
+    {
+      "id": "s2b",
+      "stop": "2",
+      "text": "Identity בודק את ה-Projection ואת המדיניות.",
+      "focus": [
+        "identity",
+        "mgmt",
+        "redis"
+      ],
+      "packets": [
+        {
+          "from": "identity",
+          "to": "mgmt",
+          "label": "user · policy",
+          "kind": "req"
+        },
+        {
+          "from": "identity",
+          "to": "redis",
+          "label": "LoginAttempt",
+          "kind": "state"
+        }
+      ],
+      "gain": [
+        [
+          "redis",
+          "LoginAttempt",
+          "state"
+        ]
+      ],
+      "lose": [],
+      "audio": "audio/login3d/s2b.mp3",
+      "hold": 3867
+    },
+    {
+      "id": "s2c",
+      "stop": "2",
+      "text": "חוזרים attempt ID, flow token, והתוצאה: otpRequired.",
+      "focus": [
+        "bff",
+        "identity"
+      ],
+      "packets": [
+        {
+          "from": "identity",
+          "to": "bff",
+          "label": "loginAttemptId · flowToken · otpRequired",
+          "kind": "req"
+        }
+      ],
+      "gain": [
+        [
+          "bff",
+          "flowToken",
+          "secret"
+        ]
+      ],
+      "lose": [],
+      "audio": "audio/login3d/s2c.mp3",
+      "hold": 6833
+    },
+    {
+      "id": "s2d",
+      "stop": "2",
+      "text": "ה-flow token נשאר ב-BFF. לדפדפן עובר רק UI state.",
+      "focus": [
+        "browser",
+        "bff"
+      ],
+      "packets": [
+        {
+          "from": "bff",
+          "to": "browser",
+          "label": "UI state",
+          "kind": "req"
+        }
+      ],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/s2d.mp3",
+      "hold": 7333
+    },
+    {
+      "id": "s3",
+      "stop": "3",
+      "text": "שלב שלוש. ערוץ המשלוח. ב-Fixed Channel הוא נקבע בשרת. ב-User Choice המשתמשת בוחרת.",
+      "focus": [
+        "browser",
+        "bff",
+        "identity"
+      ],
+      "packets": [],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/s3.mp3",
+      "hold": 11033
+    },
+    {
+      "id": "s4a",
+      "stop": "4",
+      "text": "שלב ארבע. בקשת OTP, עם X-Login-Flow-Token.",
+      "focus": [
+        "bff",
+        "identity"
+      ],
+      "packets": [
+        {
+          "from": "bff",
+          "to": "identity",
+          "label": "POST /login-attempts/{id}/otp",
+          "kind": "svc"
+        }
+      ],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/s4a.mp3",
+      "hold": 6433
+    },
+    {
+      "id": "s4b",
+      "stop": "4",
+      "text": "הקוד אקראי קריפטוגרפי. ב-Redis נשמר רק Verifier מוגן.",
+      "focus": [
+        "identity",
+        "redis"
+      ],
+      "packets": [
+        {
+          "from": "identity",
+          "to": "redis",
+          "label": "Challenge · Verifier",
+          "kind": "state"
+        }
+      ],
+      "gain": [
+        [
+          "redis",
+          "OTP Challenge",
+          "otp"
+        ]
+      ],
+      "lose": [],
+      "audio": "audio/login3d/s4b.mp3",
+      "hold": 6467
+    },
+    {
+      "id": "s4c",
+      "stop": "4",
+      "text": "התשובה: 202. הבקשה התקבלה לטיפול. זה לא אישור מסירה.",
+      "focus": [
+        "bff",
+        "identity"
+      ],
+      "packets": [
+        {
+          "from": "identity",
+          "to": "bff",
+          "label": "202 Accepted",
+          "kind": "req"
+        }
+      ],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/s4c.mp3",
+      "hold": 8567
+    },
+    {
+      "id": "s4d",
+      "stop": "4",
+      "text": "הדפדפן מקבל הודעה אחידה, לכל חשבון. כך נמנע Enumeration.",
+      "focus": [
+        "browser",
+        "bff"
+      ],
+      "packets": [
+        {
+          "from": "bff",
+          "to": "browser",
+          "label": "הודעה אחידה",
+          "kind": "req"
+        }
+      ],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/s4d.mp3",
+      "hold": 7767
+    },
+    {
+      "id": "s5a",
+      "stop": "5",
+      "text": "שלב חמש. Identity פונה ל-Comms, עם Service JWT בלבד.",
+      "focus": [
+        "identity",
+        "comms"
+      ],
+      "packets": [
+        {
+          "from": "identity",
+          "to": "comms",
+          "label": "POST /messages/sms",
+          "kind": "svc"
+        }
+      ],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/s5a.mp3",
+      "hold": 6500
+    },
+    {
+      "id": "s5b",
+      "stop": "5",
+      "text": "Comms מגיש לספק המשלוח, והקוד מגיע לטלפון.",
+      "focus": [
+        "comms",
+        "provider",
+        "phone"
+      ],
+      "packets": [
+        {
+          "from": "comms",
+          "to": "provider",
+          "label": "submit",
+          "kind": "otp"
+        },
+        {
+          "from": "provider",
+          "to": "phone",
+          "label": "OTP",
+          "kind": "otp"
+        }
+      ],
+      "gain": [
+        [
+          "phone",
+          "OTP",
+          "otp"
+        ]
+      ],
+      "lose": [],
+      "audio": "audio/login3d/s5b.mp3",
+      "hold": 5700
+    },
+    {
+      "id": "s6a",
+      "stop": "6",
+      "text": "שלב שש. המשתמשת מקלידה את הקוד, וה-BFF שולח אותו לאימות.",
+      "focus": [
+        "browser",
+        "bff",
+        "identity"
+      ],
+      "packets": [
+        {
+          "from": "browser",
+          "to": "bff",
+          "label": "code",
+          "kind": "otp"
+        },
+        {
+          "from": "bff",
+          "to": "identity",
+          "label": "POST /otp-challenges/{id}/verify",
+          "kind": "svc"
+        }
+      ],
+      "gain": [],
+      "lose": [
+        [
+          "phone",
+          "OTP"
+        ]
+      ],
+      "audio": "audio/login3d/s6a.mp3",
+      "hold": 7500
+    },
+    {
+      "id": "s6b",
+      "stop": "6",
+      "text": "Identity מאמת וצורך את ה-Challenge, בפעולה אטומית אחת.",
+      "focus": [
+        "identity",
+        "redis",
+        "mgmt"
+      ],
+      "packets": [
+        {
+          "from": "identity",
+          "to": "redis",
+          "label": "verify + consume",
+          "kind": "state"
+        }
+      ],
+      "gain": [],
+      "lose": [
+        [
+          "redis",
+          "OTP Challenge"
+        ]
+      ],
+      "audio": "audio/login3d/s6b.mp3",
+      "hold": 5500
+    },
+    {
+      "id": "s7a",
+      "stop": "7",
+      "text": "שלבים שבע ושמונה. Tenant. Membership יחיד נבחר אוטומטית.",
+      "focus": [
+        "bff",
+        "identity",
+        "mgmt"
+      ],
+      "packets": [
+        {
+          "from": "identity",
+          "to": "mgmt",
+          "label": "memberships · policy",
+          "kind": "req"
+        }
+      ],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/s7a.mp3",
+      "hold": 7667
+    },
+    {
+      "id": "s7b",
+      "stop": "7",
+      "text": "כמה Memberships? חוזר tenantSelectionRequired, והמשתמשת בוחרת.",
+      "focus": [
+        "browser",
+        "bff",
+        "identity"
+      ],
+      "packets": [
+        {
+          "from": "identity",
+          "to": "bff",
+          "label": "tenantSelectionRequired",
+          "kind": "req"
+        },
+        {
+          "from": "bff",
+          "to": "identity",
+          "label": "POST /login-attempts/{id}/tenant",
+          "kind": "svc"
+        }
+      ],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/s7b.mp3",
+      "hold": 7767
+    },
+    {
+      "id": "s9a",
+      "stop": "9",
+      "text": "שלב תשע. Identity יוצר Session ו-User JWT, ל-Tenant אחד בלבד, ושומר אותם ב-Redis.",
+      "focus": [
+        "identity",
+        "redis"
+      ],
+      "packets": [
+        {
+          "from": "identity",
+          "to": "redis",
+          "label": "Session · User JWT",
+          "kind": "usr"
+        }
+      ],
+      "gain": [
+        [
+          "redis",
+          "Session",
+          "state"
+        ],
+        [
+          "redis",
+          "User JWT",
+          "usr"
+        ]
+      ],
+      "lose": [
+        [
+          "redis",
+          "LoginAttempt"
+        ]
+      ],
+      "audio": "audio/login3d/s9a.mp3",
+      "hold": 7867
+    },
+    {
+      "id": "s9b",
+      "stop": "9",
+      "text": "ל-BFF חוזר session handle. הוא סוד.",
+      "focus": [
+        "bff",
+        "identity"
+      ],
+      "packets": [
+        {
+          "from": "identity",
+          "to": "bff",
+          "label": "sessionEstablished · sessionHandle",
+          "kind": "secret"
+        }
+      ],
+      "gain": [
+        [
+          "bff",
+          "sessionHandle",
+          "secret"
+        ]
+      ],
+      "lose": [
+        [
+          "bff",
+          "flowToken"
+        ],
+        [
+          "bff",
+          "Pre-auth Binding"
+        ]
+      ],
+      "audio": "audio/login3d/s9b.mp3",
+      "hold": 5833
+    },
+    {
+      "id": "s10a",
+      "stop": "10",
+      "text": "שלב עשר. ה-BFF מגדיר Cookie: Secure ו-HttpOnly.",
+      "focus": [
+        "browser",
+        "bff"
+      ],
+      "packets": [
+        {
+          "from": "bff",
+          "to": "browser",
+          "label": "Set-Cookie · Secure · HttpOnly",
+          "kind": "cookie"
+        }
+      ],
+      "gain": [
+        [
+          "browser",
+          "Session Cookie",
+          "cookie"
+        ]
+      ],
+      "lose": [],
+      "audio": "audio/login3d/s10a.mp3",
+      "hold": 6267
+    },
+    {
+      "id": "s10b",
+      "stop": "10",
+      "text": "ה-User JWT וה-flow token לא מגיעים לדפדפן.",
+      "focus": [
+        "browser",
+        "bff",
+        "redis"
+      ],
+      "packets": [],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/s10b.mp3",
+      "hold": 4567
+    },
+    {
+      "id": "j1",
+      "stop": "jwt",
+      "text": "מה יש בתוך User JWT?",
+      "focus": [
+        "phone",
+        "provider",
+        "comms",
+        "browser",
+        "bff",
+        "identity",
+        "mgmt",
+        "tenantdb",
+        "backend",
+        "redis"
+      ],
+      "packets": [],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/j1.mp3",
+      "hold": 3000
+    },
+    {
+      "id": "j2",
+      "stop": "jwt",
+      "text": "sub, tenant id יחיד, sid, ו-entitlements.",
+      "focus": [
+        "phone",
+        "provider",
+        "comms",
+        "browser",
+        "bff",
+        "identity",
+        "mgmt",
+        "tenantdb",
+        "backend",
+        "redis"
+      ],
+      "packets": [],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/j2.mp3",
+      "hold": 5300
+    },
+    {
+      "id": "j3",
+      "stop": "jwt",
+      "text": "בלי roles, בלי OTP, ובלי פרטי קשר.",
+      "focus": [
+        "phone",
+        "provider",
+        "comms",
+        "browser",
+        "bff",
+        "identity",
+        "mgmt",
+        "tenantdb",
+        "backend",
+        "redis"
+      ],
+      "packets": [],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/j3.mp3",
+      "hold": 5333
+    },
+    {
+      "id": "b1",
+      "stop": "biz",
+      "text": "ועכשיו, בקשה עסקית. הדפדפן שולח רק את ה-Cookie.",
+      "focus": [
+        "browser",
+        "bff"
+      ],
+      "packets": [
+        {
+          "from": "browser",
+          "to": "bff",
+          "label": "Session Cookie",
+          "kind": "cookie"
+        }
+      ],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/b1.mp3",
+      "hold": 6333
+    },
+    {
+      "id": "b2",
+      "stop": "biz",
+      "text": "ה-BFF קורא את ה-Session מ-Redis.",
+      "focus": [
+        "bff",
+        "redis"
+      ],
+      "packets": [
+        {
+          "from": "bff",
+          "to": "redis",
+          "label": "session · JWT expiry",
+          "kind": "state"
+        }
+      ],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/b2.mp3",
+      "hold": 2933
+    },
+    {
+      "id": "b3",
+      "stop": "biz",
+      "text": "ושולח ל-Backend שני Tokens. Service JWT ב-Authorization, ו-User JWT ב-X-User-Token.",
+      "focus": [
+        "bff",
+        "backend",
+        "tenantdb"
+      ],
+      "packets": [
+        {
+          "from": "bff",
+          "to": "backend",
+          "label": "Authorization: Bearer",
+          "kind": "svc"
+        },
+        {
+          "from": "bff",
+          "to": "backend",
+          "label": "X-User-Token",
+          "kind": "usr"
+        }
+      ],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/b3.mp3",
+      "hold": 7200
+    },
+    {
+      "id": "b4",
+      "stop": "biz",
+      "text": "פג ה-JWT? Identity קורא מחדש את ההרשאות מה-DB. בלי להעתיק מה-Token הישן.",
+      "focus": [
+        "bff",
+        "identity",
+        "mgmt"
+      ],
+      "packets": [
+        {
+          "from": "bff",
+          "to": "identity",
+          "label": "POST /sessions/{id}/refresh",
+          "kind": "svc"
+        },
+        {
+          "from": "identity",
+          "to": "mgmt",
+          "label": "reload permissions",
+          "kind": "req"
+        }
+      ],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/b4.mp3",
+      "hold": 9167
+    },
+    {
+      "id": "e1",
+      "stop": "end",
+      "text": "לסיכום. בדפדפן: Cookie אטום בלבד.",
+      "focus": [
+        "phone",
+        "provider",
+        "comms",
+        "browser",
+        "bff",
+        "identity",
+        "mgmt",
+        "tenantdb",
+        "backend",
+        "redis"
+      ],
+      "packets": [],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/e1.mp3",
+      "hold": 5700
+    },
+    {
+      "id": "e2",
+      "stop": "end",
+      "text": "ה-Tokens נשארים בצד השרת.",
+      "focus": [
+        "phone",
+        "provider",
+        "comms",
+        "browser",
+        "bff",
+        "identity",
+        "mgmt",
+        "tenantdb",
+        "backend",
+        "redis"
+      ],
+      "packets": [],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/e2.mp3",
+      "hold": 3033
+    },
+    {
+      "id": "e3",
+      "stop": "end",
+      "text": "Session אחד. Tenant אחד.",
+      "focus": [
+        "phone",
+        "provider",
+        "comms",
+        "browser",
+        "bff",
+        "identity",
+        "mgmt",
+        "tenantdb",
+        "backend",
+        "redis"
+      ],
+      "packets": [],
+      "gain": [],
+      "lose": [],
+      "audio": "audio/login3d/e3.mp3",
+      "hold": 7500
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+// Cloudflare Worker "tech-eye-level". Restored on 2026-12-06 from the live deployment (last deploy 2026-11-16).
+// `npm run deploy` builds the site into ./dist and uploads it with the worker.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tech-eye-level",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "upload_source_maps": true,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  },
+  "kv_namespaces": [
+    { "binding": "ASK_KV", "id": "a9333776fbd24c8587befef972fb777c" }
+  ]
+  // Secret (not in the repo): ANTHROPIC_API_KEY — already set in Cloudflare.
+  // To change it: npx wrangler secret put ANTHROPIC_API_KEY
+}

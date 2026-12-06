@@ -1,0 +1,1652 @@
+{
+  "browser-first": {
+    "name": "Tim Berners-Lee",
+    "role": "המציא את הרשת העולמית ואת הדפדפן הראשון, 1990",
+    "wiki": "https://he.wikipedia.org/wiki/טים_ברנרס-לי",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-tim-berners-lee",
+      "credit": "Web Summit",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tim_Berners-Lee_at_the_2025_Web_Summit_(Cropped).jpg"
+    },
+    "nameHe": "טים ברנרס־לי"
+  },
+  "bff": {
+    "name": "Sam Newman",
+    "role": "הפיץ את דפוס Backends for Frontends ב־2015 (על בסיס עבודת פיל קלסאדו)",
+    "wiki": "https://samnewman.io/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "סם ניומן"
+  },
+  "domain-services": {
+    "name": "Eric Evans",
+    "role": "טבע את Domain-Driven Design בספרו מ־2003",
+    "wiki": "https://www.domainlanguage.com/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "אריק אוונס"
+  },
+  "tenant-isolation": {
+    "name": "Fernando J. Corbató",
+    "role": "חלוץ מערכות השיתוף בזמן (CTSS) והפרדה בין משתמשים, 1961",
+    "wiki": "https://en.wikipedia.org/wiki/Fernando_J._Corbat%C3%B3",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-fernando-j-corbat",
+      "credit": "Jason Dorfman, MIT CSAIL photographer",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fernando_Corbato.jpg"
+    },
+    "nameHe": "פרננדו קורבטו"
+  },
+  "async-by-design": {
+    "name": "Carl Hewitt",
+    "role": "הגה את מודל השחקנים להעברת הודעות אסינכרונית, 1973",
+    "wiki": "https://en.wikipedia.org/wiki/Carl_Hewitt",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-carl-hewitt",
+      "credit": "28bytes (edited by Tim Davenport)",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hewitt-Carl-2008.jpg"
+    },
+    "nameHe": "קרל יואיט"
+  },
+  "least-privilege": {
+    "name": "Jerome H. Saltzer",
+    "role": "ניסח עם מייקל שרדר את עקרון ההרשאה המינימלית, 1975",
+    "wiki": "https://en.wikipedia.org/wiki/Jerry_Saltzer",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "ג׳רום זלצר"
+  },
+  "distributed-monolith": {
+    "name": "Martin Fowler",
+    "role": "הגדיר עם ג׳יימס לואיס את ארכיטקטורת המיקרו־שירותים, 2014",
+    "wiki": "https://en.wikipedia.org/wiki/Martin_Fowler_(software_engineer)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-martin-fowler",
+      "credit": "Webysther Nunes",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Webysther_20150414193208_-_Martin_Fowler.jpg"
+    },
+    "nameHe": "מרטין פאולר"
+  },
+  "deployable": {
+    "name": "Jez Humble",
+    "role": "שותף לכתיבת הספר Continuous Delivery, 2010",
+    "wiki": "https://jezhumble.net/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "ג׳ז האמבל"
+  },
+  "oidc": {
+    "name": "Nat Sakimura",
+    "role": "העורך הראשי של תקן OpenID Connect, 2014",
+    "wiki": "https://nat.sakimura.org/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "נט סאקימורה"
+  },
+  "rbac": {
+    "name": "D. Richard Kuhn",
+    "role": "הגדיר עם דייוויד פרייולו את מודל RBAC ב־NIST, 1992",
+    "wiki": "https://en.wikipedia.org/wiki/D._Richard_Kuhn",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-d-richard-kuhn",
+      "credit": "National Institute of Standards and Technology",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:D.Richard_Kuhn.jpg"
+    },
+    "nameHe": "ריצ׳רד קון"
+  },
+  "csrf": {
+    "name": "Norm Hardy",
+    "role": "תיאר ב־1988 את בעיית ה־Confused Deputy שבבסיס CSRF",
+    "wiki": "http://cap-lore.com/CapTheory/ConfusedDeputy.html",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "נורם הרדי"
+  },
+  "rate-limiting": {
+    "name": "Jonathan S. Turner",
+    "role": "מיוחס לו התיאור המקורי של אלגוריתם הדלי הדולף, 1986",
+    "wiki": "https://en.wikipedia.org/wiki/Jonathan_S._Turner",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "ג׳ונתן טרנר"
+  },
+  "aggregation": {
+    "name": "Chris Richardson",
+    "role": "תיעד את דפוסי API Gateway ו־API Composition ב־microservices.io",
+    "wiki": "https://chrisrichardson.net/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "כריס ריצ׳רדסון"
+  },
+  "angular": {
+    "name": "Miško Hevery",
+    "role": "יצר את AngularJS, 2009",
+    "wiki": "https://github.com/mhevery",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "מישקו הברי"
+  },
+  "spike": {
+    "name": "Ward Cunningham",
+    "role": "מקור המונח Spike בתכנות אקסטרים (עם קנט בק)",
+    "wiki": "https://he.wikipedia.org/wiki/וורד_קנינגהם",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-ward-cunningham",
+      "credit": "Carrigg Photography for the Wikimedia Foundation",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ward_Cunningham_-_Commons-1_(cropped).jpg"
+    },
+    "nameHe": "וורד קנינגהם"
+  },
+  "dotnet": {
+    "name": "Scott Guthrie",
+    "role": "יצר עם מארק אנדרס את ASP.NET, 1997",
+    "wiki": "https://en.wikipedia.org/wiki/Scott_Guthrie",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-scott-guthrie",
+      "credit": "Jeff Sandquist",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MIX_Keynote-Scott_Guthrie_09_MS_05_2007.jpg"
+    },
+    "nameHe": "סקוט גאתרי"
+  },
+  "data-access": {
+    "name": "Martin Fowler",
+    "role": "תיעד את דפוסי Repository ו־Data Mapper לגישה לנתונים, 2002",
+    "wiki": "https://en.wikipedia.org/wiki/Martin_Fowler_(software_engineer)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-martin-fowler",
+      "credit": "Webysther Nunes",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Webysther_20150414193208_-_Martin_Fowler.jpg"
+    },
+    "nameHe": "מרטין פאולר"
+  },
+  "sql-server": {
+    "name": "Donald D. Chamberlin",
+    "role": "שותף להמצאת שפת SQL ב־IBM, 1974",
+    "wiki": "https://en.wikipedia.org/wiki/Donald_Chamberlin",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-donald-d-chamberlin",
+      "credit": "Dicklyon",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Don_Chamberlin_(cropped).jpg"
+    },
+    "nameHe": "דונלד צ׳מברלין"
+  },
+  "vm": {
+    "name": "Robert Creasy",
+    "role": "הוביל את CP-40 ב־IBM, מערכת המכונות הווירטואליות הראשונה, 1964",
+    "wiki": "https://en.wikipedia.org/wiki/Robert_Creasy",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "רוברט קריסי"
+  },
+  "postgresql": {
+    "name": "Michael Stonebraker",
+    "role": "הוביל את פרויקט Postgres באוניברסיטת ברקלי, 1986",
+    "wiki": "https://en.wikipedia.org/wiki/Michael_Stonebraker",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-michael-stonebraker",
+      "credit": "David.Monniaux",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Michael_Stonebraker_P1120062.jpg"
+    },
+    "nameHe": "מייקל סטונבריקר"
+  },
+  "redis": {
+    "name": "Salvatore Sanfilippo",
+    "role": "יצר את Redis, 2009",
+    "wiki": "https://en.wikipedia.org/wiki/Salvatore_Sanfilippo",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-salvatore-sanfilippo",
+      "credit": "dotconferences",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Salvatore_Sanfilippo.png"
+    },
+    "nameHe": "סלבטורה סנפיליפו"
+  },
+  "s3": {
+    "name": "Andy Jassy",
+    "role": "הקים והוביל את AWS, שהשיקה את S3 ב־2006",
+    "wiki": "https://en.wikipedia.org/wiki/Andy_Jassy",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-andy-jassy",
+      "credit": "Lisi Mezistrano Wolf",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Andy_Jassy.jpg"
+    },
+    "nameHe": "אנדי ג׳סי"
+  },
+  "secrets": {
+    "name": "Auguste Kerckhoffs",
+    "role": "ניסח ב־1883: אבטחה תלויה רק בסודיות המפתח",
+    "wiki": "https://he.wikipedia.org/wiki/אוגוסטה_קרקהופס",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-auguste-kerckhoffs",
+      "credit": "Unknown author",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Auguste_Kerckhoffs.jpg"
+    },
+    "nameHe": "אוגוסט קרקהופס"
+  },
+  "genai": {
+    "name": "Geoffrey Hinton",
+    "role": "מחלוצי הלמידה העמוקה; זוכה פרס נובל בפיזיקה 2024",
+    "wiki": "https://he.wikipedia.org/wiki/ג'פרי_הינטון",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-geoffrey-hinton",
+      "credit": "Cmichel67",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Geoffrey_Hinton_in_2026.jpg"
+    },
+    "nameHe": "ג׳פרי הינטון"
+  },
+  "tenant": {
+    "name": "John McCarthy",
+    "role": "הציע ב־1961 מחשוב משותף כשירות ציבורי (Utility)",
+    "wiki": "https://he.wikipedia.org/wiki/ג'ון_מקארתי",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-john-mccarthy",
+      "credit": "\"null0\"",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:John_McCarthy_Stanford.jpg"
+    },
+    "nameHe": "ג׳ון מקארתי"
+  },
+  "multi-tenancy": {
+    "name": "Marc Benioff",
+    "role": "הפך את ה־SaaS מרובה הלקוחות למודל עסקי עם Salesforce (1999)",
+    "wiki": "https://he.wikipedia.org/wiki/מארק_בניוף",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-marc-benioff",
+      "credit": "Salesforce (photo by Christie Hemm Klok)",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Marc_Benioff.jpg"
+    },
+    "nameHe": "מארק בניוף"
+  },
+  "control-plane": {
+    "name": "Martin Casado",
+    "role": "חלוץ SDN — הפריד את שכבת הבקרה מהרשת (Ethane/NOX, 2007)",
+    "wiki": "https://en.wikipedia.org/wiki/Martin_Casado",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "מרטין קסאדו"
+  },
+  "data-plane": {
+    "name": "Nick McKeown",
+    "role": "שותף ל־OpenFlow (2008) ול־P4 לתכנות שכבת הנתונים",
+    "wiki": "https://en.wikipedia.org/wiki/Nick_McKeown",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-nick-mckeown",
+      "credit": "Bhaaswiki",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nick_McKeown_2022.jpg"
+    },
+    "nameHe": "ניק מקיוון"
+  },
+  "tenant-registry": {
+    "name": "Martin Fowler",
+    "role": "תיאר את דפוס ה־Registry בספרו PoEAA (2002); אין ממציא יחיד",
+    "wiki": "https://en.wikipedia.org/wiki/Martin_Fowler_(software_engineer)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-martin-fowler",
+      "credit": "Webysther Nunes",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Webysther_20150414193208_-_Martin_Fowler.jpg"
+    },
+    "nameHe": "מרטין פאולר"
+  },
+  "tenant-context": {
+    "name": "John McCarthy",
+    "role": "הגה את השיתוף בזמן — משתמשים רבים על מחשב אחד (1959)",
+    "wiki": "https://he.wikipedia.org/wiki/ג'ון_מקארתי",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-john-mccarthy",
+      "credit": "\"null0\"",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:John_McCarthy_Stanford.jpg"
+    },
+    "nameHe": "ג׳ון מקארתי"
+  },
+  "connection-resolver": {
+    "name": "Paul Mockapetris",
+    "role": "ממציא DNS — תרגום שם לכתובת (1983); אותו רעיון בקטן",
+    "wiki": "https://en.wikipedia.org/wiki/Paul_Mockapetris",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-paul-mockapetris",
+      "credit": "Jordiipa",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Paul_Mockapetris.JPG"
+    },
+    "nameHe": "פול מוקפטריס"
+  },
+  "internal-token": {
+    "name": "Michael B. Jones",
+    "role": "עורך תקן JWT ‏(RFC 7519, 2015) — האסימון החתום",
+    "wiki": "https://self-issued.info/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "מייקל ג׳ונס"
+  },
+  "schema-version": {
+    "name": "David Heinemeier Hansson",
+    "role": "יוצר Rails, שהפכה מיגרציות עם מספר גרסה לנוהג (2005)",
+    "wiki": "https://en.wikipedia.org/wiki/David_Heinemeier_Hansson",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-david-heinemeier-hansson",
+      "credit": "David Merrett from Daventry, England",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:David_Heinemeier_Hansson_Driver_of_Abu_Dhabi_Proton_Racing%27s_Porsche_911_RSR_(27225732035)_(cropped).jpg"
+    },
+    "nameHe": "דייוויד היינמאייר הנסון"
+  },
+  "migration-orchestrator": {
+    "name": "Axel Fontaine",
+    "role": "יוצר Flyway, כלי להרצת מיגרציות מסד נתונים (2010)",
+    "wiki": "https://axelfontaine.com/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "אקסל פונטיין"
+  },
+  "message-broker": {
+    "name": "Neha Narkhede",
+    "role": "שותפה ליצירת Apache Kafka בלינקדאין (2011); אין ממציא יחיד",
+    "wiki": "https://en.wikipedia.org/wiki/Neha_Narkhede",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-neha-narkhede",
+      "credit": "dotconferences",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Neha_Narkhede_at_dotScale_2017.jpg"
+    },
+    "nameHe": "נהה נרקהדה"
+  },
+  "queue": {
+    "name": "Agner Krarup Erlang",
+    "role": "אבי תורת התורים (1909)",
+    "wiki": "https://he.wikipedia.org/wiki/אגנר_קרארוף_ארלנג",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-agner-krarup-erlang",
+      "credit": "Unknown author",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Erlang.jpg"
+    },
+    "nameHe": "אגנר קרופ ארלנג"
+  },
+  "pubsub": {
+    "name": "Vivek Ranadivé",
+    "role": "הפיץ את מודל פרסום/הרשמה ב־TIBCO Information Bus (1986)",
+    "wiki": "https://en.wikipedia.org/wiki/Vivek_Ranadivé",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "ויווק רנדיבה"
+  },
+  "domain-event": {
+    "name": "Eric Evans",
+    "role": "אבי Domain-Driven Design (2003), שבו נולד המונח",
+    "wiki": "https://www.domainlanguage.com/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "אריק אוונס"
+  },
+  "cache-invalidation": {
+    "name": "Maurice Wilkes",
+    "role": "תיאר לראשונה זיכרון מטמון (\"slave memory\", 1965)",
+    "wiki": "https://he.wikipedia.org/wiki/מוריס_וינסנט_וילקס",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-maurice-wilkes",
+      "credit": "Unknown author",
+      "license": "CC BY 2.0 UK",
+      "source": "https://commons.wikimedia.org/wiki/File:Maurice_Vincent_Wilkes_1980_(3,_cropped).jpg"
+    },
+    "nameHe": "מוריס וילקס"
+  },
+  "retry": {
+    "name": "Robert Metcalfe",
+    "role": "ממציא אתרנט, עם ניסיון חוזר ונסיגה מעריכית (1973)",
+    "wiki": "https://he.wikipedia.org/wiki/רוברט_מטקלף",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-robert-metcalfe",
+      "credit": "Andreu Veà, WiWiW.org",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:With_Bob_Metcalfe_(cropped).jpg"
+    },
+    "nameHe": "רוברט מטקאלף"
+  },
+  "dlq": {
+    "name": "Gregor Hohpe",
+    "role": "תיעד את דפוס Dead Letter Channel ב־EIP (2003, עם בובי וולף)",
+    "wiki": "https://www.enterpriseintegrationpatterns.com/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "גרגור הופה"
+  },
+  "outbox": {
+    "name": "Chris Richardson",
+    "role": "הפיץ את דפוס Transactional Outbox באתר microservices.io",
+    "wiki": "https://microservices.io/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "כריס ריצ׳רדסון"
+  },
+  "transaction": {
+    "name": "Jim Gray",
+    "role": "אבי תורת הטרנזקציות במסדי נתונים; פרס טיורינג 1998",
+    "wiki": "https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "jim-gray",
+      "credit": "Microsoft Research",
+      "license": "CC BY-SA 3.0 US",
+      "source": "https://commons.wikimedia.org/wiki/File:Jim_Gray_Computing_in_the_21st_Century_2006.jpg"
+    },
+    "nameHe": "ג׳ים גריי"
+  },
+  "delivery-vs-execution": {
+    "name": "Pat Helland",
+    "role": "הסביר מסירה חוזרת וביצוע אידמפוטנטי (2012)",
+    "wiki": "https://cacm.acm.org/author/pat-helland/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "פט הלנד"
+  },
+  "command-lifecycle": {
+    "name": "David Harel",
+    "role": "ממציא ה־Statecharts — מצבים ומעברים של מערכת (1987)",
+    "wiki": "https://he.wikipedia.org/wiki/דוד_הראל",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-david-harel",
+      "credit": "Dennis Hamilton from Seattle, Washington, USA",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:David_Harel_(FLoC_2006).jpg"
+    },
+    "nameHe": "דוד הראל"
+  },
+  "crud": {
+    "name": "James Martin",
+    "role": "טבע את ראשי התיבות CRUD בספרו (1983)",
+    "wiki": "https://en.wikipedia.org/wiki/James_Martin_(author)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-james-martin",
+      "credit": "Neokoenig",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dr_James_Martin.jpg"
+    },
+    "nameHe": "ג׳יימס מרטין"
+  },
+  "workers": {
+    "name": "Fernando J. Corbató",
+    "role": "בפרויקט MAC שלו נטבע המונח \"daemon\" לתהליך רקע (1963)",
+    "wiki": "https://en.wikipedia.org/wiki/Fernando_J._Corbató",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-fernando-j-corbat",
+      "credit": "Jason Dorfman, MIT CSAIL photographer",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fernando_Corbato.jpg"
+    },
+    "nameHe": "פרננדו קורבטו"
+  },
+  "local-agent": {
+    "name": "Anders Hejlsberg",
+    "role": "אדריכל C# ב־‎.NET (2000), שעליה בנוי הרכיב; לא ממציא הרכיב",
+    "wiki": "https://he.wikipedia.org/wiki/אנדרס_הלסברג",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-anders-hejlsberg",
+      "credit": "DBegley",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Anders_Hejlsberg.jpg"
+    },
+    "nameHe": "אנדרס הלסברג"
+  },
+  "agent-gateway": {
+    "name": "Damian Edwards",
+    "role": "שותף ליצירת SignalR (2011), שעליה בנוי השער; לא ממציא השער",
+    "wiki": "https://github.com/DamianEdwards",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "דמיאן אדוארדס"
+  },
+  "signalr": {
+    "name": "David Fowler",
+    "role": "שותף ליצירת SignalR עם דמיאן אדוארדס (2011)",
+    "wiki": "https://github.com/davidfowl",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "דייוויד פאולר"
+  },
+  "pairing": {
+    "name": "Blaine Cook",
+    "role": "ממייסדי OAuth (2006) — אישור גישה למכשיר בלי למסור סיסמה",
+    "wiki": "https://en.wikipedia.org/wiki/Blaine_Cook",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-blaine-cook",
+      "credit": "Billthom",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blaine_Cook.jpg"
+    },
+    "nameHe": "בליין קוק"
+  },
+  "custom-url": {
+    "name": "Tim Berners-Lee",
+    "role": "המציא את כתובת ה־URL ואת הרשת העולמית (1989–1991)",
+    "wiki": "https://he.wikipedia.org/wiki/טים_ברנרס-לי",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-tim-berners-lee",
+      "credit": "Web Summit",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tim_Berners-Lee_at_the_2025_Web_Summit_(Cropped).jpg"
+    },
+    "nameHe": "טים ברנרס־לי"
+  },
+  "pkce": {
+    "name": "Nat Sakimura",
+    "role": "המחבר הראשי של תקן PKCE (RFC 7636, 2015)",
+    "wiki": "https://nat.sakimura.org/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "נט סאקימורה"
+  },
+  "agent-session": {
+    "name": "Lou Montulli",
+    "role": "המציא את העוגייה (Cookie) לשמירת סשן בדפדפן, 1994",
+    "wiki": "https://en.wikipedia.org/wiki/Lou_Montulli",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "לו מונטולי"
+  },
+  "heartbeat": {
+    "name": "Vint Cerf",
+    "role": "שותף להמצאת TCP/IP (1974) — בסיס החיבור הרציף ברשת",
+    "wiki": "https://he.wikipedia.org/wiki/וינט_סרף",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-vint-cerf",
+      "credit": "Duncan.Hull",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dr_Vint_Cerf_ForMemRS_(cropped).jpg"
+    },
+    "nameHe": "וינט סרף"
+  },
+  "revoke": {
+    "name": "Dick Hardt",
+    "role": "עורך תקן OAuth 2.0 (RFC 6749, 2012) — גישה באסימונים שניתנים לביטול",
+    "wiki": "https://en.wikipedia.org/wiki/Dick_Hardt",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-dick-hardt",
+      "credit": "Tim 'Avatar' Bartel",
+      "license": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Dick-Hardt_Web2.0-Kongress_2007-1.jpg"
+    },
+    "nameHe": "דיק הארדט"
+  },
+  "vdi": {
+    "name": "Mendel Rosenblum",
+    "role": "ממייסדי VMware (1998), חלוץ הווירטואליזציה של מחשבים",
+    "wiki": "https://en.wikipedia.org/wiki/Mendel_Rosenblum",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-mendel-rosenblum",
+      "credit": "Janex",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mendel_rosenblum.jpg"
+    },
+    "nameHe": "מנדל רוזנבלום"
+  },
+  "golden-image": {
+    "name": "Mitchell Hashimoto",
+    "role": "יצר את Packer (2013) לבניית תבניות מכונה אחידות",
+    "wiki": "https://mitchellh.com/",
+    "wikiKind": "site",
+    "photo": {
+      "file": "inv-mitchell-hashimoto",
+      "credit": "Nils Pascal Illenseer",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rupy_Talk_Mitchell_Hashimoto_(18945835).jpeg"
+    },
+    "nameHe": "מיטשל האשימוטו"
+  },
+  "two-channels": {
+    "name": "Abhay Bhushan",
+    "role": "כתב את פרוטוקול FTP (RFC 114, 1971) עם ערוץ שליטה וערוץ נתונים",
+    "wiki": "https://en.wikipedia.org/wiki/Abhay_Bhushan",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "אבהיי בהושאן"
+  },
+  "aws": {
+    "name": "Andy Jassy",
+    "role": "הקים והוביל את AWS (השקה ב־2006)",
+    "wiki": "https://en.wikipedia.org/wiki/Andy_Jassy",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-andy-jassy",
+      "credit": "Lisi Mezistrano Wolf",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Andy_Jassy.jpg"
+    },
+    "nameHe": "אנדי ג׳סי"
+  },
+  "ecs-fargate": {
+    "name": "Solomon Hykes",
+    "role": "יצר את Docker (2013), שהפך את הקונטיינרים לסטנדרט",
+    "wiki": "https://github.com/shykes",
+    "wikiKind": "site",
+    "photo": {
+      "file": "inv-solomon-hykes",
+      "credit": "TechCrunch",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:518392245AG185_TechCrunch_D_-_Solomon_Hykes.jpg"
+    },
+    "nameHe": "סולומון הייקס"
+  },
+  "ci-cd": {
+    "name": "Grady Booch",
+    "role": "טבע את המונח אינטגרציה רציפה (CI) ב־1991",
+    "wiki": "https://en.wikipedia.org/wiki/Grady_Booch",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-grady-booch",
+      "credit": "vonguard (derivative work: YMS)",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Grady_Booch,_CHM_2011_2_cropped.jpg"
+    },
+    "nameHe": "גריידי בוץ׳"
+  },
+  "ecr": {
+    "name": "Solomon Hykes",
+    "role": "יצר את Docker ואת שיטת האימג'ים והמאגרים שלו, 2013",
+    "wiki": "https://github.com/shykes",
+    "wikiKind": "site",
+    "photo": {
+      "file": "inv-solomon-hykes",
+      "credit": "TechCrunch",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:518392245AG185_TechCrunch_D_-_Solomon_Hykes.jpg"
+    },
+    "nameHe": "סולומון הייקס"
+  },
+  "alb": {
+    "name": "Tom Leighton",
+    "role": "ממייסדי Akamai (1998), חלוץ פיזור עומסים בגיבוב עקבי",
+    "wiki": "https://en.wikipedia.org/wiki/F._Thomson_Leighton",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-tom-leighton",
+      "credit": "Billykamenides",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:FTL_2022.jpg"
+    },
+    "nameHe": "טום לייטון"
+  },
+  "route53": {
+    "name": "Paul Mockapetris",
+    "role": "המציא את מערכת שמות המתחם DNS ב־1983",
+    "wiki": "https://en.wikipedia.org/wiki/Paul_Mockapetris",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-paul-mockapetris",
+      "credit": "Jordiipa",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Paul_Mockapetris.JPG"
+    },
+    "nameHe": "פול מוקפטריס"
+  },
+  "waf": {
+    "name": "Gili Raanan",
+    "role": "ממייסדי Perfecto (Sanctum), חלוצת חומת האש ליישומי ווב, 1999",
+    "wiki": "https://he.wikipedia.org/wiki/גילי_רענן",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-gili-raanan",
+      "credit": "Jacksonhiller",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gili-wiki.jpg"
+    },
+    "nameHe": "גילי רענן"
+  },
+  "redis-backplane": {
+    "name": "Salvatore Sanfilippo",
+    "role": "יצר את Redis ב־2009",
+    "wiki": "https://en.wikipedia.org/wiki/Salvatore_Sanfilippo",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-salvatore-sanfilippo",
+      "credit": "dotconferences",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Salvatore_Sanfilippo.png"
+    },
+    "nameHe": "סלבטורה סנפיליפו"
+  },
+  "poc": {
+    "name": "Fred Brooks",
+    "role": "הציע ב־1975 'לבנות אחד כדי לזרוק' — אב־טיפוס לבדיקת היתכנות",
+    "wiki": "https://he.wikipedia.org/wiki/פרד_ברוקס",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-fred-brooks",
+      "credit": "SD&M (www.sdm.de)",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fred_Brooks_(cropped_square).jpg"
+    },
+    "nameHe": "פרד ברוקס"
+  },
+  "production": {
+    "name": "Werner Vogels",
+    "role": "טבע את 'You build it, you run it' (2006) — אחריות על סביבת הייצור",
+    "wiki": "https://en.wikipedia.org/wiki/Werner_Vogels",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-werner-vogels",
+      "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:WernerVogels.JPG"
+    },
+    "nameHe": "ורנר פוגלס"
+  },
+  "vertical-slice": {
+    "name": "Jimmy Bogard",
+    "role": "הפיץ את ארכיטקטורת Vertical Slice (2018)",
+    "wiki": "https://www.jimmybogard.com/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "ג׳ימי בוגרד"
+  },
+  "feature-flags": {
+    "name": "Martin Fowler",
+    "role": "הפיץ את דפוס מתגי היכולות (Feature Toggles) בכתביו, 2010",
+    "wiki": "https://en.wikipedia.org/wiki/Martin_Fowler_(software_engineer)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-martin-fowler",
+      "credit": "Webysther Nunes",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Webysther_20150414193208_-_Martin_Fowler.jpg"
+    },
+    "nameHe": "מרטין פאולר"
+  },
+  "rollback": {
+    "name": "Jim Gray",
+    "role": "חלוץ הטרנזקציות והחזרה לאחור במסדי נתונים; פרס טיורינג 1998",
+    "wiki": "https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "jim-gray",
+      "credit": "Microsoft Research",
+      "license": "CC BY-SA 3.0 US",
+      "source": "https://commons.wikimedia.org/wiki/File:Jim_Gray_Computing_in_the_21st_Century_2006.jpg"
+    },
+    "nameHe": "ג׳ים גריי"
+  },
+  "tco": {
+    "name": "Gideon Gartner",
+    "role": "מייסד חברת Gartner, שפיתחה את מודל TCO ב־1987",
+    "wiki": "https://he.wikipedia.org/wiki/גדעון_גרטנר",
+    "wikiKind": "he",
+    "photo": null,
+    "nameHe": "גדעון גרטנר"
+  },
+  "ha": {
+    "name": "Jimmy Treybig",
+    "role": "ייסד את Tandem (1974), יצרנית המחשבים העמידים לתקלות",
+    "wiki": "https://en.wikipedia.org/wiki/Jimmy_Treybig",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "ג׳ימי טרייביג"
+  },
+  "latency": {
+    "name": "Jeff Dean",
+    "role": "הפיץ את טבלת 'מספרי ההשהיה שכל מתכנת צריך להכיר'",
+    "wiki": "https://en.wikipedia.org/wiki/Jeff_Dean",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-jeff-dean",
+      "credit": "Cmichel67",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jeff_Dean_in_2025_x.jpg"
+    },
+    "nameHe": "ג׳ף דין"
+  },
+  "git": {
+    "name": "Linus Torvalds",
+    "role": "יצר את Git ב־2005, וגם את ליבת לינוקס",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%9C%D7%99%D7%A0%D7%95%D7%A1_%D7%98%D7%95%D7%A8%D7%91%D7%90%D7%9C%D7%93%D7%A1",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-linus-torvalds",
+      "credit": "Krd (photo), Von Sprat (crop)",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03_(cropped).jpg"
+    },
+    "nameHe": "לינוס טורבאלדס"
+  },
+  "jira": {
+    "name": "Mike Cannon-Brookes",
+    "role": "ייסד עם סקוט פרקוהר את Atlassian, שהשיקה את Jira ב־2002",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%9E%D7%99%D7%99%D7%A7_%D7%A7%D7%90%D7%A0%D7%95%D7%9F-%D7%91%D7%A8%D7%95%D7%A7%D7%A1",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-mike-cannon-brookes",
+      "credit": "Atlassian",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mike_Cannon-Brookes_Australian_businessman.jpg"
+    },
+    "nameHe": "מייק קאנון־ברוקס"
+  },
+  "identity-service": {
+    "name": "Dick Hardt",
+    "role": "הציג את רעיון Identity 2.0 ‏(2005) וערך את תקן OAuth 2.0",
+    "wiki": "https://en.wikipedia.org/wiki/Dick_Hardt",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-dick-hardt",
+      "credit": "Tim 'Avatar' Bartel",
+      "license": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Dick-Hardt_Web2.0-Kongress_2007-1.jpg"
+    },
+    "nameHe": "דיק הארדט"
+  },
+  "authn-authz": {
+    "name": "Jerome H. Saltzer",
+    "role": "ניסח עם שרדר את יסודות האימות וההרשאה במחשב, 1975",
+    "wiki": "https://en.wikipedia.org/wiki/Jerry_Saltzer",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "ג׳רום זלצר"
+  },
+  "username-password": {
+    "name": "Fernando J. Corbató",
+    "role": "הוביל את CTSS ב־MIT, שבה הופיעה הכניסה בסיסמה, 1961",
+    "wiki": "https://en.wikipedia.org/wiki/Fernando_J._Corbató",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-fernando-j-corbat",
+      "credit": "Jason Dorfman, MIT CSAIL photographer",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fernando_Corbato.jpg"
+    },
+    "nameHe": "פרננדו קורבטו"
+  },
+  "hash-salt": {
+    "name": "Ken Thompson",
+    "role": "פיתח עם רוברט מוריס את גיבוב הסיסמאות עם Salt ב־Unix, 1979",
+    "wiki": "https://he.wikipedia.org/wiki/קן_תומפסון",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-ken-thompson",
+      "credit": "A.C.Diller",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ken_Thompson,_2019.jpg"
+    },
+    "nameHe": "קן תומפסון"
+  },
+  "otp": {
+    "name": "Leslie Lamport",
+    "role": "הציע את שיטת הסיסמה החד־פעמית המבוססת על שרשרת גיבוב, 1981",
+    "wiki": "https://he.wikipedia.org/wiki/לזלי_למפורט",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-leslie-lamport",
+      "credit": "Andrej Bauer",
+      "license": "CC BY-SA 2.5 si",
+      "source": "https://commons.wikimedia.org/wiki/File:Leslie_Lamport_September_2006.jpg"
+    },
+    "nameHe": "לזלי למפורט"
+  },
+  "totp": {
+    "name": "David M'Raihi",
+    "role": "המחבר הראשי של HOTP ‏(2005) ושל TOTP ‏(RFC 6238, 2011)",
+    "wiki": "https://datatracker.ietf.org/doc/html/rfc6238",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "דייוויד מראהי"
+  },
+  "two-factor": {
+    "name": "Kenneth P. Weiss",
+    "role": "המציא את SecurID, אסימון הקוד המתחלף לאימות נוסף, שנות ה־80",
+    "wiki": "https://en.wikipedia.org/wiki/Kenneth_P._Weiss",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-kenneth-p-weiss",
+      "credit": "Kenneth Weiss",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kennethweiss.jpg"
+    },
+    "nameHe": "קנת ויס"
+  },
+  "passkeys": {
+    "name": "Michael B. Jones",
+    "role": "מעורכי תקן WebAuthn של W3C ‏(2019), שעליו בנויים מפתחות הגישה",
+    "wiki": "https://self-issued.info/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "מייקל ג׳ונס"
+  },
+  "biometric": {
+    "name": "Ramesh Kesanupalli",
+    "role": "ממייסדי FIDO Alliance, ולפני כן CTO ביצרנית חיישני טביעת אצבע",
+    "wiki": "https://www.kuppingercole.com/speakers/2852",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "רמש קסנופאלי"
+  },
+  "enrollment": {
+    "name": "Michael B. Jones",
+    "role": "מעורכי WebAuthn ‏(2019), שבו מוגדר שלב הרישום (Registration)",
+    "wiki": "https://self-issued.info/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "מייקל ג׳ונס"
+  },
+  "smart-card": {
+    "name": "Roland Moreno",
+    "role": "רשם פטנט על כרטיס עם שבב זיכרון מאובטח, 1974",
+    "wiki": "https://he.wikipedia.org/wiki/רולנד_מורנו",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-roland-moreno",
+      "credit": "InnovatronWiki",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Roland_Moreno_1996_1.jpg"
+    },
+    "nameHe": "רולנד מורנו"
+  },
+  "session": {
+    "name": "Lou Montulli",
+    "role": "המציא את העוגייה (Cookie) לשמירת סשן בדפדפן, 1994",
+    "wiki": "https://en.wikipedia.org/wiki/Lou_Montulli",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "לו מונטולי"
+  },
+  "jwt": {
+    "name": "Michael B. Jones",
+    "role": "העורך הראשי של תקן JWT ‏(RFC 7519, 2015)",
+    "wiki": "https://self-issued.info/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "מייקל ג׳ונס"
+  },
+  "claims-scope": {
+    "name": "Dick Hardt",
+    "role": "עורך OAuth 2.0 ‏(RFC 6749, 2012), שבו מוגדר ה־Scope",
+    "wiki": "https://en.wikipedia.org/wiki/Dick_Hardt",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-dick-hardt",
+      "credit": "Tim 'Avatar' Bartel",
+      "license": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Dick-Hardt_Web2.0-Kongress_2007-1.jpg"
+    },
+    "nameHe": "דיק הארדט"
+  },
+  "refresh-token": {
+    "name": "Dick Hardt",
+    "role": "עורך OAuth 2.0 ‏(RFC 6749, 2012), שהגדיר את אסימון החידוש",
+    "wiki": "https://en.wikipedia.org/wiki/Dick_Hardt",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-dick-hardt",
+      "credit": "Tim 'Avatar' Bartel",
+      "license": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Dick-Hardt_Web2.0-Kongress_2007-1.jpg"
+    },
+    "nameHe": "דיק הארדט"
+  },
+  "idle-timeout": {
+    "name": "Jerome H. Saltzer",
+    "role": "אין ממציא; זלצר ניסח עקרונות יסוד להגנה על מערכות מחשב, 1975",
+    "wiki": "https://en.wikipedia.org/wiki/Jerry_Saltzer",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "ג׳רום זלצר"
+  },
+  "logout-all": {
+    "name": "Michael B. Jones",
+    "role": "אין ממציא; ג׳ונס ערך את תקני ההתנתקות של OpenID Connect",
+    "wiki": "https://self-issued.info/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "מייקל ג׳ונס"
+  },
+  "re-auth": {
+    "name": "Nat Sakimura",
+    "role": "המחבר הראשי של OpenID Connect Core ‏(2014), שהגדיר max_age",
+    "wiki": "https://nat.sakimura.org/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "נט סאקימורה"
+  },
+  "digital-signature": {
+    "name": "Whitfield Diffie",
+    "role": "הציע עם מרטין הלמן את רעיון המפתח הציבורי והחתימה, 1976",
+    "wiki": "https://he.wikipedia.org/wiki/ויטפילד_דיפי",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-whitfield-diffie",
+      "credit": "Duncan.Hull",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Whitfield_Diffie_Royal_Society.jpg"
+    },
+    "nameHe": "ויטפילד דיפי"
+  },
+  "jwks": {
+    "name": "Michael B. Jones",
+    "role": "מחבר תקן JSON Web Key ‏(RFC 7517, 2015)",
+    "wiki": "https://self-issued.info/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "מייקל ג׳ונס"
+  },
+  "credentials": {
+    "name": "Fernando J. Corbató",
+    "role": "אין ממציא; ב־CTSS שלו הופיעה הסיסמה כפרט גישה ראשון, 1961",
+    "wiki": "https://en.wikipedia.org/wiki/Fernando_J._Corbató",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-fernando-j-corbat",
+      "credit": "Jason Dorfman, MIT CSAIL photographer",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fernando_Corbato.jpg"
+    },
+    "nameHe": "פרננדו קורבטו"
+  },
+  "authz-versioning": {
+    "name": "Leslie Lamport",
+    "role": "אין ממציא; למפורט הגה מונה עולה לסידור אירועים (שעון לוגי), 1978",
+    "wiki": "https://he.wikipedia.org/wiki/לזלי_למפורט",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-leslie-lamport",
+      "credit": "Andrej Bauer",
+      "license": "CC BY-SA 2.5 si",
+      "source": "https://commons.wikimedia.org/wiki/File:Leslie_Lamport_September_2006.jpg"
+    },
+    "nameHe": "לזלי למפורט"
+  },
+  "allow-deny": {
+    "name": "Butler Lampson",
+    "role": "הגדיר את מטריצת הגישה, הבסיס למודלי הרשאה וחסימה, 1971",
+    "wiki": "https://en.wikipedia.org/wiki/Butler_Lampson",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-butler-lampson",
+      "credit": "Duncan.Hull",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Butler_Lampson_Royal_Society_(cropped).jpg"
+    },
+    "nameHe": "באטלר למפסון"
+  },
+  "policies": {
+    "name": "Robert Morris",
+    "role": "ניתח עם קן תומפסון סיסמאות ב־Unix והמליץ על כללי סיסמה, 1979",
+    "wiki": "https://en.wikipedia.org/wiki/Robert_Morris_(cryptographer)",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "רוברט מוריס"
+  },
+  "active-directory": {
+    "name": "Tim Howes",
+    "role": "שותף ליצירת LDAP ‏(1993), הפרוטוקול ש־Active Directory בנוי עליו",
+    "wiki": "https://en.wikipedia.org/wiki/Tim_Howes",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "טים האוז"
+  },
+  "phishing": {
+    "name": "Koceilah Rekouche",
+    "role": "אין ממציא ודאי; בכלי AOHell שלו מופיע שימוש מוקדם במונח, 1995",
+    "wiki": "https://en.wikipedia.org/wiki/AOHell",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "קוסיילה רקוש"
+  },
+  "frontend-backend": {
+    "name": "Brendan Eich",
+    "role": "אין ממציא; אייך יצר את JavaScript, שפת צד המשתמש, 1995",
+    "wiki": "https://he.wikipedia.org/wiki/ברנדן_אייך",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-brendan-eich",
+      "credit": "Darcy Padilla",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Brendan_Eich_Mozilla_Foundation_official_photo.jpg"
+    },
+    "nameHe": "ברנדן אייך"
+  },
+  "desktop-vs-web": {
+    "name": "Tim Berners-Lee",
+    "role": "המציא את הרשת העולמית ב־CERN, שעליה נשענות תוכנות הדפדפן, 1989",
+    "wiki": "https://he.wikipedia.org/wiki/טים_ברנרס-לי",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-tim-berners-lee",
+      "credit": "Web Summit",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tim_Berners-Lee_at_the_2025_Web_Summit_(Cropped).jpg"
+    },
+    "nameHe": "טים ברנרס־לי"
+  },
+  "api": {
+    "name": "Maurice Wilkes",
+    "role": "פיתח עם וילר וגיל את ספריית שגרות המשנה הראשונה, 1951",
+    "wiki": "https://he.wikipedia.org/wiki/מוריס_וינסנט_וילקס",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-maurice-wilkes",
+      "credit": "Unknown author",
+      "license": "CC BY 2.0 UK",
+      "source": "https://commons.wikimedia.org/wiki/File:Maurice_Vincent_Wilkes_1980_(3,_cropped).jpg"
+    },
+    "nameHe": "מוריס וילקס"
+  },
+  "rest": {
+    "name": "Roy Fielding",
+    "role": "הגדיר את REST בעבודת הדוקטורט שלו, 2000",
+    "wiki": "https://en.wikipedia.org/wiki/Roy_Fielding",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-roy-fielding",
+      "credit": "Phil Whitehouse",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Roy_Fielding_(cropped).jpg"
+    },
+    "nameHe": "רוי פילדינג"
+  },
+  "http-status": {
+    "name": "Roy Fielding",
+    "role": "מחבר תקני HTTP/1.1 ועורך RFC 9110 ‏(2022), שמגדיר את הקודים",
+    "wiki": "https://en.wikipedia.org/wiki/Roy_Fielding",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-roy-fielding",
+      "credit": "Phil Whitehouse",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Roy_Fielding_(cropped).jpg"
+    },
+    "nameHe": "רוי פילדינג"
+  },
+  "swagger": {
+    "name": "Tony Tam",
+    "role": "יצר את Swagger בחברת Wordnik, 2010–2011",
+    "wiki": "https://github.com/fehguy",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "טוני טאם"
+  },
+  "stub": {
+    "name": "Martin Fowler",
+    "role": "הפיץ את ההבחנה בין Stub ל־Mock במאמר Mocks Aren't Stubs",
+    "wiki": "https://en.wikipedia.org/wiki/Martin_Fowler_(software_engineer)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-martin-fowler",
+      "credit": "Webysther Nunes",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Webysther_20150414193208_-_Martin_Fowler.jpg"
+    },
+    "nameHe": "מרטין פאולר"
+  },
+  "serverless": {
+    "name": "Werner Vogels",
+    "role": "CTO של AWS; Lambda הוכרזה בהרצאתו ב־re:Invent ‏2014",
+    "wiki": "https://en.wikipedia.org/wiki/Werner_Vogels",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-werner-vogels",
+      "credit": "Raysonho @ Open Grid Scheduler / Grid Engine",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:WernerVogels.JPG"
+    },
+    "nameHe": "ורנר פוגלס"
+  },
+  "instances": {
+    "name": "Jim Gray",
+    "role": "אין ממציא; גריי היה חלוץ המערכות המבוזרות והזמינות הגבוהה",
+    "wiki": "https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "jim-gray",
+      "credit": "Microsoft Research",
+      "license": "CC BY-SA 3.0 US",
+      "source": "https://commons.wikimedia.org/wiki/File:Jim_Gray_Computing_in_the_21st_Century_2006.jpg"
+    },
+    "nameHe": "ג׳ים גריי"
+  },
+  "docker": {
+    "name": "Solomon Hykes",
+    "role": "יצר את Docker ב־dotCloud ושחרר אותו כקוד פתוח, 2013",
+    "wiki": "https://github.com/shykes",
+    "wikiKind": "site",
+    "photo": {
+      "file": "inv-solomon-hykes",
+      "credit": "TechCrunch",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:518392245AG185_TechCrunch_D_-_Solomon_Hykes.jpg"
+    },
+    "nameHe": "סולומון הייקס"
+  },
+  "multi-application": {
+    "name": "Nat Sakimura",
+    "role": "המחבר הראשי של OpenID Connect ‏(2014), תקן לכניסה אחת לכמה מערכות",
+    "wiki": "https://nat.sakimura.org/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "נט סאקימורה"
+  },
+  "provider-based": {
+    "name": "Scott Guthrie",
+    "role": "מראשי צוות ASP.NET, שבגרסה 2.0 שלה הפך Provider Model לנפוץ, 2005",
+    "wiki": "https://en.wikipedia.org/wiki/Scott_Guthrie",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-scott-guthrie",
+      "credit": "Jeff Sandquist",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MIX_Keynote-Scott_Guthrie_09_MS_05_2007.jpg"
+    },
+    "nameHe": "סקוט גאתרי"
+  },
+  "comms-gateway": {
+    "name": "Gregor Hohpe",
+    "role": "תיאר את דפוס Messaging Gateway בספר Enterprise Integration Patterns",
+    "wiki": "https://www.enterpriseintegrationpatterns.com/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "גרגור הופה"
+  },
+  "server-side-state": {
+    "name": "Lou Montulli",
+    "role": "המציא את העוגיות, שבעזרתן השרת מזהה משתמש ושומר את מצבו, 1994",
+    "wiki": "https://en.wikipedia.org/wiki/Lou_Montulli",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "לו מונטולי"
+  },
+  "atomic": {
+    "name": "Theo Härder",
+    "role": "טבע עם אנדראס רויטר את המונח ACID, שבו A היא אטומיות, 1983",
+    "wiki": "https://en.wikipedia.org/wiki/Theo_Härder",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "תאו הרדר"
+  },
+  "source-of-truth": {
+    "name": "Andy Hunt",
+    "role": "ניסח עם דייב תומאס את עקרון DRY: לכל פיסת ידע מקור מחייב אחד, 1999",
+    "wiki": "https://en.wikipedia.org/wiki/Andy_Hunt_(author)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-andy-hunt",
+      "credit": "Kittie Rue",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Andy_Hunt_programmer.jpg"
+    },
+    "nameHe": "אנדי האנט"
+  },
+  "headless": {
+    "name": "Ariya Hidayat",
+    "role": "יצר את PhantomJS, דפדפן בלי מסך שהפך את המושג לנפוץ, 2011",
+    "wiki": "https://ariya.io/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "אריה הידאיט"
+  },
+  "template-engine": {
+    "name": "Charles Simonyi",
+    "role": "הוביל את פיתוח Microsoft Word, שבו נמצא מיזוג הדואר המוכר, 1983",
+    "wiki": "https://he.wikipedia.org/wiki/צ'ארלס_סימוני",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-charles-simonyi",
+      "credit": "NASA",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Charles_simonyi.jpg"
+    },
+    "nameHe": "צ'ארלס סימוני"
+  },
+  "config-override": {
+    "name": "Håkon Wium Lie",
+    "role": "הגה את CSS, שבו ערכי ברירת מחדל נדרסים בשכבות, 1994",
+    "wiki": "https://en.wikipedia.org/wiki/Håkon_Wium_Lie",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-hkon-wium-lie",
+      "credit": "Kmosman",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:H%C3%A5kon-Wium-Lie-2009-03.jpg"
+    },
+    "nameHe": "הוקון ויום לי"
+  },
+  "data-model": {
+    "name": "Edgar F. Codd",
+    "role": "המציא ב־IBM את המודל הטבלאי (הרלציוני) של מסדי נתונים, 1970",
+    "wiki": "https://he.wikipedia.org/wiki/אדגר_קוד",
+    "wikiKind": "he",
+    "photo": null,
+    "nameHe": "אדגר קוד"
+  },
+  "management-db": {
+    "name": "Marc Benioff",
+    "role": "הפיץ ב־Salesforce מערכת אחת שמנהלת לקוחות רבים במסד מרכזי, 1999",
+    "wiki": "https://he.wikipedia.org/wiki/מארק_בניוף",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-marc-benioff",
+      "credit": "Salesforce (photo by Christie Hemm Klok)",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Marc_Benioff.jpg"
+    },
+    "nameHe": "מארק בניוף"
+  },
+  "connection-string": {
+    "name": "Kyle Geiger",
+    "role": "הארכיטקט של ODBC ב־Microsoft, ממנו הגיע פורמט פרטי החיבור, 1992",
+    "wiki": "https://he.wikipedia.org/wiki/ODBC",
+    "wikiKind": "he",
+    "photo": null,
+    "nameHe": "קייל גייגר"
+  },
+  "refactoring": {
+    "name": "Martin Fowler",
+    "role": "כתב את הספר Refactoring, שהפך את המונח לנפוץ, 1999",
+    "wiki": "https://en.wikipedia.org/wiki/Martin_Fowler_(software_engineer)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-martin-fowler",
+      "credit": "Webysther Nunes",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Webysther_20150414193208_-_Martin_Fowler.jpg"
+    },
+    "nameHe": "מרטין פאולר"
+  },
+  "hybrid": {
+    "name": "Martin Fowler",
+    "role": "תיאר את דפוס Strangler Fig, החלפה הדרגתית של מערכת ישנה, 2004",
+    "wiki": "https://en.wikipedia.org/wiki/Martin_Fowler_(software_engineer)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-martin-fowler",
+      "credit": "Webysther Nunes",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Webysther_20150414193208_-_Martin_Fowler.jpg"
+    },
+    "nameHe": "מרטין פאולר"
+  },
+  "etl": {
+    "name": "Ralph Kimball",
+    "role": "מאבות מחסני הנתונים, כתב את הספר המרכזי על תהליך ETL, 2004",
+    "wiki": "https://en.wikipedia.org/wiki/Ralph_Kimball",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "ראלף קימבל"
+  },
+  "guardrail": {
+    "name": "Shigeo Shingo",
+    "role": "פיתח את Poka-yoke, מנגנונים שמונעים טעות לפני שהיא קורית",
+    "wiki": "https://he.wikipedia.org/wiki/שיגאו_שינגו",
+    "wikiKind": "he",
+    "photo": null,
+    "nameHe": "שיגאו שינגו"
+  },
+  "redirect": {
+    "name": "Tim Berners-Lee",
+    "role": "המציא את HTTP, שבו מוגדרת ההפניה מכתובת לכתובת, 1991",
+    "wiki": "https://he.wikipedia.org/wiki/טים_ברנרס-לי",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-tim-berners-lee",
+      "credit": "Web Summit",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tim_Berners-Lee_at_the_2025_Web_Summit_(Cropped).jpg"
+    },
+    "nameHe": "טים ברנרס־לי"
+  },
+  "use-case": {
+    "name": "Ivar Jacobson",
+    "role": "הציג את המונח Use Case בכנס OOPSLA, 1987",
+    "wiki": "https://en.wikipedia.org/wiki/Ivar_Jacobson",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-ivar-jacobson",
+      "credit": "Alfonso Pierantonio from L'Aquila, Italy",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ivar_Jacobson_(4759834031).jpg"
+    },
+    "nameHe": "איוואר יאקובסון"
+  },
+  "ts-plus": {
+    "name": "Dominique Benoit",
+    "role": "מייסד חברת TSplus ומנכ״ל שלה עד פרישתו ב־2025",
+    "wiki": "https://tsplus.net/",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "דומיניק בנואה"
+  },
+  "rdp": {
+    "name": "Ed Iacobucci",
+    "role": "ייסד את Citrix, שתרמה ל־Windows NT את העבודה המרוחקת מרובת המשתמשים",
+    "wiki": "https://en.wikipedia.org/wiki/Ed_Iacobucci",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "אד יאקובוצ׳י"
+  },
+  "ms-access": {
+    "name": "Bill Gates",
+    "role": "מייסד Microsoft, שהוציאה את Access ב־1992. אין לו ממציא יחיד מוכר",
+    "wiki": "https://he.wikipedia.org/wiki/ביל_גייטס",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-bill-gates",
+      "credit": "Bogdan Hoyaux / European Union",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bill_Gates_at_the_European_Commission_-_2025_-_P067383-987995_(cropped).jpg"
+    },
+    "nameHe": "ביל גייטס"
+  },
+  "com": {
+    "name": "Tony Williams",
+    "role": "ארכיטקט ב־Microsoft ושותף להמצאת COM, תחילת שנות התשעים",
+    "wiki": "https://www.microsoft.com/en-us/research/?p=183359",
+    "wikiKind": "site",
+    "photo": null,
+    "nameHe": "טוני ויליאמס"
+  },
+  "scanner-service": {
+    "name": "Russell A. Kirsch",
+    "role": "בנה את הסורק הדיגיטלי הראשון וסרק את התמונה הדיגיטלית הראשונה, 1957",
+    "wiki": "https://en.wikipedia.org/wiki/Russell_Kirsch",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "ראסל קירש"
+  },
+  "sms-provider": {
+    "name": "Friedhelm Hillebrand",
+    "role": "מממציאי ה־SMS, קבע את מגבלת 160 התווים להודעה, 1985",
+    "wiki": "https://en.wikipedia.org/wiki/Friedhelm_Hillebrand",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "פרידהלם הילברנד"
+  },
+  "email-provider": {
+    "name": "Isaac Saldana",
+    "role": "שותף בייסוד SendGrid ומנכ״ל החברה הראשון, 2009",
+    "wiki": "https://he.wikipedia.org/wiki/SendGrid",
+    "wikiKind": "he",
+    "photo": null,
+    "nameHe": "אייזק סלדניה"
+  },
+  "html": {
+    "name": "Tim Berners-Lee",
+    "role": "המציא את HTML ב־CERN, 1991",
+    "wiki": "https://he.wikipedia.org/wiki/טים_ברנרס-לי",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-tim-berners-lee",
+      "credit": "Web Summit",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tim_Berners-Lee_at_the_2025_Web_Summit_(Cropped).jpg"
+    },
+    "nameHe": "טים ברנרס־לי"
+  },
+  "qr-code": {
+    "name": "Masahiro Hara",
+    "role": "המציא את קוד ה־QR בחברת Denso Wave, 1994",
+    "wiki": "https://en.wikipedia.org/wiki/Masahiro_Hara",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-masahiro-hara",
+      "credit": "日本学士院 (The Japan Academy)",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Masahiro_Hara_cropped_1_Masahiro_Hara_202303.jpg"
+    },
+    "nameHe": "מסהירו הארה"
+  },
+  "payment-terminal": {
+    "name": "William Melton",
+    "role": "ייסד את Verifone, מחלוצות מסופוני האשראי, 1981",
+    "wiki": "https://he.wikipedia.org/wiki/וריפון",
+    "wikiKind": "he",
+    "photo": null,
+    "nameHe": "ויליאם (ביל) מלטון"
+  },
+  "standing-order": {
+    "name": "Alastair Hanton",
+    "role": "המציא את שיטת הוראת הקבע (Direct Debit) בבריטניה, 1964",
+    "wiki": "https://en.wikipedia.org/wiki/Alastair_Hanton",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "אליסטר הנטון"
+  },
+  "visual-studio": {
+    "name": "Alan Cooper",
+    "role": "\"אבי Visual Basic\", מראשוני סביבות הפיתוח החזותיות של Microsoft, 1991",
+    "wiki": "https://en.wikipedia.org/wiki/Alan_Cooper_(software_designer)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-alan-cooper",
+      "credit": "cherylish",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:AlanCooper.jpg"
+    },
+    "nameHe": "אלן קופר"
+  },
+  "vpn": {
+    "name": "Ken Xie",
+    "role": "ייסד את Fortinet, יצרנית FortiClient, ב־2000",
+    "wiki": "https://he.wikipedia.org/wiki/Fortinet",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-ken-xie",
+      "credit": "World Economic Forum",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ken_Xie_(born_1963)_at_World_Economic_Forum_Davos_2021.png"
+    },
+    "nameHe": "קן שיה"
+  },
+  "markdown": {
+    "name": "John Gruber",
+    "role": "יצר את Markdown יחד עם אהרון שוורץ, 2004",
+    "wiki": "https://en.wikipedia.org/wiki/John_Gruber",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-john-gruber",
+      "credit": "Randy Stewart",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Gruber,_2009_(cropped).jpg"
+    },
+    "nameHe": "ג׳ון גרובר"
+  },
+  "wsl": {
+    "name": "Satya Nadella",
+    "role": "מנכ״ל Microsoft, שבתקופתו הושק WSL ב־2016. פותח בידי צוות Windows",
+    "wiki": "https://he.wikipedia.org/wiki/סאטיה_נאדלה",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-satya-nadella",
+      "credit": "Brian Smale and Microsoft",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:MS-Exec-Nadella-Satya-2017-08-31-22_(cropped).jpg"
+    },
+    "nameHe": "סאטיה נאדלה"
+  },
+  "network-dump": {
+    "name": "Gerald Combs",
+    "role": "יצר את Wireshark (בשמו המקורי Ethereal), 1998",
+    "wiki": "https://he.wikipedia.org/wiki/Wireshark",
+    "wikiKind": "he",
+    "photo": null,
+    "nameHe": "ג׳רלד קומבס"
+  },
+  "ram-storage": {
+    "name": "Robert H. Dennard",
+    "role": "המציא ב־IBM את זיכרון ה־DRAM, זיכרון העבודה של המחשב, 1966",
+    "wiki": "https://en.wikipedia.org/wiki/Robert_H._Dennard",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-robert-h-dennard",
+      "credit": "Fred Holland",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Robert_Dennard.jpg"
+    },
+    "nameHe": "רוברט דנרד"
+  },
+  "file-transfer": {
+    "name": "Abhay Bhushan",
+    "role": "כתב את מפרט FTP, הפרוטוקול הראשון להעברת קבצים ברשת, 1971",
+    "wiki": "https://en.wikipedia.org/wiki/Abhay_Bhushan",
+    "wikiKind": "en",
+    "photo": null,
+    "nameHe": "אבהיי בהושאן"
+  },
+  "ai-bot": {
+    "name": "Joseph Weizenbaum",
+    "role": "יצר ב־MIT את ELIZA, הבוט המשוחח הראשון, 1966",
+    "wiki": "https://he.wikipedia.org/wiki/ג'וזף_וייצנבאום",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-joseph-weizenbaum",
+      "credit": "Andreas Schepers from Darmstadt, Germany",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hans_Uszkoreit,_Joseph_Weizenbaum_(238430262)_(cropped).jpg"
+    },
+    "nameHe": "ג'וזף וייצנבאום"
+  }
+}

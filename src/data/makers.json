@@ -1,0 +1,3379 @@
+{
+  "Progressive Web App": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "קידמה את גישת PWA; המונח נטבע אצל מהנדסי Chrome, 2015",
+    "wiki": "https://he.wikipedia.org/wiki/גוגל_(חברה)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Electron": {
+    "kind": "person",
+    "name": "Cheng Zhao",
+    "nameHe": "צ׳נג ז׳או",
+    "role": "יצר את Electron (בשמו המקורי Atom Shell) ב־GitHub, 2013",
+    "wiki": "https://github.com/zcbenz",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "אפליקציה מותקנת": {
+    "kind": "none"
+  },
+  "Amazon API Gateway": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "פיתחה את Amazon API Gateway, 2015",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "GraphQL": {
+    "kind": "person",
+    "name": "Lee Byron",
+    "nameHe": "לי ביירון",
+    "role": "שותף ליצירת GraphQL בפייסבוק, 2012",
+    "wiki": "https://leebyron.com",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "YARP": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את YARP, רכיב ניתוב קוד פתוח ב־.NET, 2020",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Modular monolith": {
+    "kind": "none"
+  },
+  "Microservices": {
+    "kind": "none"
+  },
+  "שכבות אופקיות": {
+    "kind": "none"
+  },
+  "מסד נפרד לכל לקוח": {
+    "kind": "none"
+  },
+  "מסד משותף עם מזהה לקוח": {
+    "kind": "none"
+  },
+  "Row-Level Security": {
+    "kind": "none"
+  },
+  "Amazon SQS": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "השיקה את Amazon SQS, מהשירותים הראשונים שלה, 2004",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "RabbitMQ": {
+    "kind": "company",
+    "name": "Broadcom",
+    "nameHe": "ברודקום",
+    "role": "מפתחת את RabbitMQ כיום; נוצר ב־Rabbit Technologies, 2007",
+    "wiki": "https://en.wikipedia.org/wiki/Broadcom",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Apache Kafka": {
+    "kind": "person",
+    "name": "Neha Narkhede",
+    "nameHe": "נהה נרקהדה",
+    "role": "שותפה ליצירת Apache Kafka בלינקדאין, 2011",
+    "wiki": "https://en.wikipedia.org/wiki/Neha_Narkhede",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-neha-narkhede",
+      "credit": "dotconferences",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Neha_Narkhede_at_dotScale_2017.jpg"
+    }
+  },
+  "Azure Service Bus": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפתחת את Azure Service Bus בענן Azure",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "AWS IAM": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "פיתחה את AWS IAM, 2011",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "AWS Secrets Manager": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "השיקה את AWS Secrets Manager, 2018",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Zero Trust": {
+    "kind": "company",
+    "name": "Forrester Research",
+    "nameHe": "פורסטר",
+    "role": "האנליסט ג׳ון קינדרוואג הגדיר בה את מודל Zero Trust, 2010",
+    "wiki": "https://he.wikipedia.org/wiki/פורסטר_(חברה)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Monolith רגיל": {
+    "kind": "none"
+  },
+  "Amazon ECS": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "השיקה את Amazon ECS להרצת קונטיינרים, 2014",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Kubernetes": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "פיתחה את Kubernetes ומסרה אותו ל־CNCF, 2014",
+    "wiki": "https://he.wikipedia.org/wiki/גוגל_(חברה)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "AWS Lambda": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "השיקה את AWS Lambda, 2014",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "SAML 2.0": {
+    "kind": "company",
+    "name": "OASIS Open",
+    "nameHe": "OASIS",
+    "role": "הארגון שאישר את תקן SAML 2.0, 2005",
+    "wiki": "https://en.wikipedia.org/wiki/OASIS_Open",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Microsoft Entra ID": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפתחת את Entra ID (לשעבר Azure Active Directory)",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Amazon Cognito": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "השיקה את Amazon Cognito, 2014",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Keycloak": {
+    "kind": "company",
+    "name": "Red Hat",
+    "nameHe": "רד האט",
+    "role": "יזמה ומממנת את פיתוח Keycloak, 2014",
+    "wiki": "https://he.wikipedia.org/wiki/Red_Hat",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "ABAC": {
+    "kind": "none"
+  },
+  "ASP.NET Core Authorization": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפתחת את מנגנון ההרשאות של ASP.NET Core",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Amazon Verified Permissions": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "השיקה את Amazon Verified Permissions, 2023",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Anti-forgery tokens": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפתחת את מנגנון Anti-forgery ב־ASP.NET Core",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "SameSite cookies": {
+    "kind": "none"
+  },
+  "בדיקת Origin": {
+    "kind": "none"
+  },
+  "ASP.NET Core Rate Limiting": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "הוסיפה רכיב Rate Limiting מובנה ב־.NET 7, 2022",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "AWS WAF": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "השיקה את AWS WAF, 2015",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Redis": {
+    "kind": "person",
+    "name": "Salvatore Sanfilippo",
+    "nameHe": "סלבטורה סנפיליפו",
+    "role": "יצר את Redis ב־2009",
+    "wiki": "https://en.wikipedia.org/wiki/Salvatore_Sanfilippo",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-salvatore-sanfilippo",
+      "credit": "dotconferences",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Salvatore_Sanfilippo.png"
+    }
+  },
+  "API Gateway aggregation": {
+    "kind": "none"
+  },
+  "קריאות ישירות מהדפדפן": {
+    "kind": "none"
+  },
+  "React": {
+    "kind": "person",
+    "name": "Jordan Walke",
+    "nameHe": "ג׳ורדן וולק",
+    "role": "יצר את React בפייסבוק, 2011",
+    "wiki": "https://github.com/jordwalke",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Vue": {
+    "kind": "person",
+    "name": "Evan You",
+    "nameHe": "אוון יו",
+    "role": "יצר את Vue.js, 2014",
+    "wiki": "https://evanyou.me",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Svelte": {
+    "kind": "person",
+    "name": "Rich Harris",
+    "nameHe": "ריץ׳ הריס",
+    "role": "יצר את Svelte, 2016",
+    "wiki": "https://github.com/Rich-Harris",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "PoC": {
+    "kind": "none"
+  },
+  "Prototype": {
+    "kind": "none"
+  },
+  "Benchmark": {
+    "kind": "none"
+  },
+  "Java Spring Boot": {
+    "kind": "company",
+    "name": "Pivotal Software",
+    "nameHe": "פיבוטל",
+    "role": "פיתחה את Spring Boot, 2014; כיום בידי Broadcom",
+    "wiki": "https://en.wikipedia.org/wiki/Pivotal_Software",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Node.js": {
+    "kind": "person",
+    "name": "Ryan Dahl",
+    "nameHe": "ריאן דאל",
+    "role": "יצר את Node.js, 2009",
+    "wiki": "https://en.wikipedia.org/wiki/Ryan_Dahl",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-ryan-dahl",
+      "credit": "David Calhoun",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ryan_Dahl.jpg"
+    }
+  },
+  "Python (Django / FastAPI)": {
+    "kind": "person",
+    "name": "Guido van Rossum",
+    "nameHe": "חידו ואן רוסום",
+    "role": "יצר את שפת Python, שעליה בנויות Django ו־FastAPI (1991)",
+    "wiki": "https://he.wikipedia.org/wiki/חידו_ואן_רוסום",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-guido-van-rossum",
+      "credit": "Kushal Das",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Guido_van_Rossum_in_PyConUS24_(cropped).jpg"
+    }
+  },
+  "Go": {
+    "kind": "person",
+    "name": "Ken Thompson",
+    "nameHe": "קן תומפסון",
+    "role": "שותף לתכנון Go בגוגל עם רוב פייק ורוברט גריסמר, 2007",
+    "wiki": "https://he.wikipedia.org/wiki/קן_תומפסון",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-ken-thompson",
+      "credit": "A.C.Diller",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ken_Thompson,_2019.jpg"
+    }
+  },
+  "Entity Framework Core": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את Entity Framework Core, 2016",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Dapper": {
+    "kind": "company",
+    "name": "Stack Overflow",
+    "nameHe": "סטאק אוברפלו",
+    "role": "פיתחה את Dapper לשימוש באתר שלה, 2011",
+    "wiki": "https://he.wikipedia.org/wiki/Stack_Overflow",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "NHibernate": {
+    "kind": "none"
+  },
+  "PostgreSQL": {
+    "kind": "person",
+    "name": "Michael Stonebraker",
+    "nameHe": "מייקל סטונבריקר",
+    "role": "הוביל את פרויקט Postgres בברקלי, 1986 — אבי PostgreSQL",
+    "wiki": "https://en.wikipedia.org/wiki/Michael_Stonebraker",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-michael-stonebraker",
+      "credit": "David.Monniaux",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Michael_Stonebraker_P1120062.jpg"
+    }
+  },
+  "Oracle Database": {
+    "kind": "person",
+    "name": "Larry Ellison",
+    "nameHe": "לארי אליסון",
+    "role": "ייסד את אורקל, שהשיקה את Oracle Database ב־1979",
+    "wiki": "https://he.wikipedia.org/wiki/לארי_אליסון",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-larry-ellison",
+      "credit": "Oracle PR Hartmann Studios",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Larry_Ellison_2016.png"
+    }
+  },
+  "Amazon RDS for SQL Server": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "מפעילה את SQL Server כשירות מנוהל ב־RDS, 2012",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Amazon RDS": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "השיקה את שירות RDS למסדי נתונים מנוהלים, 2009",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Azure Virtual Machines": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את המכונות הווירטואליות בענן Azure",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "VMware vSphere": {
+    "kind": "company",
+    "name": "VMware",
+    "nameHe": "וי־אם־וור",
+    "role": "פיתחה את vSphere (2009); כיום בבעלות Broadcom",
+    "wiki": "https://he.wikipedia.org/wiki/VMware",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Amazon Aurora PostgreSQL": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "פיתחה את Aurora התואם PostgreSQL, 2017",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "MySQL": {
+    "kind": "person",
+    "name": "Michael Widenius",
+    "nameHe": "מייקל \"מונטי\" וידניוס",
+    "role": "שותף ליצירת MySQL, 1995",
+    "wiki": "https://en.wikipedia.org/wiki/Michael_Widenius",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-michael-widenius",
+      "credit": "SofiaEk",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Michael_”Monty”_Widenius_at_MariaDB’s_Developers_Unconference_2019_in_New_York_City_03.jpg"
+    }
+  },
+  "Azure Database for PostgreSQL": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את PostgreSQL כשירות מנוהל בענן Azure",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Valkey": {
+    "kind": "company",
+    "name": "Linux Foundation",
+    "nameHe": "קרן לינוקס",
+    "role": "מארחת את Valkey, הפיצול הפתוח של Redis, 2024",
+    "wiki": "https://en.wikipedia.org/wiki/Linux_Foundation",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Memcached": {
+    "kind": "person",
+    "name": "Brad Fitzpatrick",
+    "nameHe": "בראד פיצפטריק",
+    "role": "יצר את Memcached עבור LiveJournal, 2003",
+    "wiki": "https://en.wikipedia.org/wiki/Brad_Fitzpatrick",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-brad-fitzpatrick",
+      "credit": "Brad Fitzpatrick",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Bradfitz-sunglasses.jpg"
+    }
+  },
+  "Azure Cache for Redis": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את Redis כשירות מנוהל בענן Azure",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Azure Blob Storage": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את אחסון הקבצים Blob בענן Azure",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Google Cloud Storage": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "מפעילה את אחסון הקבצים בענן של גוגל",
+    "wiki": "https://he.wikipedia.org/wiki/גוגל_(חברה)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "MinIO": {
+    "kind": "company",
+    "name": "MinIO, Inc.",
+    "nameHe": "מיניו",
+    "role": "החברה שמפתחת את MinIO בקוד פתוח",
+    "wiki": "https://en.wikipedia.org/wiki/MinIO",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "HashiCorp Vault": {
+    "kind": "company",
+    "name": "HashiCorp",
+    "nameHe": "האשיקורפ",
+    "role": "פיתחה את Vault, 2015",
+    "wiki": "https://en.wikipedia.org/wiki/HashiCorp",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Azure Key Vault": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את כספת המפתחות בענן Azure",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "AWS Systems Manager Parameter Store": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "מפעילה את Parameter Store בתוך Systems Manager",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "GitHub Copilot": {
+    "kind": "company",
+    "name": "GitHub",
+    "nameHe": "גיטהאב",
+    "role": "השיקה את GitHub Copilot, 2021",
+    "wiki": "https://he.wikipedia.org/wiki/GitHub",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Claude Code": {
+    "kind": "company",
+    "name": "Anthropic",
+    "nameHe": "אנת'רופיק",
+    "role": "פיתחה את Claude Code, 2025",
+    "wiki": "https://he.wikipedia.org/wiki/אנת'רופיק",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Cursor": {
+    "kind": "company",
+    "name": "Anysphere",
+    "nameHe": "אניספיר",
+    "role": "פיתחה את עורך הקוד Cursor, 2023",
+    "wiki": "https://en.wikipedia.org/wiki/Cursor_(company)",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Codex": {
+    "kind": "company",
+    "name": "OpenAI",
+    "nameHe": "OpenAI",
+    "role": "פיתחה את סוכן הקוד Codex, 2025",
+    "wiki": "https://he.wikipedia.org/wiki/OpenAI",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Single-tenant": {
+    "kind": "none"
+  },
+  "Shared database + TenantId": {
+    "kind": "none"
+  },
+  "Schema per tenant": {
+    "kind": "none"
+  },
+  "Azure SQL Elastic Pools": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את Elastic Pools בשירות Azure SQL",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Shard Map Manager": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את Shard Map Manager בכלי Elastic Database",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Kubernetes control plane": {
+    "kind": "person",
+    "name": "Joe Beda",
+    "nameHe": "ג'ו בדה",
+    "role": "שותף ליצירת Kubernetes בגוגל, 2014",
+    "wiki": "https://github.com/jbeda",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "קטלוג בתוך מסד ראשי": {
+    "kind": "none"
+  },
+  "Azure SQL Database": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את SQL Server המנוהל בענן Azure, 2010",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Amazon DynamoDB": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "השיקה את DynamoDB, 2012",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "קובץ הגדרות": {
+    "kind": "none"
+  },
+  "Finbuckle.MultiTenant": {
+    "kind": "person",
+    "name": "Andrew White",
+    "nameHe": "אנדרו וייט",
+    "role": "יצר את Finbuckle.MultiTenant, 2017",
+    "wiki": "https://github.com/AndrewTriesToCode",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "ABP Framework": {
+    "kind": "company",
+    "name": "Volosoft",
+    "nameHe": "וולוסופט",
+    "role": "פיתחה את ABP Framework בקוד פתוח",
+    "wiki": "https://volosoft.com/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Elastic Database client library": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את ספריית Elastic Database ל־Azure SQL",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "JWT": {
+    "kind": "person",
+    "name": "Michael B. Jones",
+    "nameHe": "מייקל ג׳ונס",
+    "role": "עורך תקן JWT ‏(RFC 7519, 2015)",
+    "wiki": "https://self-issued.info/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "OAuth 2.0 Token Exchange": {
+    "kind": "person",
+    "name": "Michael B. Jones",
+    "nameHe": "מייקל ג׳ונס",
+    "role": "המחבר הראשון של תקן Token Exchange ‏(RFC 8693, 2020)",
+    "wiki": "https://self-issued.info/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "PASETO": {
+    "kind": "person",
+    "name": "Scott Arciszewski",
+    "nameHe": "סקוט ארצ׳ישבסקי",
+    "role": "תכנן את PASETO ב־Paragon Initiative Enterprises, 2018",
+    "wiki": "https://github.com/paragonie-scott",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Reference token": {
+    "kind": "none"
+  },
+  "EF Core Migrations": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את EF Core ואת מנגנון ה־Migrations שלו",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Flyway": {
+    "kind": "person",
+    "name": "Axel Fontaine",
+    "nameHe": "אקסל פונטיין",
+    "role": "יצר את Flyway, 2010",
+    "wiki": "https://axelfontaine.com/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "SQL Server Data Tools (DACPAC)": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את SSDT ואת פורמט DACPAC",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Liquibase": {
+    "kind": "person",
+    "name": "Nathan Voxland",
+    "nameHe": "נתן ווקסלנד",
+    "role": "יצר את Liquibase, 2006",
+    "wiki": "https://github.com/nvoxland",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "DbUp": {
+    "kind": "person",
+    "name": "Paul Stovell",
+    "nameHe": "פול סטוול",
+    "role": "יצר את ספריית DbUp ל־.NET, 2011",
+    "wiki": "https://github.com/PaulStovell",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Elastic Jobs": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את Elastic Jobs בענן Azure",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Amazon MQ": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "מפעילה את Amazon MQ, 2017",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Azure Queue Storage": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את Azure Queue Storage בענן Azure",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Google Cloud Pub/Sub": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "מפעילה את Pub/Sub בענן Google Cloud",
+    "wiki": "https://he.wikipedia.org/wiki/גוגל_(חברה)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Azure Event Grid": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את Azure Event Grid, 2017",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Redis Pub/Sub": {
+    "kind": "person",
+    "name": "Salvatore Sanfilippo",
+    "nameHe": "סלבטורה סנפיליפו",
+    "role": "יצר את Redis ואת מנגנון ה־Pub/Sub שלו",
+    "wiki": "https://en.wikipedia.org/wiki/Salvatore_Sanfilippo",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-salvatore-sanfilippo",
+      "credit": "dotconferences",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Salvatore_Sanfilippo.png"
+    }
+  },
+  "Integration events": {
+    "kind": "none"
+  },
+  "Event Sourcing": {
+    "kind": "person",
+    "name": "Greg Young",
+    "nameHe": "גרג יאנג",
+    "role": "הפיץ את Event Sourcing ו־CQRS, סביב 2010",
+    "wiki": "https://github.com/gregoryyoung",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "CloudEvents": {
+    "kind": "company",
+    "name": "Cloud Native Computing Foundation",
+    "nameHe": "קרן המחשוב הענני־טבעי (CNCF)",
+    "role": "מפתחת את תקן CloudEvents, גרסה 1.0 ב־2019",
+    "wiki": "https://en.wikipedia.org/wiki/Cloud_Native_Computing_Foundation",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "TTL — תפוגה לפי זמן": {
+    "kind": "none"
+  },
+  "Polly": {
+    "kind": "person",
+    "name": "Michael Wolfenden",
+    "nameHe": "מייקל וולפנדן",
+    "role": "יצר את ספריית Polly ל־.NET, 2013",
+    "wiki": "https://github.com/michael-wolfenden",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Microsoft.Extensions.Resilience": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את Microsoft.Extensions.Resilience, 2023",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "ניסיונות מובנים ב־AWS SDK": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "פיתחה את ערכות ה־SDK של AWS",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "RabbitMQ Dead Letter Exchange": {
+    "kind": "company",
+    "name": "Broadcom",
+    "nameHe": "ברודקום",
+    "role": "הבעלים של RabbitMQ כיום, דרך רכישת VMware",
+    "wiki": "https://en.wikipedia.org/wiki/Broadcom",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Azure Service Bus dead-letter queue": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את Azure Service Bus בענן Azure",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Kafka dead letter topic": {
+    "kind": "person",
+    "name": "Neha Narkhede",
+    "nameHe": "נהה נרקהדה",
+    "role": "שותפה ליצירת Kafka בלינקדאין, 2011",
+    "wiki": "https://en.wikipedia.org/wiki/Neha_Narkhede",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-neha-narkhede",
+      "credit": "dotconferences",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Neha_Narkhede_at_dotScale_2017.jpg"
+    }
+  },
+  "MassTransit": {
+    "kind": "person",
+    "name": "Chris Patterson",
+    "nameHe": "כריס פטרסון",
+    "role": "יצר את MassTransit עם דרו סלרס, 2007",
+    "wiki": "https://github.com/phatboyg",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "NServiceBus": {
+    "kind": "person",
+    "name": "Udi Dahan",
+    "nameHe": "אודי דהן",
+    "role": "יצר את NServiceBus וייסד את Particular",
+    "wiki": "https://udidahan.com/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Debezium": {
+    "kind": "company",
+    "name": "Red Hat",
+    "nameHe": "רד האט",
+    "role": "פיתחה את Debezium כקוד פתוח, 2016",
+    "wiki": "https://he.wikipedia.org/wiki/Red_Hat",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Two-Phase Commit": {
+    "kind": "person",
+    "name": "Jim Gray",
+    "nameHe": "ג׳ים גריי",
+    "role": "תיאר את פרוטוקול ה־Two-Phase Commit, 1978",
+    "wiki": "https://en.wikipedia.org/wiki/Jim_Gray_(computer_scientist)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "jim-gray",
+      "credit": "Microsoft Research",
+      "license": "CC BY-SA 3.0 US",
+      "source": "https://commons.wikimedia.org/wiki/File:Jim_Gray_Computing_in_the_21st_Century_2006.jpg"
+    }
+  },
+  "MSDTC": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את MSDTC כחלק מ־Windows",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Saga": {
+    "kind": "person",
+    "name": "Héctor García-Molina",
+    "nameHe": "הקטור גרסיה־מולינה",
+    "role": "הגה את דפוס Saga עם קנת סאלם, 1987",
+    "wiki": "https://en.wikipedia.org/wiki/Héctor_García-Molina",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-hctor-garca-molina",
+      "credit": "Gildardo Sánchez from Guadalajara, México",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hector_Garc%C3%ADa-Molina_(6187523546).jpg"
+    }
+  },
+  "At-least-once": {
+    "kind": "none"
+  },
+  "At-most-once": {
+    "kind": "none"
+  },
+  "SQS FIFO": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "מפעילה את SQS, ותורי FIFO מ־2016",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Kafka exactly-once": {
+    "kind": "person",
+    "name": "Neha Narkhede",
+    "nameHe": "נהה נרקהדה",
+    "role": "שותפה ליצירת Kafka בלינקדאין, 2011",
+    "wiki": "https://en.wikipedia.org/wiki/Neha_Narkhede",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-neha-narkhede",
+      "credit": "dotconferences",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Neha_Narkhede_at_dotScale_2017.jpg"
+    }
+  },
+  "AWS Step Functions": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "מפעילה את Step Functions, 2016",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Temporal": {
+    "kind": "company",
+    "name": "Temporal Technologies",
+    "nameHe": "טמפורל",
+    "role": "פיתחה את Temporal, 2019",
+    "wiki": "https://temporal.io/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Durable Functions": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את Durable Functions ל־Azure Functions",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Stateless": {
+    "kind": "person",
+    "name": "Nicholas Blumhardt",
+    "nameHe": "ניקולס בלומהרדט",
+    "role": "יצר את ספריית Stateless ל־.NET",
+    "wiki": "https://github.com/nblumhardt",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "RepoDB": {
+    "kind": "person",
+    "name": "Michael Pendon",
+    "nameHe": "מייקל פנדון",
+    "role": "יצר את ספריית RepoDB ל־.NET",
+    "wiki": "https://github.com/mikependon",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Hangfire": {
+    "kind": "person",
+    "name": "Sergey Odinokov",
+    "nameHe": "סרגיי אודינוקוב",
+    "role": "יצר את Hangfire, 2013",
+    "wiki": "https://github.com/odinserj",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Quartz.NET": {
+    "kind": "none"
+  },
+  "Azure Functions": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את Azure Functions, 2016",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "תוסף דפדפן עם Native Messaging": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "פיתחה את מנגנון Native Messaging בכרום",
+    "wiki": "https://he.wikipedia.org/wiki/גוגל_(חברה)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "תוכנת עזר שולחנית": {
+    "kind": "none"
+  },
+  "Windows Service": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את מנגנון שירותי Windows",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Azure SignalR Service": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את Azure SignalR Service, 2018",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "API Gateway WebSocket APIs": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "מפעילה את API Gateway, ו־WebSocket מ־2018",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "AWS IoT Core": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "מפעילה את AWS IoT Core, 2015",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Socket.IO": {
+    "kind": "person",
+    "name": "Guillermo Rauch",
+    "nameHe": "גיירמו ראוך",
+    "role": "יצר את Socket.IO, 2010",
+    "wiki": "https://rauchg.com/",
+    "wikiKind": "site",
+    "photo": {
+      "file": "inv-guillermo-rauch",
+      "credit": "Oynickj",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Guillermo_Rauch_photo.jpg"
+    }
+  },
+  "API Gateway WebSockets": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון",
+    "role": "השיקה תמיכה ב־WebSocket ב־API Gateway, 2018",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Azure Web PubSub": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את Azure Web PubSub בענן Azure, 2021",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "OAuth Device Authorization Grant": {
+    "kind": "person",
+    "name": "William Denniss",
+    "nameHe": "ויליאם דניס",
+    "role": "המחבר הראשי של RFC 8628 (Device Grant), 2019",
+    "wiki": "https://wdenniss.com/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "שיוך בקוד QR": {
+    "kind": "none"
+  },
+  "חיבור לשרת מקומי (loopback)": {
+    "kind": "person",
+    "name": "William Denniss",
+    "nameHe": "ויליאם דניס",
+    "role": "המחבר הראשי של RFC 8252, שממליץ על הגישה, 2017",
+    "wiki": "https://wdenniss.com/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Native Messaging": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "פיתחה את Native Messaging בדפדפן Chrome",
+    "wiki": "https://he.wikipedia.org/wiki/גוגל_(חברה)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "קוד QR או קוד ידני": {
+    "kind": "none"
+  },
+  "Client Secret": {
+    "kind": "person",
+    "name": "Dick Hardt",
+    "nameHe": "דיק הארדט",
+    "role": "עורך תקן OAuth 2.0 (RFC 6749, 2012), שמגדיר את הסוד",
+    "wiki": "https://en.wikipedia.org/wiki/Dick_Hardt",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-dick-hardt",
+      "credit": "Tim 'Avatar' Bartel",
+      "license": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Dick-Hardt_Web2.0-Kongress_2007-1.jpg"
+    }
+  },
+  "Device Authorization Grant": {
+    "kind": "person",
+    "name": "William Denniss",
+    "nameHe": "ויליאם דניס",
+    "role": "המחבר הראשי של RFC 8628 (Device Grant), 2019",
+    "wiki": "https://wdenniss.com/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "DPoP": {
+    "kind": "person",
+    "name": "Daniel Fett",
+    "nameHe": "דניאל פט",
+    "role": "המחבר הראשי של תקן DPoP ‏(RFC 9449, 2023)",
+    "wiki": "https://danielfett.de/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "טוקן אטום שנשמר בשרת": {
+    "kind": "none"
+  },
+  "תעודת לקוח (mTLS)": {
+    "kind": "person",
+    "name": "Taher Elgamal",
+    "nameHe": "טאהר אל־גמאל",
+    "role": "הוביל את פיתוח SSL בנטסקייפ, אבי TLS (1995)",
+    "wiki": "https://he.wikipedia.org/wiki/טאהר_אל-גמאל",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-taher-elgamal",
+      "credit": "Alexander Klink",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Taher_Elgamal_it-sa_2010.jpg"
+    }
+  },
+  "WebSocket Ping/Pong": {
+    "kind": "person",
+    "name": "Ian Hickson",
+    "nameHe": "איאן היקסון",
+    "role": "ניסח את WebSocket הראשון במפרט HTML5, 2008",
+    "wiki": "https://en.wikipedia.org/wiki/Ian_Hickson",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-ian-hickson",
+      "credit": "Molly Holzschlag from Tucson, USA",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ian_Hickson_at_CSS_Working_Group_Meeting_Day_Three.jpeg"
+    }
+  },
+  "TCP Keepalive": {
+    "kind": "person",
+    "name": "Vint Cerf",
+    "nameHe": "וינט סרף",
+    "role": "שותף להמצאת TCP/IP ‏(1974), שבו מוגדר המנגנון",
+    "wiki": "https://he.wikipedia.org/wiki/וינט_סרף",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-vint-cerf",
+      "credit": "Duncan.Hull",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dr_Vint_Cerf_ForMemRS_(cropped).jpg"
+    }
+  },
+  "MQTT Keep Alive": {
+    "kind": "person",
+    "name": "Andy Stanford-Clark",
+    "nameHe": "אנדי סטנפורד־קלארק",
+    "role": "המציא את MQTT עם ארלן ניפר ב־IBM, 1999",
+    "wiki": "https://en.wikipedia.org/wiki/Andy_Stanford-Clark",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-andy-stanford-clark",
+      "credit": "Amplified2010",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Andy_Stanford-Clark_(4995549809).jpg"
+    }
+  },
+  "OAuth Token Revocation": {
+    "kind": "company",
+    "name": "IETF",
+    "nameHe": "IETF",
+    "role": "פרסם את תקן ביטול הטוקנים RFC 7009, 2013",
+    "wiki": "https://he.wikipedia.org/wiki/Internet_Engineering_Task_Force",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Back-Channel Logout": {
+    "kind": "person",
+    "name": "Michael B. Jones",
+    "nameHe": "מייקל ג׳ונס",
+    "role": "עורך מפרט Back-Channel Logout של OpenID",
+    "wiki": "https://self-issued.info/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "רק תפוגה קצרה": {
+    "kind": "none"
+  },
+  "Citrix Virtual Apps and Desktops": {
+    "kind": "company",
+    "name": "Citrix Systems",
+    "nameHe": "סיטריקס",
+    "role": "פיתחה את המוצר (לשעבר XenApp/MetaFrame)",
+    "wiki": "https://en.wikipedia.org/wiki/Citrix_Systems",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "VMware Horizon": {
+    "kind": "company",
+    "name": "VMware",
+    "nameHe": "VMware",
+    "role": "פיתחה את Horizon, כיום בבעלות Broadcom",
+    "wiki": "https://he.wikipedia.org/wiki/VMware",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Amazon WorkSpaces": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון",
+    "role": "השיקה את Amazon WorkSpaces, 2013",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Azure Virtual Desktop": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "השיקה את Azure Virtual Desktop, 2019",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Packer": {
+    "kind": "person",
+    "name": "Mitchell Hashimoto",
+    "nameHe": "מיטשל האשימוטו",
+    "role": "יצר את Packer ב־HashiCorp, 2013",
+    "wiki": "https://mitchellh.com/",
+    "wikiKind": "site",
+    "photo": {
+      "file": "inv-mitchell-hashimoto",
+      "credit": "Nils Pascal Illenseer",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rupy_Talk_Mitchell_Hashimoto_(18945835).jpeg"
+    }
+  },
+  "EC2 Image Builder": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון",
+    "role": "השיקה את EC2 Image Builder, 2019",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Azure VM Image Builder": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את Azure VM Image Builder",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "S3 Pre-signed URL": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון",
+    "role": "מנגנון קישורים חתומים באחסון S3",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "SignalR Streaming": {
+    "kind": "person",
+    "name": "David Fowler",
+    "nameHe": "דייוויד פאולר",
+    "role": "שותף ליצירת SignalR עם דמיאן אדוארדס (2011)",
+    "wiki": "https://github.com/davidfowl",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "tus": {
+    "kind": "company",
+    "name": "Transloadit",
+    "nameHe": "טרנסלואדיט",
+    "role": "יזמה את פרוטוקול tus, 2013",
+    "wiki": "https://transloadit.com/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Microsoft Azure": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "השיקה את Azure (אז Windows Azure), 2010",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Google Cloud": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "השיקה את Google Cloud (App Engine ב־2008)",
+    "wiki": "https://he.wikipedia.org/wiki/גוגל_(חברה)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "ענן פרטי או חדר שרתים": {
+    "kind": "none"
+  },
+  "Kubernetes / Amazon EKS": {
+    "kind": "person",
+    "name": "Joe Beda",
+    "nameHe": "ג׳ו בידה",
+    "role": "שותף להקמת Kubernetes בגוגל, 2014",
+    "wiki": "https://github.com/jbeda",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "ECS on EC2": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון",
+    "role": "השיקה את Amazon ECS, 2014",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Azure Container Apps": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "השיקה את Azure Container Apps, 2022",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Google Cloud Run": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "השיקה את Cloud Run, 2019",
+    "wiki": "https://he.wikipedia.org/wiki/גוגל_(חברה)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "GitHub Actions": {
+    "kind": "company",
+    "name": "GitHub",
+    "nameHe": "גיטהאב",
+    "role": "השיקה את GitHub Actions, 2018",
+    "wiki": "https://he.wikipedia.org/wiki/GitHub",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "GitLab CI": {
+    "kind": "company",
+    "name": "GitLab Inc.",
+    "nameHe": "גיטלאב",
+    "role": "פיתחה את GitLab CI כחלק מ־GitLab",
+    "wiki": "https://en.wikipedia.org/wiki/GitLab_Inc.",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Jenkins": {
+    "kind": "person",
+    "name": "Kohsuke Kawaguchi",
+    "nameHe": "קוסוקה קוואגוצ׳י",
+    "role": "יצר את Hudson, שממנו נולד Jenkins, 2004",
+    "wiki": "https://en.wikipedia.org/wiki/Kohsuke_Kawaguchi",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-kohsuke-kawaguchi",
+      "credit": "Zeljko.filipin",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jenkins_Developer_Meetup_and_Birthday_Toast_by_Kohsuke_Kawaguchi_(cropped).jpg"
+    }
+  },
+  "AWS CodePipeline": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון",
+    "role": "השיקה את AWS CodePipeline, 2015",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Docker Hub": {
+    "kind": "company",
+    "name": "Docker, Inc.",
+    "nameHe": "דוקר",
+    "role": "מפעילה את Docker Hub, 2014",
+    "wiki": "https://en.wikipedia.org/wiki/Docker,_Inc.",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "GitHub Container Registry": {
+    "kind": "company",
+    "name": "GitHub",
+    "nameHe": "גיטהאב",
+    "role": "השיקה את GitHub Container Registry, 2020",
+    "wiki": "https://he.wikipedia.org/wiki/GitHub",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Azure Container Registry": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את Azure Container Registry",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Harbor": {
+    "kind": "company",
+    "name": "VMware",
+    "nameHe": "VMware",
+    "role": "פיתחה את Harbor ותרמה אותו ל־CNCF",
+    "wiki": "https://he.wikipedia.org/wiki/VMware",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "NGINX": {
+    "kind": "person",
+    "name": "Igor Sysoev",
+    "nameHe": "איגור סיסואב",
+    "role": "יצר את NGINX, 2004",
+    "wiki": "https://en.wikipedia.org/wiki/Igor_Sysoev",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "HAProxy": {
+    "kind": "person",
+    "name": "Willy Tarreau",
+    "nameHe": "וילי טארו",
+    "role": "כתב את HAProxy ומוביל אותו מאז 2001",
+    "wiki": "https://github.com/wtarreau",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Azure Application Gateway": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפתחת את Azure Application Gateway",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%A1%D7%95%D7%A4%D7%98",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Cloudflare DNS": {
+    "kind": "company",
+    "name": "Cloudflare",
+    "nameHe": "קלאודפלייר",
+    "role": "מפעילה את שירות ה־DNS שלה",
+    "wiki": "https://he.wikipedia.org/wiki/Cloudflare",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Azure DNS": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את Azure DNS בענן שלה",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%A1%D7%95%D7%A4%D7%98",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Google Cloud DNS": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "מפעילה את Cloud DNS בענן שלה",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%92%D7%95%D7%92%D7%9C_(%D7%97%D7%91%D7%A8%D7%94)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Cloudflare WAF": {
+    "kind": "company",
+    "name": "Cloudflare",
+    "nameHe": "קלאודפלייר",
+    "role": "מפתחת את חומת האש לאפליקציות שלה",
+    "wiki": "https://he.wikipedia.org/wiki/Cloudflare",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Azure Web Application Firewall": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפתחת את Azure WAF",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%A1%D7%95%D7%A4%D7%98",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Imperva": {
+    "kind": "company",
+    "name": "Imperva",
+    "nameHe": "אימפרבה",
+    "role": "חברת אבטחה שנוסדה בישראל, 2002",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%90%D7%99%D7%9E%D7%A4%D7%A8%D7%91%D7%94",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "מנגנון ניתוב ייעודי": {
+    "kind": "none"
+  },
+  "Sticky sessions": {
+    "kind": "none"
+  },
+  "Spike": {
+    "kind": "person",
+    "name": "Ward Cunningham",
+    "nameHe": "וורד קנינגהם",
+    "role": "מקור המונח Spike בתכנות אקסטרים (עם קנט בק)",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%95%D7%95%D7%A8%D7%93_%D7%A7%D7%A0%D7%99%D7%A0%D7%92%D7%94%D7%9D",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-ward-cunningham",
+      "credit": "Carrigg Photography for the Wikimedia Foundation",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ward_Cunningham_-_Commons-1_(cropped).jpg"
+    }
+  },
+  "Vertical Slice": {
+    "kind": "none"
+  },
+  "Staging": {
+    "kind": "none"
+  },
+  "Canary release": {
+    "kind": "none"
+  },
+  "Blue/Green deployment": {
+    "kind": "person",
+    "name": "Jez Humble",
+    "nameHe": "ג׳ז האמבל",
+    "role": "תיאר את Blue/Green בספר Continuous Delivery, 2010",
+    "wiki": "https://jezhumble.net/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Subversion (SVN)": {
+    "kind": "company",
+    "name": "Apache Software Foundation",
+    "nameHe": "קרן התוכנה אפאצ׳י",
+    "role": "מנהלת את Subversion מאז 2009 (נוצרה ב־CollabNet)",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%A7%D7%A8%D7%9F_%D7%94%D7%AA%D7%95%D7%9B%D7%A0%D7%94_%D7%90%D7%A4%D7%90%D7%A6'%D7%99",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Mercurial": {
+    "kind": "person",
+    "name": "Olivia Mackall",
+    "nameHe": "אוליביה מקול",
+    "role": "יצרה את Mercurial והובילה אותה, 2005",
+    "wiki": "https://www.mercurial-scm.org/wiki/mpm",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Perforce Helix Core": {
+    "kind": "company",
+    "name": "Perforce Software",
+    "nameHe": "פרפורס",
+    "role": "מפתחת את Helix Core (לשעבר Perforce)",
+    "wiki": "https://en.wikipedia.org/wiki/Perforce",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Azure Repos (TFVC)": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את TFVC כחלק מ־Team Foundation Server",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%A1%D7%95%D7%A4%D7%98",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Azure Boards": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפתחת את Azure Boards כחלק מ־Azure DevOps",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%A1%D7%95%D7%A4%D7%98",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "GitHub Projects": {
+    "kind": "company",
+    "name": "GitHub",
+    "nameHe": "גיטהאב",
+    "role": "מפתחת את GitHub Projects (בבעלות מיקרוסופט)",
+    "wiki": "https://he.wikipedia.org/wiki/GitHub",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "monday dev": {
+    "kind": "company",
+    "name": "monday.com",
+    "nameHe": "מאנדיי.קום",
+    "role": "חברה ישראלית שמפתחת את monday dev",
+    "wiki": "https://he.wikipedia.org/wiki/Monday.com",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Linear": {
+    "kind": "company",
+    "name": "Linear Orbit, Inc.",
+    "nameHe": "ליניאר",
+    "role": "החברה שמפתחת את Linear, נוסדה 2019",
+    "wiki": "https://en.wikipedia.org/wiki/Linear_Orbit,_Inc.",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "בנייה בשכבות": {
+    "kind": "none"
+  },
+  "Walking Skeleton": {
+    "kind": "person",
+    "name": "Alistair Cockburn",
+    "nameHe": "אליסטר קוברן",
+    "role": "טבע את המונח Walking Skeleton",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%90%D7%9C%D7%99%D7%A1%D7%98%D7%A8_%D7%A7%D7%95%D7%91%D7%A8%D7%9F",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-alistair-cockburn",
+      "credit": "Dennis Hamilton",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Alistair_Cockburn_(2007).jpg"
+    }
+  },
+  "Tracer Bullets": {
+    "kind": "person",
+    "name": "Andy Hunt",
+    "nameHe": "אנדי האנט",
+    "role": "טבע את Tracer Bullets עם דייב תומאס, 1999",
+    "wiki": "https://en.wikipedia.org/wiki/Andy_Hunt_(author)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-andy-hunt",
+      "credit": "Kittie Rue",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Andy_Hunt_programmer.jpg"
+    }
+  },
+  "LaunchDarkly": {
+    "kind": "company",
+    "name": "LaunchDarkly",
+    "nameHe": "לאנץ׳דרקלי",
+    "role": "החברה שמפתחת את שירות ה־Feature Flags",
+    "wiki": "https://launchdarkly.com/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "AWS AppConfig": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון (AWS)",
+    "role": "מפעילה את AppConfig בענן AWS",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Unleash": {
+    "kind": "company",
+    "name": "Unleash",
+    "nameHe": "אנליש",
+    "role": "החברה הנורווגית שמפתחת את Unleash בקוד פתוח",
+    "wiki": "https://github.com/Unleash/unleash",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Microsoft.FeatureManagement": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפתחת את ספריית FeatureManagement ל־.NET",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%A1%D7%95%D7%A4%D7%98",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Blue/Green Deployment": {
+    "kind": "person",
+    "name": "Jez Humble",
+    "nameHe": "ג׳ז האמבל",
+    "role": "תיאר את Blue/Green בספר Continuous Delivery, 2010",
+    "wiki": "https://jezhumble.net/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Roll Forward": {
+    "kind": "none"
+  },
+  "שחזור מגיבוי": {
+    "kind": "none"
+  },
+  "ROI": {
+    "kind": "none"
+  },
+  "AWS Pricing Calculator": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון (AWS)",
+    "role": "מספקת את מחשבון המחירים של AWS",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "AWS Migration Evaluator": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון (AWS)",
+    "role": "מספקת את כלי הערכת המעבר לענן",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "RDS Multi-AZ": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון (AWS)",
+    "role": "מפעילה את Amazon RDS ואת מנגנון Multi-AZ",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Always On Availability Groups": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את Always On ב־SQL Server 2012",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%A1%D7%95%D7%A4%D7%98",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Disaster Recovery": {
+    "kind": "none"
+  },
+  "ElastiCache Redis": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון (AWS)",
+    "role": "מפעילה את ElastiCache בענן AWS",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Amazon CloudFront": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון (AWS)",
+    "role": "מפעילה את רשת ההפצה CloudFront, 2008",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "OpenTelemetry": {
+    "kind": "company",
+    "name": "Cloud Native Computing Foundation",
+    "nameHe": "CNCF",
+    "role": "הקרן שמארחת את OpenTelemetry, 2019",
+    "wiki": "https://en.wikipedia.org/wiki/Cloud_Native_Computing_Foundation",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Duende IdentityServer": {
+    "kind": "company",
+    "name": "Duende Software",
+    "nameHe": "דואנדה סופטוור",
+    "role": "החברה שמפתחת את IdentityServer ל-.NET",
+    "wiki": "https://duendesoftware.com/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Auth0": {
+    "kind": "company",
+    "name": "Okta",
+    "nameHe": "אוקטה",
+    "role": "בעלת Auth0, שירות זהות מנוהל שרכשה",
+    "wiki": "https://en.wikipedia.org/wiki/Okta,_Inc.",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "OpenID Connect": {
+    "kind": "person",
+    "name": "Nat Sakimura",
+    "nameHe": "נט סאקימורה",
+    "role": "יו\"ר קבוצת העבודה ומחבר ראשי של OpenID Connect",
+    "wiki": "https://nat.sakimura.org/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "OAuth 2.0": {
+    "kind": "person",
+    "name": "Dick Hardt",
+    "nameHe": "דיק הארדט",
+    "role": "עורך תקן OAuth 2.0 (RFC 6749, 2012)",
+    "wiki": "https://en.wikipedia.org/wiki/Dick_Hardt",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-dick-hardt",
+      "credit": "Tim 'Avatar' Bartel",
+      "license": "CC BY 2.5",
+      "source": "https://commons.wikimedia.org/wiki/File:Dick-Hardt_Web2.0-Kongress_2007-1.jpg"
+    }
+  },
+  "Passkeys": {
+    "kind": "company",
+    "name": "FIDO Alliance",
+    "nameHe": "ברית FIDO",
+    "role": "הקונסורציום שמגדיר את תקני FIDO ומפתחות הגישה",
+    "wiki": "https://he.wikipedia.org/wiki/תקן_FIDO",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Magic Link": {
+    "kind": "none"
+  },
+  "כניסה עם OTP בלבד": {
+    "kind": "none"
+  },
+  "Argon2": {
+    "kind": "person",
+    "name": "Alex Biryukov",
+    "nameHe": "אלכס ביריוקוב",
+    "role": "ממפתחי Argon2, שזכה בתחרות PHC ב-2015",
+    "wiki": "https://he.wikipedia.org/wiki/אלכס_ביריוקוב",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "bcrypt": {
+    "kind": "person",
+    "name": "Niels Provos",
+    "nameHe": "נילס פרובוס",
+    "role": "פיתח את bcrypt יחד עם דויד מזייר (1999)",
+    "wiki": "https://en.wikipedia.org/wiki/Niels_Provos",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-niels-provos",
+      "credit": "NonAlphabetic",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Niels_provos.jpg"
+    }
+  },
+  "PBKDF2": {
+    "kind": "company",
+    "name": "RSA Laboratories (RSA Security)",
+    "nameHe": "מעבדות RSA",
+    "role": "פרסמו את PBKDF2 בתקן PKCS #5",
+    "wiki": "https://he.wikipedia.org/wiki/RSA_(חברה)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "scrypt": {
+    "kind": "person",
+    "name": "Colin Percival",
+    "nameHe": "קולין פרסיבל",
+    "role": "המציא את scrypt (2009)",
+    "wiki": "https://en.wikipedia.org/wiki/Colin_Percival",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-colin-percival",
+      "credit": "EuroBSDcon",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Colin_Percival_2019.jpg"
+    }
+  },
+  "TOTP": {
+    "kind": "company",
+    "name": "IETF",
+    "nameHe": "כוח המשימה להנדסת האינטרנט",
+    "role": "פרסם את TOTP כתקן RFC 6238",
+    "wiki": "https://he.wikipedia.org/wiki/Internet_Engineering_Task_Force",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Twilio Verify": {
+    "kind": "company",
+    "name": "Twilio",
+    "nameHe": "טוויליו",
+    "role": "החברה שמפעילה את שירות Twilio Verify",
+    "wiki": "https://he.wikipedia.org/wiki/Twilio",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Amazon SNS": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "ענן אמזון, שמפעיל את שירות SNS",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Google Authenticator": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "החברה שמפתחת את Google Authenticator",
+    "wiki": "https://he.wikipedia.org/wiki/גוגל_(חברה)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Microsoft Authenticator": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "החברה שמפתחת את Microsoft Authenticator",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Authy": {
+    "kind": "company",
+    "name": "Twilio",
+    "nameHe": "טוויליו",
+    "role": "בעלת אפליקציית Authy, שרכשה",
+    "wiki": "https://he.wikipedia.org/wiki/Twilio",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "YubiKey": {
+    "kind": "company",
+    "name": "Yubico",
+    "nameHe": "יוביקו",
+    "role": "החברה השוודית שמייצרת את YubiKey",
+    "wiki": "https://en.wikipedia.org/wiki/YubiKey",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Microsoft Entra MFA": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את Entra, שירות הזהות הארגוני שלה",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Duo Security": {
+    "kind": "company",
+    "name": "Cisco",
+    "nameHe": "סיסקו",
+    "role": "בעלת Duo Security, שרכשה",
+    "wiki": "https://he.wikipedia.org/wiki/סיסקו_מערכות",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Okta Verify": {
+    "kind": "company",
+    "name": "Okta",
+    "nameHe": "אוקטה",
+    "role": "החברה שמפתחת את Okta Verify",
+    "wiki": "https://en.wikipedia.org/wiki/Okta,_Inc.",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Amazon Cognito MFA": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "ענן אמזון, שמפעיל את Amazon Cognito",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Windows Hello": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפתחת Windows ו-Windows Hello",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "1Password": {
+    "kind": "company",
+    "name": "1Password (AgileBits)",
+    "nameHe": "וואן פאסוורד",
+    "role": "החברה הקנדית שמפתחת את 1Password",
+    "wiki": "https://en.wikipedia.org/wiki/1Password",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Touch ID ו-Face ID": {
+    "kind": "company",
+    "name": "Apple",
+    "nameHe": "אפל",
+    "role": "מפתחת Touch ID ו-Face ID במכשיריה",
+    "wiki": "https://he.wikipedia.org/wiki/אפל",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "BiometricPrompt": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "מפתחת אנדרואיד ורכיב BiometricPrompt",
+    "wiki": "https://he.wikipedia.org/wiki/גוגל_(חברה)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "רישום פנים אל פנים": {
+    "kind": "none"
+  },
+  "קודי גיבוי": {
+    "kind": "none"
+  },
+  "Temporary Access Pass": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "חלק משירות Microsoft Entra",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "חתימה בענן": {
+    "kind": "none"
+  },
+  "JWT בדפדפן": {
+    "kind": "none"
+  },
+  "ASP.NET Core Cookie Authentication": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפתחת ASP.NET Core",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Duende BFF": {
+    "kind": "company",
+    "name": "Duende Software",
+    "nameHe": "דואנדה סופטוור",
+    "role": "החברה שמפתחת את ספריית Duende BFF",
+    "wiki": "https://duendesoftware.com/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Opaque Token": {
+    "kind": "none"
+  },
+  "SAML Assertion": {
+    "kind": "company",
+    "name": "OASIS",
+    "nameHe": "OASIS Open",
+    "role": "הקונסורציום שמתחזק את תקן SAML",
+    "wiki": "https://en.wikipedia.org/wiki/OASIS_Open",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Macaroons": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "חוקרי גוגל הציגו את Macaroons במאמר מחקר",
+    "wiki": "https://he.wikipedia.org/wiki/גוגל_(חברה)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "בדיקת הרשאות בשרת בכל בקשה": {
+    "kind": "none"
+  },
+  "OAuth Token Exchange": {
+    "kind": "company",
+    "name": "IETF",
+    "nameHe": "כוח המשימה להנדסת האינטרנט",
+    "role": "פרסם את התקן RFC 8693",
+    "wiki": "https://he.wikipedia.org/wiki/Internet_Engineering_Task_Force",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Rich Authorization Requests": {
+    "kind": "company",
+    "name": "IETF",
+    "nameHe": "כוח המשימה להנדסת האינטרנט",
+    "role": "פרסם את התקן RFC 9396",
+    "wiki": "https://he.wikipedia.org/wiki/Internet_Engineering_Task_Force",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "OpenFGA": {
+    "kind": "company",
+    "name": "Okta",
+    "nameHe": "אוקטה",
+    "role": "בעלת Auth0, שפיתחה את OpenFGA",
+    "wiki": "https://en.wikipedia.org/wiki/Okta,_Inc.",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Refresh Token Rotation": {
+    "kind": "none"
+  },
+  "Sliding Session": {
+    "kind": "none"
+  },
+  "התחברות מחדש בכל פקיעה": {
+    "kind": "none"
+  },
+  "Absolute Timeout": {
+    "kind": "none"
+  },
+  "Sliding Expiration": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מנגנון מובנה ב-ASP.NET Core",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Screen Lock": {
+    "kind": "none"
+  },
+  "Single Session Logout": {
+    "kind": "none"
+  },
+  "OIDC Back-Channel Logout": {
+    "kind": "company",
+    "name": "OpenID Foundation",
+    "nameHe": "קרן OpenID",
+    "role": "מפרסמת את תקני OpenID Connect",
+    "wiki": "https://en.wikipedia.org/wiki/OpenID#OpenID_Foundation",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Token Revocation": {
+    "kind": "company",
+    "name": "IETF",
+    "nameHe": "כוח המשימה להנדסת האינטרנט",
+    "role": "פרסם את התקן RFC 7009",
+    "wiki": "https://he.wikipedia.org/wiki/Internet_Engineering_Task_Force",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Step-up Authentication": {
+    "kind": "none"
+  },
+  "Transaction Signing": {
+    "kind": "none"
+  },
+  "Microsoft Entra Conditional Access": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "חלק משירות Microsoft Entra",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "RSA": {
+    "kind": "person",
+    "name": "Ron Rivest",
+    "nameHe": "רונלד ריבסט",
+    "role": "ממציאי RSA עם שמיר ואדלמן (1977)",
+    "wiki": "https://he.wikipedia.org/wiki/רונלד_ריבסט",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-ron-rivest",
+      "credit": "Ronald L. Rivest",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ronald_L_Rivest_photo.jpg"
+    }
+  },
+  "ECDSA": {
+    "kind": "person",
+    "name": "Scott Vanstone",
+    "nameHe": "סקוט ונסטון",
+    "role": "הציע את ECDSA (1992)",
+    "wiki": "https://en.wikipedia.org/wiki/Scott_Vanstone",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "HMAC": {
+    "kind": "person",
+    "name": "Hugo Krawczyk",
+    "nameHe": "הוגו קרבצ׳יק",
+    "role": "ממציאי HMAC עם בלארה וקנטי (1996)",
+    "wiki": "https://en.wikipedia.org/wiki/Hugo_Krawczyk",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-hugo-krawczyk",
+      "credit": "Dannark",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hugo_Krawczyk.jpg"
+    }
+  },
+  "AWS KMS": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "ענן אמזון, שמפעיל את AWS KMS",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "OIDC Discovery": {
+    "kind": "company",
+    "name": "OpenID Foundation",
+    "nameHe": "קרן OpenID",
+    "role": "מפרסמת את תקני OpenID Connect",
+    "wiki": "https://en.wikipedia.org/wiki/OpenID#OpenID_Foundation",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "X.509 Certificates": {
+    "kind": "company",
+    "name": "ITU-T",
+    "nameHe": "ITU-T",
+    "role": "גוף התקינה שפרסם את תקן X.509",
+    "wiki": "https://en.wikipedia.org/wiki/ITU-T",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Shared Secret": {
+    "kind": "none"
+  },
+  "IAM Roles": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "ענן אמזון, שמפעיל את AWS IAM",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Short-lived Tokens": {
+    "kind": "none"
+  },
+  "Token Introspection": {
+    "kind": "company",
+    "name": "IETF",
+    "nameHe": "כוח המשימה להנדסת האינטרנט",
+    "role": "פרסם את התקן RFC 7662",
+    "wiki": "https://he.wikipedia.org/wiki/Internet_Engineering_Task_Force",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Security Stamp": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מנגנון ב-ASP.NET Core Identity",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "AWS IAM Policies": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "ענן אמזון, שמפעיל את AWS IAM",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "NTFS Permissions": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפתחת Windows ומערכת הקבצים NTFS",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Group Policy": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מנגנון מובנה ב-Windows וב-Active Directory",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "OpenLDAP": {
+    "kind": "company",
+    "name": "OpenLDAP Project",
+    "nameHe": "פרויקט OpenLDAP",
+    "role": "פרויקט הקוד הפתוח שמפתח את OpenLDAP",
+    "wiki": "https://en.wikipedia.org/wiki/OpenLDAP",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Okta": {
+    "kind": "company",
+    "name": "Okta",
+    "nameHe": "אוקטה",
+    "role": "החברה שמפתחת את שירות הזהות Okta",
+    "wiki": "https://en.wikipedia.org/wiki/Okta,_Inc.",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Google Workspace Directory": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "מפעילה את ספריית המשתמשים של Google Workspace",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%92%D7%95%D7%92%D7%9C_(%D7%97%D7%91%D7%A8%D7%94)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "DMARC": {
+    "kind": "none"
+  },
+  "Phishing Simulation": {
+    "kind": "none"
+  },
+  "Email Security Gateway": {
+    "kind": "none"
+  },
+  "Next.js": {
+    "kind": "company",
+    "name": "Vercel",
+    "nameHe": "ורסל",
+    "role": "החברה שיצרה את Next.js ומפתחת אותו",
+    "wiki": "https://en.wikipedia.org/wiki/Vercel",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Server-side Rendering": {
+    "kind": "none"
+  },
+  "Low-code Platforms": {
+    "kind": "none"
+  },
+  "Remote Desktop": {
+    "kind": "none"
+  },
+  "REST": {
+    "kind": "person",
+    "name": "Roy Fielding",
+    "nameHe": "רוי פילדינג",
+    "role": "הגדיר את סגנון REST בעבודת הדוקטורט שלו, 2000",
+    "wiki": "https://en.wikipedia.org/wiki/Roy_Fielding",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-roy-fielding",
+      "credit": "Phil Whitehouse",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Roy_Fielding_(cropped).jpg"
+    }
+  },
+  "gRPC": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "פיתחה את gRPC ושחררה אותו כקוד פתוח, 2015",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%92%D7%95%D7%92%D7%9C_(%D7%97%D7%91%D7%A8%D7%94)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "SOAP": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את SOAP עם שותפים, לפני שהפך לתקן W3C",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%A1%D7%95%D7%A4%D7%98",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "gRPC Status Codes": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "הגדירה את קודי המצב של gRPC",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%92%D7%95%D7%92%D7%9C_(%D7%97%D7%91%D7%A8%D7%94)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "GraphQL errors": {
+    "kind": "person",
+    "name": "Lee Byron",
+    "nameHe": "לי ביירון",
+    "role": "שותף ליצירת GraphQL ועורך המפרט שלו",
+    "wiki": "https://leebyron.com",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Problem Details (RFC 9457)": {
+    "kind": "person",
+    "name": "Mark Nottingham",
+    "nameHe": "מארק נוטינגהאם",
+    "role": "שותף לכתיבת תקן Problem Details ‏(RFC 7807)",
+    "wiki": "https://www.mnot.net/",
+    "wikiKind": "site",
+    "photo": {
+      "file": "inv-mark-nottingham",
+      "credit": "Mike Ciavarella",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mark_Nottingham_(2013).jpg"
+    }
+  },
+  "RAML": {
+    "kind": "company",
+    "name": "MuleSoft",
+    "nameHe": "מיולסופט",
+    "role": "החברה שהובילה את יצירת שפת RAML",
+    "wiki": "https://en.wikipedia.org/wiki/MuleSoft",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "API Blueprint": {
+    "kind": "company",
+    "name": "Oracle",
+    "nameHe": "אורקל",
+    "role": "רכשה את Apiary, החברה שיצרה את API Blueprint",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%90%D7%95%D7%A8%D7%A7%D7%9C_(%D7%97%D7%91%D7%A8%D7%94)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Postman Collections": {
+    "kind": "company",
+    "name": "Postman",
+    "nameHe": "פוסטמן",
+    "role": "החברה שמפתחת את Postman ואת האוספים שלו",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%A4%D7%95%D7%A1%D7%98%D7%9E%D7%9F_(%D7%AA%D7%95%D7%9B%D7%A0%D7%94)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "WireMock": {
+    "kind": "person",
+    "name": "Tom Akehurst",
+    "nameHe": "טום אייקהרסט",
+    "role": "יצר את WireMock ומוביל את פיתוחו",
+    "wiki": "https://github.com/tomakehurst",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Prism": {
+    "kind": "company",
+    "name": "Stoplight",
+    "nameHe": "סטופלייט",
+    "role": "החברה שמפתחת את Prism בקוד פתוח",
+    "wiki": "https://stoplight.io/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Postman Mock Servers": {
+    "kind": "company",
+    "name": "Postman",
+    "nameHe": "פוסטמן",
+    "role": "מפעילה את שרתי הדמה בענן של Postman",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%A4%D7%95%D7%A1%D7%98%D7%9E%D7%9F_(%D7%AA%D7%95%D7%9B%D7%A0%D7%94)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Mock": {
+    "kind": "none"
+  },
+  "Cloudflare Workers": {
+    "kind": "company",
+    "name": "Cloudflare",
+    "nameHe": "קלאודפלייר",
+    "role": "מפעילה את Workers ברשת שרתי הקצה שלה",
+    "wiki": "https://he.wikipedia.org/wiki/Cloudflare",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Amazon EC2": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון (AWS)",
+    "role": "מפעילה את שירות השרתים הווירטואליים EC2, 2006",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Kubernetes ReplicaSet": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "פיתחה את Kubernetes, שבו מוגדר ה־ReplicaSet",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%92%D7%95%D7%92%D7%9C_(%D7%97%D7%91%D7%A8%D7%94)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "EC2 Auto Scaling Group": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון (AWS)",
+    "role": "מפעילה את Auto Scaling בענן AWS",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "הגדלת שרת יחיד (Scale Up)": {
+    "kind": "none"
+  },
+  "Podman": {
+    "kind": "company",
+    "name": "Red Hat",
+    "nameHe": "רד האט",
+    "role": "מובילה את פיתוח Podman בקוד פתוח",
+    "wiki": "https://he.wikipedia.org/wiki/Red_Hat",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "containerd": {
+    "kind": "company",
+    "name": "Docker, Inc.",
+    "nameHe": "דוקר",
+    "role": "פיתחה את containerd ותרמה אותו ל־CNCF",
+    "wiki": "https://en.wikipedia.org/wiki/Docker,_Inc.",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "מכונה וירטואלית (VM)": {
+    "kind": "none"
+  },
+  "משתמש נפרד לכל אפליקציה": {
+    "kind": "none"
+  },
+  "Strategy Pattern": {
+    "kind": "person",
+    "name": "Erich Gamma",
+    "nameHe": "אריך גמא",
+    "role": "מחבר ראשי של Design Patterns ‏(Gang of Four), 1994",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%90%D7%A8%D7%99%D7%9A_%D7%92%D7%9E%D7%90",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Plugin Architecture": {
+    "kind": "none"
+  },
+  "קוד קשיח לכל מקור": {
+    "kind": "none"
+  },
+  "Twilio": {
+    "kind": "company",
+    "name": "Twilio",
+    "nameHe": "טוויליו",
+    "role": "החברה שמפעילה את פלטפורמת התקשורת Twilio",
+    "wiki": "https://he.wikipedia.org/wiki/Twilio",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "AWS End User Messaging": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון (AWS)",
+    "role": "מפעילה את שירות ההודעות למשתמשי קצה",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Novu": {
+    "kind": "company",
+    "name": "Novu",
+    "nameHe": "נובו",
+    "role": "החברה שמפתחת את Novu בקוד פתוח",
+    "wiki": "https://novu.co/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "חיבור ישיר מכל שירות": {
+    "kind": "none"
+  },
+  "Client Side State": {
+    "kind": "none"
+  },
+  "JWT אצל הלקוח": {
+    "kind": "person",
+    "name": "Michael B. Jones",
+    "nameHe": "מייקל ג׳ונס",
+    "role": "עורך תקן JWT ‏(RFC 7519, 2015)",
+    "wiki": "https://self-issued.info/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "SQL Server Transactions": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפתחת את SQL Server ומנגנון הטרנזקציות שלו",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%A1%D7%95%D7%A4%D7%98",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Optimistic Locking": {
+    "kind": "person",
+    "name": "H. T. Kung",
+    "nameHe": "ה. ט. קונג",
+    "role": "הציג בקרת מקביליות אופטימית, עם ג׳ון רובינסון, 1981",
+    "wiki": "https://en.wikipedia.org/wiki/H._T._Kung",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Redlock": {
+    "kind": "person",
+    "name": "Salvatore Sanfilippo",
+    "nameHe": "סלבטורה סנפיליפו",
+    "role": "יוצר Redis, הגה את אלגוריתם הנעילה Redlock",
+    "wiki": "https://en.wikipedia.org/wiki/Salvatore_Sanfilippo",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-salvatore-sanfilippo",
+      "credit": "dotconferences",
+      "license": "CC BY 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Salvatore_Sanfilippo.png"
+    }
+  },
+  "Master Data Management": {
+    "kind": "none"
+  },
+  "מקורות מרובים עם סנכרון": {
+    "kind": "none"
+  },
+  "Puppeteer": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "צוות Chrome בגוגל מפתח את Puppeteer",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%92%D7%95%D7%92%D7%9C_(%D7%97%D7%91%D7%A8%D7%94)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Playwright": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפתחת את Playwright בקוד פתוח",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%A1%D7%95%D7%A4%D7%98",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "LibreOffice headless": {
+    "kind": "company",
+    "name": "The Document Foundation",
+    "nameHe": "קרן המסמכים",
+    "role": "הקרן שמפתחת את LibreOffice",
+    "wiki": "https://en.wikipedia.org/wiki/The_Document_Foundation",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Razor": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "פיתחה את Razor כחלק מ־ASP.NET",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%A1%D7%95%D7%A4%D7%98",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Scriban": {
+    "kind": "person",
+    "name": "Alexandre Mutel",
+    "nameHe": "אלכסנדר מוטל",
+    "role": "יצר את Scriban ומתחזק אותו",
+    "wiki": "https://github.com/xoofx",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Aspose.Words": {
+    "kind": "company",
+    "name": "Aspose",
+    "nameHe": "אספוז",
+    "role": "החברה שמפתחת את ספריות Aspose",
+    "wiki": "https://www.aspose.com/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Azure App Configuration": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפעילה את App Configuration בענן Azure",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%A1%D7%95%D7%A4%D7%98",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "קובץ נפרד לכל רשות": {
+    "kind": "none"
+  },
+  "מודל טבלאי (Relational)": {
+    "kind": "person",
+    "name": "Edgar F. Codd",
+    "nameHe": "אדגר קוד",
+    "role": "הגה את המודל הטבלאי (היחסי) לבסיסי נתונים, 1970",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%90%D7%93%D7%92%D7%A8_%D7%A7%D7%95%D7%93",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "מודל מסמכים (Document)": {
+    "kind": "none"
+  },
+  "מודל גרף (Graph)": {
+    "kind": "none"
+  },
+  "IAM Authentication": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון (AWS)",
+    "role": "מפעילה את שירות ההרשאות IAM",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "כתיבה מחדש (Rewrite)": {
+    "kind": "none"
+  },
+  "Strangler Fig": {
+    "kind": "person",
+    "name": "Martin Fowler",
+    "nameHe": "מרטין פאולר",
+    "role": "טבע את המונח Strangler Fig, 2004",
+    "wiki": "https://en.wikipedia.org/wiki/Martin_Fowler_(software_engineer)",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-martin-fowler",
+      "credit": "Webysther Nunes",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Webysther_20150414193208_-_Martin_Fowler.jpg"
+    }
+  },
+  "ReSharper": {
+    "kind": "company",
+    "name": "JetBrains",
+    "nameHe": "ג׳טבריינס",
+    "role": "החברה שמפתחת את ReSharper",
+    "wiki": "https://he.wikipedia.org/wiki/JetBrains",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "מעבר בבת אחת (Big Bang)": {
+    "kind": "none"
+  },
+  "הרצה מקבילה (Parallel Run)": {
+    "kind": "none"
+  },
+  "SSIS": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "מפתחת את SSIS כחלק מ־SQL Server",
+    "wiki": "https://he.wikipedia.org/wiki/%D7%9E%D7%99%D7%A7%D7%A8%D7%95%D7%A1%D7%95%D7%A4%D7%98",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "AWS Glue": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון (AWS)",
+    "role": "מפעילה את שירות Glue בענן AWS",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "ELT": {
+    "kind": "none"
+  },
+  "סנכרון דרך אירועים": {
+    "kind": "none"
+  },
+  "Open Policy Agent": {
+    "kind": "company",
+    "name": "Styra",
+    "nameHe": "סטיירה",
+    "role": "החברה שיצרה את OPA ותרמה אותו ל־CNCF",
+    "wiki": "https://www.styra.com/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "AWS Service Control Policies": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "זרוע הענן של אמזון",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "בקרה ידנית ואישורים": {
+    "kind": "none"
+  },
+  "חלון קופץ (Popup)": {
+    "kind": "none"
+  },
+  "מסגרת מוטמעת (iframe)": {
+    "kind": "none"
+  },
+  "קריאה מהשרת": {
+    "kind": "none"
+  },
+  "סיפור משתמש (User Story)": {
+    "kind": "person",
+    "name": "Kent Beck",
+    "nameHe": "קנט בק",
+    "role": "מהנדס תוכנה, אבי Extreme Programming",
+    "wiki": "https://he.wikipedia.org/wiki/קנט_בק",
+    "wikiKind": "he",
+    "photo": {
+      "file": "inv-kent-beck",
+      "credit": "Improve It (Flickr)",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kent_Beck_no_Workshop_Mapping_XP.jpg"
+    }
+  },
+  "מפת מסע משתמש": {
+    "kind": "none"
+  },
+  "Gherkin": {
+    "kind": "company",
+    "name": "Cucumber",
+    "nameHe": "קוקמבר",
+    "role": "פרויקט קוד פתוח לבדיקות BDD",
+    "wiki": "https://en.wikipedia.org/wiki/Cucumber_(software)",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Citrix Virtual Apps": {
+    "kind": "company",
+    "name": "Citrix Systems",
+    "nameHe": "סיטריקס",
+    "role": "חברת תוכנה אמריקאית לעבודה מרחוק",
+    "wiki": "https://en.wikipedia.org/wiki/Citrix_Systems",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Remote Desktop Services": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "ענקית התוכנה האמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Parallels RAS": {
+    "kind": "company",
+    "name": "Parallels",
+    "nameHe": "פרללס",
+    "role": "חברת תוכנה לווירטואליזציה",
+    "wiki": "https://en.wikipedia.org/wiki/Parallels_(company)",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Amazon AppStream": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "זרוע הענן של אמזון",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "VNC": {
+    "kind": "company",
+    "name": "RealVNC",
+    "nameHe": "ריל-וי-אן-סי",
+    "role": "חברה שהקימו מפתחי VNC המקוריים",
+    "wiki": "https://en.wikipedia.org/wiki/RealVNC",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Citrix HDX": {
+    "kind": "company",
+    "name": "Citrix Systems",
+    "nameHe": "סיטריקס",
+    "role": "חברת תוכנה אמריקאית לעבודה מרחוק",
+    "wiki": "https://en.wikipedia.org/wiki/Citrix_Systems",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Amazon DCV": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "זרוע הענן של אמזון",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "TeamViewer": {
+    "kind": "company",
+    "name": "TeamViewer",
+    "nameHe": "טים-ויואר",
+    "role": "חברה גרמנית לתוכנות שליטה מרחוק",
+    "wiki": "https://he.wikipedia.org/wiki/TeamViewer",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "FileMaker": {
+    "kind": "company",
+    "name": "Claris",
+    "nameHe": "קלאריס",
+    "role": "חברת תוכנה בת של Apple",
+    "wiki": "https://en.wikipedia.org/wiki/Claris",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Power Apps": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "ענקית התוכנה האמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "LibreOffice Base": {
+    "kind": "company",
+    "name": "The Document Foundation",
+    "nameHe": "קרן המסמכים",
+    "role": "ארגון ללא מטרות רווח מאחורי LibreOffice",
+    "wiki": "https://en.wikipedia.org/wiki/The_Document_Foundation",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "אפליקציית רשת מותאמת": {
+    "kind": "none"
+  },
+  ".NET": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "ענקית התוכנה האמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "ממשק מקומי מעל HTTP": {
+    "kind": "none"
+  },
+  "CORBA": {
+    "kind": "company",
+    "name": "Object Management Group",
+    "nameHe": "אובג׳קט מנג׳מנט גרופ",
+    "role": "קונסורציום תקנים בתעשיית המחשבים",
+    "wiki": "https://en.wikipedia.org/wiki/Object_Management_Group",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "TWAIN": {
+    "kind": "company",
+    "name": "TWAIN Working Group",
+    "nameHe": "קבוצת העבודה TWAIN",
+    "role": "ארגון ללא מטרות רווח שמנהל את התקן",
+    "wiki": "https://en.wikipedia.org/wiki/TWAIN",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "WIA": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "ענקית התוכנה האמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Dynamic Web TWAIN": {
+    "kind": "company",
+    "name": "Dynamsoft",
+    "nameHe": "דיינמסופט",
+    "role": "חברת תוכנה לרכיבי סריקה וברקוד",
+    "wiki": "https://www.dynamsoft.com/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Vonage": {
+    "kind": "company",
+    "name": "Vonage",
+    "nameHe": "וונאג׳",
+    "role": "חברת תקשורת אמריקאית",
+    "wiki": "https://en.wikipedia.org/wiki/Vonage",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Amazon SES": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "זרוע הענן של אמזון",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Mailgun": {
+    "kind": "company",
+    "name": "Sinch",
+    "nameHe": "סינץ׳",
+    "role": "חברת תקשורת ענן שוודית",
+    "wiki": "https://en.wikipedia.org/wiki/Sinch_AB",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Postmark": {
+    "kind": "company",
+    "name": "ActiveCampaign",
+    "nameHe": "אקטיב-קמפיין",
+    "role": "חברת תוכנה אמריקאית לשיווק בדוא״ל",
+    "wiki": "https://en.wikipedia.org/wiki/ActiveCampaign",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "Word Templates (DOCX)": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "ענקית התוכנה האמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Markdown": {
+    "kind": "person",
+    "name": "John Gruber",
+    "nameHe": "ג׳ון גרובר",
+    "role": "בלוגר וכותב טכנולוגיה, יוצר Markdown",
+    "wiki": "https://en.wikipedia.org/wiki/John_Gruber",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-john-gruber",
+      "credit": "Randy Stewart (Flickr)",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:John_Gruber,_2009_(cropped).jpg"
+    }
+  },
+  "PDF Forms": {
+    "kind": "company",
+    "name": "Adobe",
+    "nameHe": "אדובי",
+    "role": "חברת התוכנה שפיתחה את פורמט PDF",
+    "wiki": "https://he.wikipedia.org/wiki/אדובי",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "ברקוד רגיל (Barcode)": {
+    "kind": "none"
+  },
+  "NFC": {
+    "kind": "company",
+    "name": "NFC Forum",
+    "nameHe": "פורום NFC",
+    "role": "איגוד תעשייתי שמגדיר את תקני NFC",
+    "wiki": "https://nfc-forum.org/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "קוד בהודעת SMS": {
+    "kind": "none"
+  },
+  "Tranzila": {
+    "kind": "company",
+    "name": "Tranzila",
+    "nameHe": "טרנזילה",
+    "role": "חברת סליקה ישראלית",
+    "wiki": "https://www.tranzila.com/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "CardCom": {
+    "kind": "company",
+    "name": "CardCom",
+    "nameHe": "קארדקום",
+    "role": "חברת סליקה ישראלית",
+    "wiki": "https://www.cardcom.solutions/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "קישור לתשלום": {
+    "kind": "none"
+  },
+  "הוראת קבע באשראי": {
+    "kind": "none"
+  },
+  "SEPA Direct Debit": {
+    "kind": "company",
+    "name": "European Payments Council",
+    "nameHe": "מועצת התשלומים האירופית",
+    "role": "הגוף שמנהל את תקני התשלום של SEPA",
+    "wiki": "https://www.europeanpaymentscouncil.eu/",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Open Banking": {
+    "kind": "none"
+  },
+  "Visual Studio Code": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "ענקית התוכנה האמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "JetBrains Rider": {
+    "kind": "company",
+    "name": "JetBrains",
+    "nameHe": "ג׳טבריינס",
+    "role": "חברת תוכנה לכלי פיתוח",
+    "wiki": "https://he.wikipedia.org/wiki/JetBrains",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "GlobalProtect": {
+    "kind": "company",
+    "name": "Palo Alto Networks",
+    "nameHe": "פאלו אלטו נטוורקס",
+    "role": "חברת אבטחת מידע אמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/פאלו_אלטו_נטוורקס",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Cisco Secure Client": {
+    "kind": "company",
+    "name": "Cisco",
+    "nameHe": "סיסקו",
+    "role": "ענקית ציוד התקשורת האמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/סיסקו_מערכות",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Cloudflare Access": {
+    "kind": "company",
+    "name": "Cloudflare",
+    "nameHe": "קלאודפלייר",
+    "role": "חברת תשתיות ואבטחת רשת אמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/Cloudflare",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "AsciiDoc": {
+    "kind": "person",
+    "name": "Stuart Rackham",
+    "nameHe": "סטיוארט רקהאם",
+    "role": "מפתח תוכנה, יוצר AsciiDoc",
+    "wiki": "https://github.com/srackham",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "Confluence": {
+    "kind": "company",
+    "name": "Atlassian",
+    "nameHe": "אטלסיאן",
+    "role": "חברת תוכנה אוסטרלית לכלי צוות",
+    "wiki": "https://he.wikipedia.org/wiki/אטלסיאן",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Microsoft Word": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "ענקית התוכנה האמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "VirtualBox": {
+    "kind": "company",
+    "name": "Oracle",
+    "nameHe": "אורקל",
+    "role": "חברת תוכנה ומסדי נתונים אמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/אורקל_(חברה)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Hyper-V": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "ענקית התוכנה האמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "סביבת פיתוח בענן": {
+    "kind": "none"
+  },
+  "Fiddler": {
+    "kind": "person",
+    "name": "Eric Lawrence",
+    "nameHe": "אריק לורנס",
+    "role": "מהנדס תוכנה במיקרוסופט, יוצר Fiddler",
+    "wiki": "https://github.com/ericlaw1979",
+    "wikiKind": "site",
+    "photo": null
+  },
+  "tcpdump": {
+    "kind": "company",
+    "name": "Lawrence Berkeley National Laboratory",
+    "nameHe": "המעבדה הלאומית לורנס ברקלי",
+    "role": "מעבדת מחקר אמריקאית שבה נכתב tcpdump",
+    "wiki": "https://he.wikipedia.org/wiki/המעבדה_הלאומית_לורנס_ברקלי",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Amazon CloudWatch Logs": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "זרוע הענן של אמזון",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "VPC Flow Logs": {
+    "kind": "company",
+    "name": "Amazon Web Services",
+    "nameHe": "אמזון ווב סרוויסס",
+    "role": "זרוע הענן של אמזון",
+    "wiki": "https://he.wikipedia.org/wiki/Amazon_Web_Services",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Resource Monitor": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "ענקית התוכנה האמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Process Explorer": {
+    "kind": "person",
+    "name": "Mark Russinovich",
+    "nameHe": "מארק רוסינוביץ׳",
+    "role": "מייסד Sysinternals, בכיר בענן של מיקרוסופט",
+    "wiki": "https://en.wikipedia.org/wiki/Mark_Russinovich",
+    "wikiKind": "en",
+    "photo": {
+      "file": "inv-mark-russinovich",
+      "credit": "MicrosoftPDC (Flickr)",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mark_Russinovich.jpg"
+    }
+  },
+  "מחשב פיתוח בענן": {
+    "kind": "none"
+  },
+  "WeTransfer": {
+    "kind": "company",
+    "name": "WeTransfer",
+    "nameHe": "וי-טרנספר",
+    "role": "חברה הולנדית לשליחת קבצים",
+    "wiki": "https://en.wikipedia.org/wiki/WeTransfer",
+    "wikiKind": "en",
+    "photo": null
+  },
+  "OneDrive": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "ענקית התוכנה האמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Google Drive": {
+    "kind": "company",
+    "name": "Google",
+    "nameHe": "גוגל",
+    "role": "ענקית החיפוש והענן",
+    "wiki": "https://he.wikipedia.org/wiki/גוגל_(חברה)",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Microsoft Defender for Office 365": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "ענקית התוכנה האמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "Microsoft Copilot": {
+    "kind": "company",
+    "name": "Microsoft",
+    "nameHe": "מיקרוסופט",
+    "role": "ענקית התוכנה האמריקאית",
+    "wiki": "https://he.wikipedia.org/wiki/מיקרוסופט",
+    "wikiKind": "he",
+    "photo": null
+  },
+  "כללי סינון קבועים": {
+    "kind": "none"
+  }
+}

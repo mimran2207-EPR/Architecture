@@ -10,7 +10,7 @@ export function parseHash(hash) {
   if (!page) {
     return /(^|&)c=\d/.test(query) ? { page: "solution" } : { page: "home" };
   }
-  if ((page === "category" || page === "concept") && id) {
+  if ((page === "category" || page === "concept" || page === "people") && id) {
     return { page, id: decodeURIComponent(id) };
   }
   if (page === "quiz") return { page: "focus" };

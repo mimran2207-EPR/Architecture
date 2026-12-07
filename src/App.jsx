@@ -42,7 +42,7 @@ function lazyWithReload(load) {
 const Explorer3D = lazyWithReload(() => import("./Explorer3D.jsx"));
 const Museum = lazyWithReload(() => import("./Museum.jsx"));
 const JourneyPage = lazyWithReload(() => import("./journey/Journey.jsx").then((m) => ({ default: m.JourneyPage })));
-const PeoplePage = lazyWithReload(() => import("./pages/people/People.jsx").then((m) => ({ default: m.PeoplePage })));
+const PeoplePage = lazyWithReload(() => import("./pages/people/Magazine.jsx").then((m) => ({ default: m.MagazinePage })));
 
 class LoadBoundary extends React.Component {
   state = { failed: false };
@@ -63,7 +63,7 @@ class LoadBoundary extends React.Component {
   }
 }
 
-const IMMERSIVE = new Set(["learn", "journey", "gallery"]);
+const IMMERSIVE = new Set(["learn", "journey", "gallery", "people"]);
 
 function Page({ route }) {
   switch (route.page) {

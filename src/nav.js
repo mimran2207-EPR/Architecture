@@ -36,7 +36,7 @@ export const navGroups = [
     label: "האנשים",
     pages: ["people", "gallery"],
     links: [
-      { page: "people", href: routes.people, title: "המומחים", text: "מי בנה או הגה כל פתרון שמופיע באתר." },
+      { page: "people", href: routes.people, title: "חוברת המומחים", text: "חוברת לדפדוף: דף לכל מומחה ולמה שפיתח." },
       { page: "gallery", href: routes.gallery, title: "האנשים שבנו את העתיד", text: "מוזיאון של הממציאים, פרק אחרי פרק." },
     ],
   },

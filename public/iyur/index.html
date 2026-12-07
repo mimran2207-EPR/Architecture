@@ -47,6 +47,24 @@ h1{font-size:clamp(34px,5.4vw,72px);line-height:1.02;font-weight:800;margin:0 0 
 .lb.sub.on{border-color:var(--gold);box-shadow:0 0 18px -6px var(--gold)}
 #plabels{position:fixed;inset:0;pointer-events:none}.lockopen #plabels .lb.tile,.lockopen #plabels .lb.sub{pointer-events:auto;cursor:pointer}@media(hover:hover){.lockopen #plabels .lb.tile:hover,.lockopen #plabels .lb.sub:hover{border-color:#ffc98a;background:#0a1a3acc}}
 .lockcta{margin-inline-end:8px}
+.pieceopen #pchips{display:none!important}
+.tc .lg{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;object-fit:contain;transform:translate(-50%,-38%);filter:drop-shadow(0 0 .3em #000a)}.sc{position:absolute}.sc .lg{position:absolute;bottom:.35em;left:.45em;height:1.5em;max-width:3em;object-fit:contain}
+#cards{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.tc,.sc{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;direction:rtl;font-family:Heebo,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;transition:filter .2s}
+.tc{display:flex;flex-direction:column;justify-content:space-between;--a:#8fe6ff}
+.tc.core{--a:#ffc98a}
+.tc .top{display:flex;align-items:center;gap:.35em;padding:.22em .42em;background:linear-gradient(180deg,#0c2e72,#061a46);border:.09em solid var(--a);border-radius:.42em;box-shadow:0 0 .7em -.15em var(--a)}
+.tc .top b{flex:1;font-weight:800;font-size:1em;line-height:1.08;letter-spacing:0;text-shadow:0 1px 0 #000}
+.tc .top i{font:700 .6em 'JetBrains Mono',monospace;font-style:normal;color:var(--a)}
+.tc .bot{font:700 .58em 'JetBrains Mono',monospace;color:var(--a);text-align:center;padding:.38em .4em;background:#030d24;border:.1em solid var(--a);border-radius:.6em;direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc .bot small{display:block;font:800 1.05em Heebo,sans-serif;direction:rtl;color:#ffd9a8;margin-top:.15em}
+.sc{display:flex;align-items:center;gap:.5em;padding:.4em .55em;border-radius:.55em;background:linear-gradient(160deg,#103682,#061539);border:.12em solid var(--a,#8fe6ff);box-shadow:0 0 1em -.25em var(--a,#8fe6ff),inset 0 1px 0 #ffffff33;box-sizing:border-box}
+.sc canvas{position:static!important;inset:auto!important;z-index:auto!important;display:block;flex:none;width:2.5em;height:2.5em;border-radius:50%;background:#020a1c;box-shadow:0 0 0 .08em var(--a,#8fe6ff)}
+.sc .t{min-width:0;flex:1}.sc b{display:block;font-weight:800;font-size:1em;line-height:1.08}.sc small{display:block;font:700 .56em 'JetBrains Mono',monospace;color:var(--a,#8fe6ff);direction:ltr;text-align:right;margin-top:.3em;line-height:1.25}
+.sc em{position:absolute;top:.3em;left:.5em;font:700 .5em 'JetBrains Mono',monospace;font-style:normal;color:var(--a,#8fe6ff)}
+.sc.on{filter:brightness(1.25);box-shadow:0 0 1.4em -.1em var(--a,#8fe6ff),inset 0 1px 0 #ffffff55}
+@media(hover:hover){.tc:hover .top,.sc:hover{filter:brightness(1.2)}}
+
 .copy h1,.copy p{transition:opacity .35s cubic-bezier(.23,1,.32,1)}.pieceopen .copy h1,.pieceopen .copy #hp{opacity:0}.pieceopen .copy::before{opacity:.4}
 @media(min-width:761px){.copy{position:relative;isolation:isolate}.copy::before{content:"";position:absolute;inset:-90px -120px -70px -70px;background:radial-gradient(closest-side,#02081af2 35%,#02081a00);z-index:-1;pointer-events:none}}
 .kicker.he{direction:rtl;text-align:start;font:600 13px var(--mono);letter-spacing:0;color:#9fb6d6}.kicker.he b{color:var(--gold)}.kicker button{all:unset;pointer-events:auto;cursor:pointer;color:var(--cyan);text-decoration:underline;text-underline-offset:3px}.kicker button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
@@ -76,7 +94,7 @@ body:not(.coremode) #chips,body:not(.coremode) #explode,body:not(.coremode) #lab
   <div class="copy">
     <p class="kicker" id="crumb">IDENTITY &amp; ACCESS · V2 · 15 COMPONENTS</p>
     <h1 id="ht">המערכת כולה, בתוך מנעול</h1>
-    <p id="hp">בתוך המנעול נמצאים כל 15 הרכיבים של הפתרון. פתחו אותו, ולחצו על כל רכיב כדי לפרק אותו לחלקים הפנימיים שלו. הנברשת היא ליבת הזהות: אפשר לפרק גם אותה, קומה אחר קומה.</p>
+    <p id="hp">בתוך המנעול נמצאים כל 15 הרכיבים של הפתרון. פתחו אותו, ולחצו על כל רכיב כדי לפרק אותו לחלקים הפנימיים שלו. הפנינה היא ליבת הזהות: אפשר לפרק גם אותה, פלח אחר פלח.</p>
     <ul class="chips" id="pchips" aria-label="רכיבי המערכת" hidden></ul>
     <ul class="chips" id="chips" aria-label="קומות הליבה"></ul>
     <button class="cta lockcta" id="lockbtn"><span id="ll">פתיחת המנעול</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></span></button>
@@ -178,7 +196,7 @@ scene.add(new THREE.HemisphereLight(0x3a6cb0, 0x02050c, 0.35));
 const circuit = (() => { const c = document.createElement("canvas"); c.width = c.height = 512; const x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, 512, 512); x.strokeStyle = "#9fe6ff"; x.fillStyle = "#e6fbff"; x.lineWidth = 3; x.lineCap = "round"; for (let i = 0; i < 40; i++) { let px = Math.round(Math.random() * 16) * 32, py = Math.round(Math.random() * 16) * 32; x.beginPath(); x.moveTo(px, py); for (let s = 0; s < 3; s++) { if (Math.random() < 0.5) px += (Math.random() < 0.5 ? -1 : 1) * 32 * (1 + ((Math.random() * 2) | 0)); else py += (Math.random() < 0.5 ? -1 : 1) * 32 * (1 + ((Math.random() * 2) | 0)); x.lineTo(px, py); } x.stroke(); x.beginPath(); x.arc(px, py, 6, 0, 7); x.fill(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
 
 
-// ---------- the Blender model: the quantum chandelier ----------
+// ---------- the core floors: names, roles and how they come apart ----------
 const STAGES = {
   Stage_0: ["L0", "נקודות החיבור", "Ports · BFF · Redis · DB", "המקום שבו הליבה מתחברת לשאר המערכת: שכבת התיווך פונה אליה עם אסימון השירות, והיא שומרת וקוראת מהזיכרון וממסד הניהול."],
   Stage_1: ["L1", "מי זה?", "Authentication", "פותח ניסיון כניסה ובודק את רשימת המשתמשים המסונכרנת. חשבון שלא קיים מקבל אותה תשובה כמו חשבון קיים."],
@@ -201,20 +219,53 @@ const ROLE = {
 const MOVE = { rim: [0.3, 1.1, 0], glowring: [-0.26, 1.0, 0], core: [-0.42, 1.0, 0.6], bolt: [0.18, 1.18, 0], clamp: [-0.14, 1.42, 0], clamp_cap: [-0.06, 1.42, 0], coax: [0.1, 1.3, 0.15], rod: [0, 1.6, 0], plate: [0, 1, 0],
   flange_ring: [0.22, 1.06, 0], flange_lip: [-0.16, 1.0, 0], stem: [0.55, 1, 0], stem_collar: [0.32, 1.25, 0], flange: [0, 1, 0],
   chamber_cap: [-0.16, 1.0, 0], identity_core: [-0.4, 1.0, 0.8], core_glass: [-0.4, 1.7, 0], chamber: [0, 1, 0] };
+const PEARL_MOVE = { plate: [0, 1.12, 0.4], flange: [0.12, 1.1, 0], rim: [-0.12, 1.28, 0], bolt: [-0.1, 1.25, 0], core: [0.05, 1.5, 0.8], coax: [0.08, 1.22, 0.6], clamp: [0.16, 1.35, 0], stem: [0.35, 1, 0], identity_core: [0, 1, 0.6], core_glass: [0, 1.6, 0], chamber: [0, 1.35, 0.9] };
 const kindOf = (n) => { const b = n.replace(/_Stage_\d+$/, "").replace(/_\d+$/, ""); return b; };
 const rig = new THREE.Group(); rig.position.set(0, 3.15, 0); scene.add(rig);
 const stages = []; let model = null;
 setTimeout(() => document.body.classList.add("ready"), 15000);
-new GLTFLoader().load("./chandelier.glb", (gltf) => {
-  model = gltf.scene; model.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; const m = o.material; if (m.name === "glass") { o.material = new THREE.MeshPhysicalMaterial({ color: 0xbfe9ff, roughness: 0.03, transmission: 1, thickness: 0.2, ior: 1.5 }); } if (m.emissive && m.name.startsWith("glow")) m.emissiveIntensity = 1.1; if (m.name === "gold" || m.name === "copper" || m.name === "coax") m.envMapIntensity = 0.9; if (m.metalness > 0.9) m.envMapIntensity = 1.25; } });
+// ---------- the core: a glowing pearl that splits into floors, L0 at the top down to L5, with the CORE inside ----------
+const PR = 1.32, PC = -1.5, BANDS = 6, BH = (2 * PR) / BANDS;
+const STAGE_R = [];
+(function buildPearl() {
+  model = new THREE.Group(); model.name = "pearl";
+  const circ = (() => { const c = document.createElement("canvas"); c.width = 1024; c.height = 512; const x = c.getContext("2d"); x.fillStyle = "#000"; x.fillRect(0, 0, 1024, 512); x.strokeStyle = "#7fe8ff"; x.fillStyle = "#bff4ff"; x.lineWidth = 2.2; let seed = 7; const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
+    for (let k = 0; k < 70; k++) { let px = rnd() * 1024, py = rnd() * 512; x.beginPath(); x.moveTo(px, py); for (let n = 0; n < 4; n++) { if (rnd() < 0.5) px += (rnd() - 0.5) * 220; else py += (rnd() - 0.5) * 120; x.lineTo(px, py); } x.stroke(); x.beginPath(); x.arc(px, py, 4, 0, 7); x.fill(); }
+    const t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t; })();
+  const pearlM = new THREE.MeshPhysicalMaterial({ color: 0x5f86c8, roughness: 0.22, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.08, iridescence: 0.9, iridescenceIOR: 1.65, iridescenceThicknessRange: [220, 760], sheen: 0.6, sheenRoughness: 0.4, sheenColor: new THREE.Color(0x6fd8ff), emissive: 0x2a9cff, emissiveMap: circ, emissiveIntensity: 0.9, envMapIntensity: 0.75, side: THREE.DoubleSide });
+  const innerM = new THREE.MeshStandardMaterial({ color: 0x061232, metalness: 0.5, roughness: 0.45, emissive: 0x0a2a6a, emissiveIntensity: 0.35, side: THREE.DoubleSide });
+  const glowC = (c, k = 1.6) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: k, roughness: 0.3 });
+  const goldM2 = new THREE.MeshStandardMaterial({ color: 0xffc98a, metalness: 1, roughness: 0.22, envMapIntensity: 1.3 });
+  const named = (m, n) => ((m.name = n), (m.castShadow = true), (m.receiveShadow = true), m);
+  for (let i = 0; i < BANDS; i++) {
+    const yTop = PR - i * BH, yBot = PR - (i + 1) * BH, yc = (yTop + yBot) / 2;
+    const th0 = Math.acos(Math.min(1, yTop / PR)), th1 = Math.acos(Math.max(-1, yBot / PR)); const st = new THREE.Group(); st.name = "Stage_" + i; st.position.y = PC + yc; model.add(st);
+    const rMid = Math.sqrt(Math.max(0, PR * PR - yc * yc)); STAGE_R.push(rMid * 0.82 + 0.2);
+    const rBot = Math.sqrt(Math.max(0, PR * PR - yBot * yBot)), rTop = Math.sqrt(Math.max(0, PR * PR - yTop * yTop));
+    // the pearl slice itself, with a darker inner wall and glowing seams
+    const shell = new THREE.Mesh(new THREE.SphereGeometry(PR, 96, 24, 0, Math.PI * 2, th0 + 0.006, th1 - th0 - 0.012), pearlM); shell.position.y = -yc;
+    const inner = new THREE.Mesh(new THREE.SphereGeometry(PR * 0.97, 64, 16, 0, Math.PI * 2, th0 + 0.01, th1 - th0 - 0.02), innerM); inner.position.y = -yc; inner.material.side = THREE.BackSide;
+    const slice = new THREE.Group(); slice.add(shell, inner); named(slice, i === 0 ? "flange_Stage_0" : "plate_Stage_" + i); st.add(slice);
+    if (rBot > 0.05) { const seam = named(new THREE.Mesh(new THREE.TorusGeometry(rBot, 0.016, 10, 120), glowC(i % 2 ? 0xffb35c : 0x5ee7ff, 2.2)), i === 0 ? "bolt_Stage_0" : "rim_Stage_" + i); seam.rotation.x = Math.PI / 2; seam.position.y = yBot - yc; st.add(seam); }
+    if (i === 0) { const stem = named(new THREE.Group(), "stem_Stage_0"); const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.6, 16), goldM2); rod.position.y = rTop + 0.34; stem.add(rod); const tip = new THREE.Mesh(new THREE.SphereGeometry(0.07, 24, 16), glowC(0x8fe6ff, 3)); tip.position.y = rTop + 0.68; stem.add(tip); st.add(stem); STAGE_R[0] = 0.75; continue; }
+    // a glowing node on the slice (what this floor does) and circuit traces around it
+    const node = named(new THREE.Mesh(new THREE.IcosahedronGeometry(0.075, 1), glowC(i === 2 || i === 4 ? 0xffb35c : 0x5ee7ff, 3)), "core_Stage_" + i); const a = i * 1.1; node.position.set(Math.cos(a) * rMid * 1.02, 0, Math.sin(a) * rMid * 1.02); st.add(node);
+    const trace = named(new THREE.Mesh(new THREE.TorusGeometry(rMid * 1.004, 0.006, 6, 160, Math.PI * 1.2), glowC(0x5ee7ff, 1.8)), "coax_Stage_" + i); trace.rotation.x = Math.PI / 2; trace.rotation.z = a; st.add(trace);
+    if (i <= 2) { const beads = named(new THREE.Group(), "clamp_Stage_" + i); for (let k = 0; k < 8; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 8), goldM2); const bb = k / 8 * Math.PI * 2 + 0.3; b.position.set(Math.cos(bb) * (rMid + 0.02), BH * 0.25, Math.sin(bb) * (rMid + 0.02)); beads.add(b); } st.add(beads); }
+  }
+  // CORE: the heart inside the pearl
+  const cst = new THREE.Group(); cst.name = "Stage_6"; cst.position.y = PC; model.add(cst); STAGE_R.push(0.75);
+  const heart = named(new THREE.Mesh(new THREE.IcosahedronGeometry(0.34, 3), glowC(0x5ee7ff, 1.6)), "identity_core"); cst.add(heart);
+  const halo = named(new THREE.Mesh(new THREE.SphereGeometry(0.55, 48, 32), new THREE.MeshPhysicalMaterial({ color: 0xbfe9ff, roughness: 0.04, transmission: 1, thickness: 0.3, ior: 1.5, iridescence: 1, iridescenceIOR: 1.5 })), "core_glass"); cst.add(halo);
+  const orbit = named(new THREE.Group(), "chamber"); [0, 1, 2].forEach((k) => { const r = new THREE.Mesh(new THREE.TorusGeometry(0.72, 0.012, 8, 120), glowC([0x5ee7ff, 0xffb35c, 0x8fe6ff][k], 2.2)); r.rotation.set(Math.PI / 2 + k * 0.9, k * 0.7, 0); orbit.add(r); }); cst.add(orbit);
+  const pl = new THREE.PointLight(0x5ee7ff, 3, 3, 2); heart.add(pl);
   rig.add(model);
   Object.keys(STAGES).forEach((name, i) => { const o = model.getObjectByName(name); if (!o) return;
-    const parts = o.children.filter((c) => c.isMesh || c.children.length).map((c) => { const k = kindOf(c.name); return { o: c, k, mv: MOVE[k] || [0, 1, 0], p: c.position.clone(), s: c.scale.clone(), r: c.rotation.y, role: (ROLE[name] || {})[k] || null }; });
+    const parts = o.children.filter((c) => c.isMesh || c.children.length).map((c) => { const k = kindOf(c.name); return { o: c, k, mv: PEARL_MOVE[k] || [0, 1, 0], p: c.position.clone(), s: c.scale.clone(), r: c.rotation.y, role: (ROLE[name] || {})[k] || null }; });
     stages.push({ name, o, base: o.position.clone(), open: 0, target: 0, hover: 0, i, parts }); });
-  // a soft glow under the core and a light that follows it
-  const core = model.getObjectByName("identity_core"); if (core) { const pl = new THREE.PointLight(0x5ee7ff, 6, 3, 2); core.add(pl); }
-  buildLabels(); document.body.classList.add("ready"); intro.t = 0;
-}, undefined, (err) => { console.error(err); document.body.classList.add("ready"); });
+  queueMicrotask(() => { buildLabels(); document.body.classList.add("ready"); intro.t = 0; });
+})();
+
 
 // ---------- post: depth of field, controlled bloom, SMAA, ACES output ----------
 const composer = new EffectComposer(renderer);
@@ -226,7 +277,7 @@ const smaa = new SMAAPass(1, 1); composer.addPass(smaa);
 
 // ---------- labels, panel, interaction ----------
 const lbBox = document.getElementById("labels"); let labels = [];
-function selectStage(s) { selected = s; if (!exploded) stages.forEach((q) => (q.target = q === s ? 1 : 0)); showStage(s); if (s) focusOn(s); else { camTo(exploded ? { tgt: [0, 2.1, 0], dist: small() ? 14 : 11 } : { tgt: [0, 1.6, 0], dist: small() ? 9.5 : 7.2 }); if (MODE === "core") coreOverview(); } document.querySelectorAll("#chips button").forEach((b, i) => b.setAttribute("aria-pressed", String(stages[i] === s))); controls.autoRotate = false; }
+function selectStage(s) { selected = s; if (!exploded) stages.forEach((q) => (q.target = q === s ? 1 : 0)); showStage(s); if (s) focusOn(s); else { camTo(exploded ? { tgt: [0, 2.1, 0], dist: small() ? 14 : 11 } : { tgt: [0, 1.55, 0], dist: small() ? 10.5 : 8.6 }); if (MODE === "core") coreOverview(); } document.querySelectorAll("#chips button").forEach((b, i) => b.setAttribute("aria-pressed", String(stages[i] === s))); controls.autoRotate = false; }
 function buildChips() { const ul = document.getElementById("chips"); stages.forEach((s) => { const li = document.createElement("li"); const b = document.createElement("button"); b.setAttribute("aria-pressed", "false"); b.innerHTML = `<b>${STAGES[s.name][0]}</b>${STAGES[s.name][1]}`; b.onclick = () => selectStage(selected === s ? null : s); li.appendChild(b); ul.appendChild(li); }); }
 let partLabels = [];
 function buildPartLabels() { stages.forEach((s) => s.parts.filter((p) => p.role).forEach((p) => { const d = document.createElement("div"); d.className = "lb part"; d.innerHTML = `${p.role[0]}<small>${p.role[1]}</small>`; lbBox.appendChild(d); partLabels.push({ d, s, p }); })); }
@@ -240,8 +291,8 @@ let down = null;
 renderer.domElement.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY }; controls.autoRotate = false; });
 renderer.domElement.addEventListener("pointerup", (e) => { if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return; if (MODE === "core") { const s = pick(e); if (!s) { if (selected) selectStage(null); return; } selectStage(selected === s ? null : s); return; } const L = pickLock(e); if (L) { if (L.sub) { L.sub.p.subs.forEach((q) => (q.on = q === L.sub.s)); showPiece(L.sub.p, L.sub.s.sd); return; } if (LS.target < 0.5) { openLock(true); return; } if (L.piece) { selectPiece(LS.sel === L.piece ? null : L.piece); return; } return; } if (LS.target > 0.5 && LS.sel) selectPiece(null); });
 renderer.domElement.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; if (MODE === "core") { hoverPiece = null; hovered = pick(e); renderer.domElement.style.cursor = hovered ? "pointer" : ""; return; } const L = pickLock(e); hoverPiece = L && L.piece ? L.piece : null; hovered = null; renderer.domElement.style.cursor = L ? "pointer" : ""; });
-document.getElementById("lockbtn").addEventListener("click", () => (MODE === "core" ? exitCore() : openLock(LS.target < 0.5)));
-document.getElementById("explode").addEventListener("click", () => { if (MODE !== "core") return; exploded = !exploded; stages.forEach((s, i) => { s.wait = i * 0.08; s.target = exploded ? 1 : 0; }); document.getElementById("xl").textContent = exploded ? "הרכבת הליבה" : "פירוק הליבה"; selected = null; document.querySelectorAll("#chips button").forEach((b) => b.setAttribute("aria-pressed", "false")); coreOverview(); camTo(exploded ? { tgt: [0, 2.1, 0], dist: small() ? 14 : 11 } : { tgt: [0, 1.6, 0], dist: small() ? 9.5 : 7.2 }); });
+document.getElementById("lockbtn").addEventListener("click", () => (MODE === "core" ? exitCore() : LS.sel ? selectPiece(null) : openLock(LS.target < 0.5)));
+document.getElementById("explode").addEventListener("click", () => { if (MODE !== "core") return; exploded = !exploded; stages.forEach((s, i) => { s.wait = i * 0.08; s.target = exploded ? 1 : 0; }); document.getElementById("xl").textContent = exploded ? "הרכבת הליבה" : "פירוק הליבה"; selected = null; document.querySelectorAll("#chips button").forEach((b) => b.setAttribute("aria-pressed", "false")); coreOverview(); camTo(exploded ? { tgt: [0, 2.1, 0], dist: small() ? 14 : 11 } : { tgt: [0, 1.55, 0], dist: small() ? 10.5 : 8.6 }); });
 // ---------- the padlock that holds the whole system: 15 glass tiles, one per component ----------
 const SUBS = {
   laptop: [
@@ -387,7 +438,7 @@ const ICON = {
   antenna(g) { Cy(g, 0.008, 0.24, new THREE.MeshStandardMaterial({ color: 0xcfe3ff, metalness: 1, roughness: 0.3 }), 0, 0); for (let i = 0; i < 3; i++) { const t = Tor(g, 0.04 + i * 0.03, 0.004, lit(0x5ee7ff, 1.6), 0, 0.12, 0, Math.PI * 0.7); t.rotation.z = -Math.PI * 0.35; t.rotation.y = Math.PI / 2; } Cy(g, 0.012, 0.012, lit(0xffa64a, 3), 0, 0.125, 0); },
   vault(g) { B(g, 0.18, 0.18, 0.14, dark(), 0, 0); const d = Cy(g, 0.06, 0.02, goldM(), 0, 0, 0.075, 32); d.rotation.x = Math.PI / 2; Tor(g, 0.06, 0.006, lit(0xffa64a, 2), 0, 0, 0.087); },
   cache(g) { B(g, 0.22, 0.01, 0.14, dark(), 0, -0.07); for (let i = 0; i < 4; i++) { B(g, 0.012, 0.11, 0.13, new THREE.MeshStandardMaterial({ color: 0x0a3d2e, metalness: 0.4, roughness: 0.5 }), -0.075 + i * 0.05, -0.01); B(g, 0.014, 0.012, 0.13, lit(i === 1 ? 0x5ee7ff : 0x7af0c8, 1.6), -0.075 + i * 0.05, 0.05); } },
-  core(g) { const tiers = [[0.1, 0.06], [0.08, 0.02], [0.06, -0.02], [0.042, -0.055], [0.026, -0.085]]; tiers.forEach(([r, y]) => { Cy(g, r, 0.012, goldM(), 0, y, 0, 32); }); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2; Cy(g, 0.003, 0.14, goldM(), Math.cos(a) * 0.05, -0.01, Math.sin(a) * 0.05, 6); } const c = new THREE.Mesh(new THREE.IcosahedronGeometry(0.025, 0), lit(0x5ee7ff, 3)); c.position.y = -0.11; g.add(c); Cy(g, 0.03, 0.06, new THREE.MeshStandardMaterial({ color: 0xdfe8f5, metalness: 1, roughness: 0.15 }), 0, 0.1, 0); },
+  core(g) { const pm = new THREE.MeshPhysicalMaterial({ color: 0xe9f1ff, roughness: 0.15, clearcoat: 1, iridescence: 1, iridescenceIOR: 1.7, iridescenceThicknessRange: [180, 820], sheen: 1, sheenColor: new THREE.Color(0x8fe6ff) }); for (let k = 0; k < 4; k++) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.1, 40, 10, 0, Math.PI * 2, k * Math.PI / 4 + 0.03, Math.PI / 4 - 0.06), pm); m.position.y = (1.5 - k) * 0.018; g.add(m); } const c = new THREE.Mesh(new THREE.IcosahedronGeometry(0.035, 1), lit(0x5ee7ff, 3)); g.add(c); const r = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.004, 6, 60), lit(0xffb35c, 2)); r.rotation.x = Math.PI / 2.3; g.add(r); },
   gatebox(g) { B(g, 0.12, 0.2, 0.12, dark(), 0, 0); for (let i = 0; i < 4; i++) B(g, 0.1, 0.008, 0.004, lit(0x5ee7ff), 0, -0.06 + i * 0.04, 0.062); B(g, 0.18, 0.012, 0.012, lit(0xffa64a, 1.6), 0.07, 0.11, 0); },
   agent(g) { B(g, 0.17, 0.06, 0.17, dark(), 0, -0.02); B(g, 0.03, 0.008, 0.004, lit(0xa78bfa, 2.4), 0.05, -0.01, 0.087); Tor(g, 0.07, 0.004, lit(0xa78bfa, 1.6), 0, 0.03, 0).rotation.x = Math.PI / 2; },
   racks(g) { [-0.075, 0, 0.075].forEach((x, i) => { const h = [0.18, 0.22, 0.16][i]; B(g, 0.06, h, 0.1, dark(), x, -0.1 + h / 2); for (let k = 0; k < 4; k++) B(g, 0.04, 0.006, 0.004, lit(k % 2 ? 0xffa64a : 0x5ee7ff), x, -0.08 + k * h / 5, 0.052); }); },
@@ -446,23 +497,29 @@ const links = LINKS.map(([a, b, tok]) => { const m = new THREE.Mesh(new THREE.Bu
 const LS = { open: 0, target: 0, sel: null };
 const plb = document.createElement("div"); plb.id = "plabels"; document.body.appendChild(plb);
 pieces.forEach((p, i) => { const d = document.createElement("div"); d.className = "lb tile"; d.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}<small>${SYS[p.k][1]}</small>`; d.onclick = () => { if (LS.target < 0.5) { openLock(true); return; } selectPiece(LS.sel === p ? null : p); }; plb.appendChild(d); p.lb = d; if (p.k === "id") { d.classList.add("key"); d.insertAdjacentHTML("beforeend", "<i>הליבה · כניסה פנימה</i>"); } });
-function lockView(d = 13.5) { const w = lock.localToWorld(new THREE.Vector3(0, 1.1, -0.55)); return { tgt: [w.x, w.y, w.z], dist: small() ? d * 1.35 : d }; }
+function lockView(d = 11.2) { const w = lock.localToWorld(new THREE.Vector3(0, 1.1, -0.55)); return { tgt: [w.x, w.y, w.z], dist: small() ? d * 1.35 : d }; }
 function closedView() { const w = lock.localToWorld(new THREE.Vector3(0, 0.55, 0)); return { tgt: [w.x, w.y, w.z], dist: small() ? 9.5 : 7.2 }; }
-// ---------- one story: lock -> 15 components -> component 08 (IdentityService) is the core chandelier ----------
+// ---------- one story: lock -> 15 components -> component 08 (IdentityService) is the core pearl ----------
 let MODE = "lock", coreT = 0; queueMicrotask(() => setText());
 const TXT = {
   closed: { k: "IDENTITY & ACCESS · V2 · 15 COMPONENTS", h: "המערכת כולה, בתוך מנעול", p: "בתוך המנעול נמצאים כל 15 הרכיבים של הפתרון. פתחו אותו ולחצו על רכיב כדי לראות ממה הוא בנוי. מאחורי חור המנעול, במרכז, יושב שירות הזהות: הליבה של כל המערכת.", hint: "DRAG · SCROLL · CLICK THE LOCK" },
   open: { k: "המנעול  ›  15 רכיבים", h: "15 רכיבים, מנעול אחד", p: "כל אריח הוא רכיב במערכת. לחצו על רכיב כדי לפרק אותו לחלקים. האריח במרכז, 08 שירות הזהות, הוא הליבה: לחיצה עליו נכנסת פנימה.", hint: "CLICK A COMPONENT" },
-  core: { k: "המנעול  ›  08 שירות הזהות  ›  הליבה", h: "ליבת הזהות", p: "זה רכיב 08 מבפנים. שבע קומות, וכל קומה עונה על שאלה אחת: מי זה, לאיזו רשות, ומה מותר לו. לחצו על קומה כדי לפרק אותה לחלקים.", hint: "DRAG · CLICK A FLOOR" },
+  core: { k: "המנעול  ›  08 שירות הזהות  ›  הליבה", h: "ליבת הזהות", p: "זה רכיב 08 מבפנים. פנינה של שישה פלחים ולב זוהר בפנים. כל פלח עונה על שאלה אחת: מי זה, לאיזו רשות, ומה מותר לו. לחצו על פלח כדי לפרק אותו לחלקים.", hint: "DRAG · CLICK A LAYER" },
 };
-function setText() { const st = MODE === "core" ? "core" : LS.target > 0.5 ? "open" : "closed"; const x = TXT[st]; const cr = document.getElementById("crumb"); cr.classList.toggle("he", st !== "closed"); if (st === "closed") cr.textContent = x.k; else { cr.innerHTML = st === "core" ? `<button type="button" data-go="lock">המנעול</button> › <span>08 שירות הזהות</span> › <b>הליבה</b>` : `<button type="button" data-go="close">המנעול</button> › <b>15 רכיבים</b>`; cr.querySelector("button").onclick = () => (st === "core" ? exitCore() : openLock(false)); } document.getElementById("ht").textContent = x.h; document.getElementById("hp").textContent = x.p; document.getElementById("hint").textContent = x.hint; document.body.classList.toggle("coremode", MODE === "core"); }
-function coreOverview() { const i = pieces.findIndex((q) => q.k === "id"); document.getElementById("plv").textContent = `${String(i + 1).padStart(2, "0")} / 15 · הליבה`; document.getElementById("pt").innerHTML = `שירות הזהות<small>IdentityService · Core</small>`; document.getElementById("pd").textContent = "השירות שעונה לכל המערכת על שלוש שאלות. כאן הוא מפורק לשבע קומות: לחצו על קומה כדי לראות את החלקים שלה."; panel.classList.add("on"); }
+function setText() { const st = MODE === "core" ? "core" : LS.target > 0.5 ? "open" : "closed"; const x = TXT[st]; const cr = document.getElementById("crumb"); cr.classList.toggle("he", st !== "closed"); const sel = st === "open" && LS.sel ? LS.sel : null;
+  if (st === "closed") cr.textContent = x.k; else if (st === "core") cr.innerHTML = `<button type="button" data-go="close">המנעול</button> › <button type="button" data-go="lock">15 רכיבים</button> › <span>08 שירות הזהות</span> › <b>הליבה</b>`; else if (sel) cr.innerHTML = `<button type="button" data-go="close">המנעול</button> › <button type="button" data-go="all">15 רכיבים</button> › <b>${String(pieces.indexOf(sel) + 1).padStart(2, "0")} ${SYS[sel.k][0]}</b>`; else cr.innerHTML = `<button type="button" data-go="close">המנעול</button> › <b>15 רכיבים</b>`;
+  cr.querySelectorAll("button").forEach((b) => (b.onclick = () => goBack(b.dataset.go)));
+  document.getElementById("ht").textContent = x.h; document.getElementById("hp").textContent = x.p; document.getElementById("hint").textContent = sel ? "ESC · BACK TO 15 COMPONENTS" : x.hint; document.body.classList.toggle("coremode", MODE === "core");
+  document.getElementById("ll").textContent = st === "core" ? "חזרה ל-15 הרכיבים" : sel ? "חזרה ל-15 הרכיבים" : st === "open" ? "סגירת המנעול" : "פתיחת המנעול"; }
+function goBack(to) { if (to === "lock") { exitCore(); return; } if (to === "all") { selectPiece(null); return; } if (to === "close") { if (MODE === "core") exitCore(); if (LS.sel) selectPiece(null); openLock(false); } }
+addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (MODE === "core") exitCore(); else if (LS.sel) selectPiece(null); else if (LS.target > 0.5) openLock(false); });
+function coreOverview() { const i = pieces.findIndex((q) => q.k === "id"); document.getElementById("plv").textContent = `${String(i + 1).padStart(2, "0")} / 15 · הליבה`; document.getElementById("pt").innerHTML = `שירות הזהות<small>IdentityService · Core</small>`; document.getElementById("pd").textContent = "השירות שעונה לכל המערכת על שלוש שאלות. כאן הוא מפורק לפנינה של שישה פלחים ולב: לחצו על פלח כדי לראות את החלקים שלו."; panel.classList.add("on"); }
 function enterCore() { if (!model) return; MODE = "core"; if (LS.sel) { clearSubs(LS.sel); LS.sel = null; } exploded = true; selected = null; stages.forEach((s, i) => { s.wait = 0.45 + i * 0.08; s.target = 1; }); document.getElementById("ll").textContent = "חזרה למנעול"; document.getElementById("xl").textContent = "הרכבת הליבה"; document.querySelectorAll("#chips button").forEach((b) => b.setAttribute("aria-pressed", "false")); renderPieceChips(); coreOverview(); camTo({ tgt: [0, 2.1, 0], dist: small() ? 14 : 11 }, 2); setText(); }
 function exitCore() { MODE = "lock"; exploded = false; selected = null; stages.forEach((s) => { s.wait = 0; s.target = 0; }); showStage(null); document.getElementById("ll").textContent = "סגירת המנעול"; document.getElementById("xl").textContent = "פירוק הליבה"; renderPieceChips(); camTo(lockView(), 1.8); setText(); }
 function openLock(on) { document.body.classList.toggle("lockopen", on); LS.target = on ? 1 : 0; if (!on) selectPiece(null); pieces.forEach((p, i) => (p.wait = (on ? i : 14 - i) * 0.045)); document.getElementById("ll").textContent = on ? "סגירת המנעול" : "פתיחת המנעול"; if (on) { exploded = false; stages.forEach((s) => (s.target = 0)); selected = null; showStage(null); camTo(lockView(), 1.8); } else camTo(closedView(), 1.6); renderPieceChips(); setText(); }
-function clearSubs(p) { p.subs.forEach((s) => { p.g.remove(s.g); s.lb.remove(); }); p.subs = []; if (p.flow) { lock.remove(p.flow.g); p.flow = null; } }
+function clearSubs(p) { p.subs.forEach((s) => { p.g.remove(s.g); s.lb.remove(); if (s.card) s.card.remove(); }); p.subs = []; if (p.flow) { lock.remove(p.flow.g); p.flow = null; } }
 // ---------- process path: the parts of an opened piece, in order, joined by flowing arrows ----------
-const SEL_AT = new THREE.Vector3(0, 1.95, 1.2), SUB_K = 1.85, COL = 0.8, ROW = 0.58, CW = 0.31 * SUB_K, CH = 0.19 * SUB_K;
+const SEL_AT = new THREE.Vector3(0, 1.95, 1.2), SUB_K = 2.25, COL = 0.9, ROW = 0.62, CW = 0.31 * SUB_K, CH = 0.19 * SUB_K;
 function subGrid(n) { const m = small() ? 2 : 3; const cols = n <= m ? n : m; return { cols, rows: Math.ceil(n / cols) }; }
 function subOffset(j, n) { const { cols } = subGrid(n); const r = Math.floor(j / cols), c = j % cols; const inRow = Math.min(cols, n - r * cols); const half = (inRow - 1) / 2; const x = r % 2 === 0 ? (half - c) * COL : (c - half) * COL; return new THREE.Vector3(x, -0.66 - r * ROW, 0.3); }
 const arrowMat = (c) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
@@ -539,16 +596,54 @@ function selectPiece(p) {
   if (p && p.k === "id") { enterCore(); return; }
   if (LS.sel && LS.sel !== p) clearSubs(LS.sel);
   LS.sel = p; document.body.classList.toggle("pieceopen", !!p); renderPieceChips();
-  if (!p) { if (LS.target) camTo(lockView(), 1.2); showPiece(null); return; }
+  if (!p) { if (LS.target) camTo(lockView(), 1.2); showPiece(null); setText(); return; }
   // its sub-parts: small glass chips fanned around it, each with its own label
   const list = SUBS[p.k] || []; p.subs = list.map((sd, j) => { const g = new THREE.Group(); p.g.add(g); const m = new THREE.Mesh(new RoundedBoxGeometry(0.31, 0.19, 0.045, 3, 0.03), tileMat(p.k)); m.material.emissiveIntensity = 1.2; g.add(m); const face = new THREE.Mesh(FACE_GEO, new THREE.MeshBasicMaterial({ map: faceTexture(sd, j + 1, p.k === "id"), transparent: true, toneMapped: false })); face.position.z = 0.0235; face.renderOrder = 2; g.add(face); g.scale.setScalar(0.001); const d = document.createElement("div"); d.className = "lb sub"; d.innerHTML = `${sd[0]}<small>${sd[1]}</small>`; plb.appendChild(d); const s = { g, m, face, lb: d, sd, j, n: list.length, t: 0 }; m.userData.sub = { p, s }; face.userData.sub = { p, s }; d.onclick = () => { p.subs.forEach((q) => (q.on = q === s)); showPiece(p, sd); }; return s; });
-  buildFlow(p); showPiece(p);
-  const n = p.subs.length, rows = n ? subGrid(n).rows : 0; const wp = new THREE.Vector3(); lock.localToWorld(wp.set(0, SEL_AT.y - 0.33 - rows * ROW * 0.45, SEL_AT.z)); camTo({ tgt: [wp.x, wp.y, wp.z], dist: small() ? 10.5 : 8.8 }, 1.3);
+  buildFlow(p); showPiece(p); setText();
+  const n = p.subs.length, rows = n ? subGrid(n).rows : 0; const wp = new THREE.Vector3(); lock.localToWorld(wp.set(small() ? 0 : -0.62, SEL_AT.y + 0.42 - (0.66 + rows * ROW) * 0.62, SEL_AT.z)); camTo({ tgt: [wp.x, wp.y, wp.z], dist: small() ? 8.6 : 6.9 }, 1.3);
 }
 function showPiece(p, sub) { if (!p) { panel.classList.remove("on"); return; } const [n, term, desc] = SYS[p.k]; document.getElementById("plv").textContent = sub ? `${String(pieces.indexOf(p) + 1).padStart(2, "0")} · ${n}` : `${String(pieces.indexOf(p) + 1).padStart(2, "0")} / 15`; document.getElementById("pt").innerHTML = sub ? `${sub[0]}<small>${sub[1]}</small>` : `${n}<small>${term}</small>`; document.getElementById("pd").textContent = sub ? sub[2] : desc + ` · ${(SUBS[p.k] || []).length} חלקים פנימיים: לחצו על אחד מהם.`; panel.classList.add("on"); }
 function renderPieceChips() { const ul = document.getElementById("pchips"); ul.innerHTML = ""; ul.hidden = !LS.target || MODE === "core"; pieces.forEach((p, i) => { const li = document.createElement("li"); const b = document.createElement("button"); b.setAttribute("aria-pressed", String(LS.sel === p)); b.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}`; b.onclick = () => selectPiece(LS.sel === p ? null : p); li.appendChild(b); ul.appendChild(li); }); }
 function pickLock(e) { ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam); const hits = ray.intersectObject(lock, true); for (const h of hits) { if (h.object.isLine || h.object.isPoints || !h.object.visible) continue; if (h.object.userData.sub) return { sub: h.object.userData.sub }; if (h.object.userData.piece) return { piece: h.object.userData.piece }; if (h.object.userData.lockBody) return { body: true }; } return null; }
 const _lw = new THREE.Vector3();
+
+
+// ---------- technology logos: shown when the official file is placed in ./logos/ (e.g. logos/angular.svg) ----------
+const LOGO_RULES = [[/angular|browser|login ui/i, "angular"], [/redis/i, "redis"], [/postgres/i, "postgresql"], [/sql server|tenant sql|mssql/i, "sqlserver"], [/\biis\b/i, "iis"], [/\.net|identityservice|commsgateway|backend services|agent gateway/i, "dotnet"], [/jwt/i, "jwt"], [/vault|secret store/i, "vault"], [/smtp|sms|delivery provider/i, "sms"]];
+const logoFor = (txt) => { for (const [re, k] of LOGO_RULES) if (re.test(txt)) return k; return null; };
+function addLogo(el, txt, cls) { const k = logoFor(txt); if (!k) return; const im = new Image(); im.className = cls; im.alt = ""; im.decoding = "async"; im.onload = () => el.classList.add("haslogo"); im.onerror = () => im.remove(); im.src = `./logos/${k}.svg`; el.appendChild(im); }
+// ---------- crisp cards: real text laid over each cube face, following the cube every frame ----------
+const cardsEl = document.createElement("div"); cardsEl.id = "cards"; document.body.appendChild(cardsEl);
+const _ca = new THREE.Vector3(), _cb = new THREE.Vector3(), _cc = new THREE.Vector3();
+function placeCard(el, obj, w, h, z, op, fsK) {
+  if (op < 0.03) { el.style.display = "none"; return; }
+  obj.localToWorld(_ca.set(0, 0, z)); obj.localToWorld(_cb.set(w / 2, 0, z)); obj.localToWorld(_cc.set(0, h / 2, z));
+  _ca.project(cam); _cb.project(cam); _cc.project(cam); if (_ca.z > 1) { el.style.display = "none"; return; }
+  const X = (_ca.x + 1) / 2 * innerWidth, Y = (1 - _ca.y) / 2 * innerHeight;
+  const W = 2 * Math.hypot((_cb.x - _ca.x) / 2 * innerWidth, (_cb.y - _ca.y) / 2 * innerHeight), H = 2 * Math.hypot((_cc.x - _ca.x) / 2 * innerWidth, (_cc.y - _ca.y) / 2 * innerHeight);
+  if (W < 14) { el.style.display = "none"; return; }
+  el.style.display = ""; el.style.width = W.toFixed(1) + "px"; el.style.height = H.toFixed(1) + "px"; el.style.left = (X - W / 2).toFixed(1) + "px"; el.style.top = (Y - H / 2).toFixed(1) + "px";
+  el.style.fontSize = (W * fsK).toFixed(2) + "px"; el.style.opacity = op.toFixed(3); el.style.zIndex = String(Math.round((1 - _ca.z) * 1e6));
+}
+pieces.forEach((p, i) => {
+  const el = document.createElement("div"); el.className = "tc" + (p.k === "id" ? " core" : ""); el.setAttribute("role", "button"); el.tabIndex = -1;
+  el.innerHTML = `<div class="top"><b>${SYS[p.k][0]}</b><i>${String(i + 1).padStart(2, "0")}</i></div><div class="bot">${SYS[p.k][1]}${p.k === "id" ? "<small>הליבה · לחצו כדי להיכנס</small>" : ""}</div>`;
+  el.onclick = () => { if (LS.target < 0.5) { openLock(true); return; } selectPiece(LS.sel === p ? null : p); };
+  addLogo(el, SYS[p.k][1] + ' ' + p.k, 'lg'); cardsEl.appendChild(el); p.card = el; if (p.face) p.face.visible = false;
+});
+function subCard(p, q) {
+  const el = document.createElement("div"); el.className = "sc"; el.style.setProperty("--a", p.k === "id" ? "#ffc98a" : "#8fe6ff");
+  const cv = document.createElement("canvas"); cv.width = cv.height = 144; const x = cv.getContext("2d"); const a = p.k === "id" ? "#ffc98a" : "#8fe6ff";
+  x.translate(72, 72); x.scale(0.66, 0.66); x.strokeStyle = a; x.fillStyle = a; x.lineWidth = 12; x.lineCap = "round"; x.lineJoin = "round"; (ICONS[iconFor(q.sd)] || ICONS.network)(x);
+  el.appendChild(cv); el.insertAdjacentHTML("beforeend", `<div class="t"><b>${q.sd[0]}</b><small>${q.sd[1]}</small></div><em>${String(q.j + 1).padStart(2, "0")}</em>`);
+  el.onclick = (e) => { e.stopPropagation(); p.subs.forEach((r) => (r.on = r === q)); showPiece(p, q.sd); };
+  addLogo(el, q.sd[1], 'lg'); cardsEl.appendChild(el); q.card = el; if (q.face) q.face.visible = false;
+}
+function tickCards() {
+  const show = lock.visible && MODE !== "core";
+  pieces.forEach((p) => { const e = ease(p.open), dim = LS.sel && LS.sel !== p; const op = show ? ease(Math.max(0, e - 0.4) / 0.6) * (dim ? 0.22 : 1) * lockFade : 0; placeCard(p.card, p.g, TW * 0.96, TH * 0.96, TD / 2 + 0.004, op, LS.sel === p ? 0.115 : 0.118); p.card.style.pointerEvents = dim ? "none" : "auto";
+    p.subs.forEach((q) => { if (!q.card) subCard(p, q); const k = ease(Math.max(0, q.t - q.j * 0.08)); placeCard(q.card, q.g, 0.31, 0.19, 0.024, show ? k : 0, 0.082); q.card.classList.toggle("on", !!q.on); }); });
+}
 function tickLock(dt, t) {
   LS.open += Math.sign(LS.target - LS.open) * Math.min(Math.abs(LS.target - LS.open), dt * (still ? 100 : 0.75));
   const o = ease(LS.open);
@@ -601,23 +696,23 @@ function update(dt) {
       s.hover += ((hovered === s ? 1 : 0) - s.hover) * Math.min(1, dt * 8);
       const e = ease(s.open);
       s.o.position.copy(s.base); s.o.position.y -= s.hover * 0.04;
-      if (exploded) s.o.position.y -= ease(xe) * i * 0.78;
+      if (exploded) s.o.position.y -= ease(xe) * (i * 0.78 + (s.name === "Stage_6" ? 1.15 : 0));
       else { const sel = stages.find((q) => q.target === 1 || q.open > 0.001); if (sel) { const k = ease(sel.open); if (i > sel.i) s.o.position.y -= k * 1.5; if (i === sel.i) s.o.position.y -= k * 0.75; } }
       s.o.rotation.y = e * (i % 2 ? 0.2 : -0.2);
       const pe = exploded ? ease(xe) * (selected === s ? 1 : 0.75) : e;
       s.pe = pe;
       s.parts.forEach((p) => { p.o.position.y = p.p.y + p.mv[0] * pe; const sc = 1 + (p.mv[1] - 1) * pe; p.o.scale.set(p.s.x * sc, p.s.y, p.s.z * sc); p.o.rotation.y = p.r + p.mv[2] * pe * Math.sin(t * 0.6); });
-      const lb = labels[i]; if (lb) { s.o.getWorldPosition(_p); _p.x += 0; const r = [1.05, 0.86, 0.7, 0.56, 0.43, 0.31, 0.2][i] || 0.3; const side = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0); _p.addScaledVector(side, -(r + 0.25) * rig.scale.x); _p.project(cam); lb.style.left = ((_p.x + 1) / 2 * innerWidth) + "px"; lb.style.top = ((1 - _p.y) / 2 * innerHeight) + "px"; lb.style.opacity = (exploded || s.open > 0.3 || s.hover > 0.3 || selected === s) && _p.z < 1 ? 1 : 0; lb.classList.toggle("on", selected === s || s.hover > 0.5); }
+      const lb = labels[i]; if (lb) { s.o.getWorldPosition(_p); _p.x += 0; const r = STAGE_R[i] || 0.6; const side = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0); _p.addScaledVector(side, -(r + 0.25) * rig.scale.x); _p.project(cam); lb.style.left = ((_p.x + 1) / 2 * innerWidth) + "px"; lb.style.top = ((1 - _p.y) / 2 * innerHeight) + "px"; lb.style.opacity = (exploded || s.open > 0.3 || s.hover > 0.3 || selected === s) && _p.z < 1 ? 1 : 0; lb.classList.toggle("on", selected === s || s.hover > 0.5); }
     });
   }
   if (model) { const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0); const sides = {};
     partLabels.forEach(({ d, s, p }) => { const show = s.pe > 0.55 && (selected === s || (!selected && exploded && s.hover > 0.5)); if (!show) { d.style.opacity = 0; return; }
-      const n = (sides[s.name] = (sides[s.name] || 0) + 1); const side = n % 2 ? 1 : -1; const R = [1.05, 0.86, 0.7, 0.56, 0.43, 0.31, 0.2][s.i] || 0.3;
+      const n = (sides[s.name] = (sides[s.name] || 0) + 1); const side = n % 2 ? 1 : -1; const R = STAGE_R[s.i] || 0.6;
       p.o.getWorldPosition(_p); const sc = 1 + (p.mv[1] - 1) * s.pe; _p.addScaledVector(right, side * (R * sc + 0.35) * rig.scale.x); _p.y += (n - 3) * 0.13; _p.project(cam);
       const lx = Math.min(innerWidth - 110, Math.max(110, (_p.x + 1) / 2 * innerWidth)); d.style.left = lx + "px"; d.style.top = ((1 - _p.y) / 2 * innerHeight) + "px"; d.style.opacity = s.pe; d.classList.toggle("l", side < 0); }); }
   lockFade += ((MODE === "core" ? 0 : 1) - lockFade) * Math.min(1, dt * 3); lock.visible = lockFade > 0.02; lock.scale.setScalar((0.6 + 0.4 * lockFade) * (1 + 0.25 * ease(LS.open)));
   bokeh.uniforms.aperture.value = 0.0009 * (1 - 0.7 * ease(xe)) * (1 - ease(LS.open)) * (1 - coreT);
-  tickLock(dt, t); coreT += ((MODE === "core" ? 1 : 0) - coreT) * Math.min(1, dt * (still ? 100 : 1.8)); rig.visible = coreT > 0.02; rig.scale.setScalar((0.15 + 0.85 * ease(coreT)) * (0.8 - 0.3 * ease(xe))); plb.style.display = lock.visible ? '' : 'none';
+  tickLock(dt, t); lock.updateMatrixWorld(true); tickCards(); coreT += ((MODE === "core" ? 1 : 0) - coreT) * Math.min(1, dt * (still ? 100 : 1.8)); rig.visible = coreT > 0.02; rig.scale.setScalar((0.15 + 0.85 * ease(coreT)) * (0.8 - 0.3 * ease(xe))); plb.style.display = lock.visible ? '' : 'none';
   if (!still && (T * 8 | 0) !== (window.__dt || 0)) { window.__dt = T * 8 | 0; doors[window.__dt % 3].draw(t); }
   controls.update(); cam.position.y = Math.min(RH + 0.95, Math.max(0.35, cam.position.y)); cam.position.x = Math.max(-AISLE + 0.35, Math.min(AISLE - 0.35, cam.position.x)); cam.position.z = Math.min(Z0 - 0.4, cam.position.z);
   bokeh.uniforms.focus.value = cam.position.distanceTo(controls.target);

@@ -47,6 +47,7 @@ h1{font-size:clamp(34px,5.4vw,72px);line-height:1.02;font-weight:800;margin:0 0 
 .lb.sub.on{border-color:var(--gold);box-shadow:0 0 18px -6px var(--gold)}
 #plabels{position:fixed;inset:0;pointer-events:none}.lockopen #plabels .lb.tile,.lockopen #plabels .lb.sub{pointer-events:auto;cursor:pointer}@media(hover:hover){.lockopen #plabels .lb.tile:hover,.lockopen #plabels .lb.sub:hover{border-color:#ffc98a;background:#0a1a3acc}}
 .lockcta{margin-inline-end:8px}
+.pieceopen #pchips{display:none!important}
 #cards{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 .tc,.sc{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;direction:rtl;font-family:Heebo,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;transition:filter .2s}
 .tc{display:flex;flex-direction:column;justify-content:space-between;--a:#8fe6ff}
@@ -462,7 +463,7 @@ const links = LINKS.map(([a, b, tok]) => { const m = new THREE.Mesh(new THREE.Bu
 const LS = { open: 0, target: 0, sel: null };
 const plb = document.createElement("div"); plb.id = "plabels"; document.body.appendChild(plb);
 pieces.forEach((p, i) => { const d = document.createElement("div"); d.className = "lb tile"; d.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}<small>${SYS[p.k][1]}</small>`; d.onclick = () => { if (LS.target < 0.5) { openLock(true); return; } selectPiece(LS.sel === p ? null : p); }; plb.appendChild(d); p.lb = d; if (p.k === "id") { d.classList.add("key"); d.insertAdjacentHTML("beforeend", "<i>הליבה · כניסה פנימה</i>"); } });
-function lockView(d = 13.5) { const w = lock.localToWorld(new THREE.Vector3(0, 1.1, -0.55)); return { tgt: [w.x, w.y, w.z], dist: small() ? d * 1.35 : d }; }
+function lockView(d = 11.2) { const w = lock.localToWorld(new THREE.Vector3(0, 1.1, -0.55)); return { tgt: [w.x, w.y, w.z], dist: small() ? d * 1.35 : d }; }
 function closedView() { const w = lock.localToWorld(new THREE.Vector3(0, 0.55, 0)); return { tgt: [w.x, w.y, w.z], dist: small() ? 9.5 : 7.2 }; }
 // ---------- one story: lock -> 15 components -> component 08 (IdentityService) is the core chandelier ----------
 let MODE = "lock", coreT = 0; queueMicrotask(() => setText());
@@ -484,7 +485,7 @@ function exitCore() { MODE = "lock"; exploded = false; selected = null; stages.f
 function openLock(on) { document.body.classList.toggle("lockopen", on); LS.target = on ? 1 : 0; if (!on) selectPiece(null); pieces.forEach((p, i) => (p.wait = (on ? i : 14 - i) * 0.045)); document.getElementById("ll").textContent = on ? "סגירת המנעול" : "פתיחת המנעול"; if (on) { exploded = false; stages.forEach((s) => (s.target = 0)); selected = null; showStage(null); camTo(lockView(), 1.8); } else camTo(closedView(), 1.6); renderPieceChips(); setText(); }
 function clearSubs(p) { p.subs.forEach((s) => { p.g.remove(s.g); s.lb.remove(); if (s.card) s.card.remove(); }); p.subs = []; if (p.flow) { lock.remove(p.flow.g); p.flow = null; } }
 // ---------- process path: the parts of an opened piece, in order, joined by flowing arrows ----------
-const SEL_AT = new THREE.Vector3(0, 1.95, 1.2), SUB_K = 1.85, COL = 0.8, ROW = 0.58, CW = 0.31 * SUB_K, CH = 0.19 * SUB_K;
+const SEL_AT = new THREE.Vector3(0, 1.95, 1.2), SUB_K = 2.25, COL = 0.9, ROW = 0.62, CW = 0.31 * SUB_K, CH = 0.19 * SUB_K;
 function subGrid(n) { const m = small() ? 2 : 3; const cols = n <= m ? n : m; return { cols, rows: Math.ceil(n / cols) }; }
 function subOffset(j, n) { const { cols } = subGrid(n); const r = Math.floor(j / cols), c = j % cols; const inRow = Math.min(cols, n - r * cols); const half = (inRow - 1) / 2; const x = r % 2 === 0 ? (half - c) * COL : (c - half) * COL; return new THREE.Vector3(x, -0.66 - r * ROW, 0.3); }
 const arrowMat = (c) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
@@ -565,7 +566,7 @@ function selectPiece(p) {
   // its sub-parts: small glass chips fanned around it, each with its own label
   const list = SUBS[p.k] || []; p.subs = list.map((sd, j) => { const g = new THREE.Group(); p.g.add(g); const m = new THREE.Mesh(new RoundedBoxGeometry(0.31, 0.19, 0.045, 3, 0.03), tileMat(p.k)); m.material.emissiveIntensity = 1.2; g.add(m); const face = new THREE.Mesh(FACE_GEO, new THREE.MeshBasicMaterial({ map: faceTexture(sd, j + 1, p.k === "id"), transparent: true, toneMapped: false })); face.position.z = 0.0235; face.renderOrder = 2; g.add(face); g.scale.setScalar(0.001); const d = document.createElement("div"); d.className = "lb sub"; d.innerHTML = `${sd[0]}<small>${sd[1]}</small>`; plb.appendChild(d); const s = { g, m, face, lb: d, sd, j, n: list.length, t: 0 }; m.userData.sub = { p, s }; face.userData.sub = { p, s }; d.onclick = () => { p.subs.forEach((q) => (q.on = q === s)); showPiece(p, sd); }; return s; });
   buildFlow(p); showPiece(p); setText();
-  const n = p.subs.length, rows = n ? subGrid(n).rows : 0; const wp = new THREE.Vector3(); lock.localToWorld(wp.set(0, SEL_AT.y - 0.33 - rows * ROW * 0.45, SEL_AT.z)); camTo({ tgt: [wp.x, wp.y, wp.z], dist: small() ? 10.5 : 8.8 }, 1.3);
+  const n = p.subs.length, rows = n ? subGrid(n).rows : 0; const wp = new THREE.Vector3(); lock.localToWorld(wp.set(small() ? 0 : -0.62, SEL_AT.y + 0.42 - (0.66 + rows * ROW) * 0.62, SEL_AT.z)); camTo({ tgt: [wp.x, wp.y, wp.z], dist: small() ? 8.6 : 6.9 }, 1.3);
 }
 function showPiece(p, sub) { if (!p) { panel.classList.remove("on"); return; } const [n, term, desc] = SYS[p.k]; document.getElementById("plv").textContent = sub ? `${String(pieces.indexOf(p) + 1).padStart(2, "0")} · ${n}` : `${String(pieces.indexOf(p) + 1).padStart(2, "0")} / 15`; document.getElementById("pt").innerHTML = sub ? `${sub[0]}<small>${sub[1]}</small>` : `${n}<small>${term}</small>`; document.getElementById("pd").textContent = sub ? sub[2] : desc + ` · ${(SUBS[p.k] || []).length} חלקים פנימיים: לחצו על אחד מהם.`; panel.classList.add("on"); }
 function renderPieceChips() { const ul = document.getElementById("pchips"); ul.innerHTML = ""; ul.hidden = !LS.target || MODE === "core"; pieces.forEach((p, i) => { const li = document.createElement("li"); const b = document.createElement("button"); b.setAttribute("aria-pressed", String(LS.sel === p)); b.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}`; b.onclick = () => selectPiece(LS.sel === p ? null : p); li.appendChild(b); ul.appendChild(li); }); }

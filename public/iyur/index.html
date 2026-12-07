@@ -47,6 +47,22 @@ h1{font-size:clamp(34px,5.4vw,72px);line-height:1.02;font-weight:800;margin:0 0 
 .lb.sub.on{border-color:var(--gold);box-shadow:0 0 18px -6px var(--gold)}
 #plabels{position:fixed;inset:0;pointer-events:none}.lockopen #plabels .lb.tile,.lockopen #plabels .lb.sub{pointer-events:auto;cursor:pointer}@media(hover:hover){.lockopen #plabels .lb.tile:hover,.lockopen #plabels .lb.sub:hover{border-color:#ffc98a;background:#0a1a3acc}}
 .lockcta{margin-inline-end:8px}
+#cards{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.tc,.sc{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;direction:rtl;font-family:Heebo,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;transition:filter .2s}
+.tc{display:flex;flex-direction:column;justify-content:space-between;--a:#8fe6ff}
+.tc.core{--a:#ffc98a}
+.tc .top{display:flex;align-items:center;gap:.35em;padding:.22em .42em;background:linear-gradient(180deg,#0c2e72,#061a46);border:.09em solid var(--a);border-radius:.42em;box-shadow:0 0 .7em -.15em var(--a)}
+.tc .top b{flex:1;font-weight:800;font-size:1em;line-height:1.08;letter-spacing:0;text-shadow:0 1px 0 #000}
+.tc .top i{font:700 .6em 'JetBrains Mono',monospace;font-style:normal;color:var(--a)}
+.tc .bot{font:700 .58em 'JetBrains Mono',monospace;color:var(--a);text-align:center;padding:.38em .4em;background:#030d24;border:.1em solid var(--a);border-radius:.6em;direction:ltr;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc .bot small{display:block;font:800 1.05em Heebo,sans-serif;direction:rtl;color:#ffd9a8;margin-top:.15em}
+.sc{display:flex;align-items:center;gap:.5em;padding:.4em .55em;border-radius:.55em;background:linear-gradient(160deg,#103682,#061539);border:.12em solid var(--a,#8fe6ff);box-shadow:0 0 1em -.25em var(--a,#8fe6ff),inset 0 1px 0 #ffffff33;box-sizing:border-box}
+.sc canvas{position:static!important;inset:auto!important;z-index:auto!important;display:block;flex:none;width:2.5em;height:2.5em;border-radius:50%;background:#020a1c;box-shadow:0 0 0 .08em var(--a,#8fe6ff)}
+.sc .t{min-width:0;flex:1}.sc b{display:block;font-weight:800;font-size:1em;line-height:1.08}.sc small{display:block;font:700 .56em 'JetBrains Mono',monospace;color:var(--a,#8fe6ff);direction:ltr;text-align:right;margin-top:.3em;line-height:1.25}
+.sc em{position:absolute;top:.3em;left:.5em;font:700 .5em 'JetBrains Mono',monospace;font-style:normal;color:var(--a,#8fe6ff)}
+.sc.on{filter:brightness(1.25);box-shadow:0 0 1.4em -.1em var(--a,#8fe6ff),inset 0 1px 0 #ffffff55}
+@media(hover:hover){.tc:hover .top,.sc:hover{filter:brightness(1.2)}}
+
 .copy h1,.copy p{transition:opacity .35s cubic-bezier(.23,1,.32,1)}.pieceopen .copy h1,.pieceopen .copy #hp{opacity:0}.pieceopen .copy::before{opacity:.4}
 @media(min-width:761px){.copy{position:relative;isolation:isolate}.copy::before{content:"";position:absolute;inset:-90px -120px -70px -70px;background:radial-gradient(closest-side,#02081af2 35%,#02081a00);z-index:-1;pointer-events:none}}
 .kicker.he{direction:rtl;text-align:start;font:600 13px var(--mono);letter-spacing:0;color:#9fb6d6}.kicker.he b{color:var(--gold)}.kicker button{all:unset;pointer-events:auto;cursor:pointer;color:var(--cyan);text-decoration:underline;text-underline-offset:3px}.kicker button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
@@ -240,7 +256,7 @@ let down = null;
 renderer.domElement.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY }; controls.autoRotate = false; });
 renderer.domElement.addEventListener("pointerup", (e) => { if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return; if (MODE === "core") { const s = pick(e); if (!s) { if (selected) selectStage(null); return; } selectStage(selected === s ? null : s); return; } const L = pickLock(e); if (L) { if (L.sub) { L.sub.p.subs.forEach((q) => (q.on = q === L.sub.s)); showPiece(L.sub.p, L.sub.s.sd); return; } if (LS.target < 0.5) { openLock(true); return; } if (L.piece) { selectPiece(LS.sel === L.piece ? null : L.piece); return; } return; } if (LS.target > 0.5 && LS.sel) selectPiece(null); });
 renderer.domElement.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; if (MODE === "core") { hoverPiece = null; hovered = pick(e); renderer.domElement.style.cursor = hovered ? "pointer" : ""; return; } const L = pickLock(e); hoverPiece = L && L.piece ? L.piece : null; hovered = null; renderer.domElement.style.cursor = L ? "pointer" : ""; });
-document.getElementById("lockbtn").addEventListener("click", () => (MODE === "core" ? exitCore() : openLock(LS.target < 0.5)));
+document.getElementById("lockbtn").addEventListener("click", () => (MODE === "core" ? exitCore() : LS.sel ? selectPiece(null) : openLock(LS.target < 0.5)));
 document.getElementById("explode").addEventListener("click", () => { if (MODE !== "core") return; exploded = !exploded; stages.forEach((s, i) => { s.wait = i * 0.08; s.target = exploded ? 1 : 0; }); document.getElementById("xl").textContent = exploded ? "הרכבת הליבה" : "פירוק הליבה"; selected = null; document.querySelectorAll("#chips button").forEach((b) => b.setAttribute("aria-pressed", "false")); coreOverview(); camTo(exploded ? { tgt: [0, 2.1, 0], dist: small() ? 14 : 11 } : { tgt: [0, 1.6, 0], dist: small() ? 9.5 : 7.2 }); });
 // ---------- the padlock that holds the whole system: 15 glass tiles, one per component ----------
 const SUBS = {
@@ -455,12 +471,18 @@ const TXT = {
   open: { k: "המנעול  ›  15 רכיבים", h: "15 רכיבים, מנעול אחד", p: "כל אריח הוא רכיב במערכת. לחצו על רכיב כדי לפרק אותו לחלקים. האריח במרכז, 08 שירות הזהות, הוא הליבה: לחיצה עליו נכנסת פנימה.", hint: "CLICK A COMPONENT" },
   core: { k: "המנעול  ›  08 שירות הזהות  ›  הליבה", h: "ליבת הזהות", p: "זה רכיב 08 מבפנים. שבע קומות, וכל קומה עונה על שאלה אחת: מי זה, לאיזו רשות, ומה מותר לו. לחצו על קומה כדי לפרק אותה לחלקים.", hint: "DRAG · CLICK A FLOOR" },
 };
-function setText() { const st = MODE === "core" ? "core" : LS.target > 0.5 ? "open" : "closed"; const x = TXT[st]; const cr = document.getElementById("crumb"); cr.classList.toggle("he", st !== "closed"); if (st === "closed") cr.textContent = x.k; else { cr.innerHTML = st === "core" ? `<button type="button" data-go="lock">המנעול</button> › <span>08 שירות הזהות</span> › <b>הליבה</b>` : `<button type="button" data-go="close">המנעול</button> › <b>15 רכיבים</b>`; cr.querySelector("button").onclick = () => (st === "core" ? exitCore() : openLock(false)); } document.getElementById("ht").textContent = x.h; document.getElementById("hp").textContent = x.p; document.getElementById("hint").textContent = x.hint; document.body.classList.toggle("coremode", MODE === "core"); }
+function setText() { const st = MODE === "core" ? "core" : LS.target > 0.5 ? "open" : "closed"; const x = TXT[st]; const cr = document.getElementById("crumb"); cr.classList.toggle("he", st !== "closed"); const sel = st === "open" && LS.sel ? LS.sel : null;
+  if (st === "closed") cr.textContent = x.k; else if (st === "core") cr.innerHTML = `<button type="button" data-go="close">המנעול</button> › <button type="button" data-go="lock">15 רכיבים</button> › <span>08 שירות הזהות</span> › <b>הליבה</b>`; else if (sel) cr.innerHTML = `<button type="button" data-go="close">המנעול</button> › <button type="button" data-go="all">15 רכיבים</button> › <b>${String(pieces.indexOf(sel) + 1).padStart(2, "0")} ${SYS[sel.k][0]}</b>`; else cr.innerHTML = `<button type="button" data-go="close">המנעול</button> › <b>15 רכיבים</b>`;
+  cr.querySelectorAll("button").forEach((b) => (b.onclick = () => goBack(b.dataset.go)));
+  document.getElementById("ht").textContent = x.h; document.getElementById("hp").textContent = x.p; document.getElementById("hint").textContent = sel ? "ESC · BACK TO 15 COMPONENTS" : x.hint; document.body.classList.toggle("coremode", MODE === "core");
+  document.getElementById("ll").textContent = st === "core" ? "חזרה ל-15 הרכיבים" : sel ? "חזרה ל-15 הרכיבים" : st === "open" ? "סגירת המנעול" : "פתיחת המנעול"; }
+function goBack(to) { if (to === "lock") { exitCore(); return; } if (to === "all") { selectPiece(null); return; } if (to === "close") { if (MODE === "core") exitCore(); if (LS.sel) selectPiece(null); openLock(false); } }
+addEventListener("keydown", (e) => { if (e.key !== "Escape") return; if (MODE === "core") exitCore(); else if (LS.sel) selectPiece(null); else if (LS.target > 0.5) openLock(false); });
 function coreOverview() { const i = pieces.findIndex((q) => q.k === "id"); document.getElementById("plv").textContent = `${String(i + 1).padStart(2, "0")} / 15 · הליבה`; document.getElementById("pt").innerHTML = `שירות הזהות<small>IdentityService · Core</small>`; document.getElementById("pd").textContent = "השירות שעונה לכל המערכת על שלוש שאלות. כאן הוא מפורק לשבע קומות: לחצו על קומה כדי לראות את החלקים שלה."; panel.classList.add("on"); }
 function enterCore() { if (!model) return; MODE = "core"; if (LS.sel) { clearSubs(LS.sel); LS.sel = null; } exploded = true; selected = null; stages.forEach((s, i) => { s.wait = 0.45 + i * 0.08; s.target = 1; }); document.getElementById("ll").textContent = "חזרה למנעול"; document.getElementById("xl").textContent = "הרכבת הליבה"; document.querySelectorAll("#chips button").forEach((b) => b.setAttribute("aria-pressed", "false")); renderPieceChips(); coreOverview(); camTo({ tgt: [0, 2.1, 0], dist: small() ? 14 : 11 }, 2); setText(); }
 function exitCore() { MODE = "lock"; exploded = false; selected = null; stages.forEach((s) => { s.wait = 0; s.target = 0; }); showStage(null); document.getElementById("ll").textContent = "סגירת המנעול"; document.getElementById("xl").textContent = "פירוק הליבה"; renderPieceChips(); camTo(lockView(), 1.8); setText(); }
 function openLock(on) { document.body.classList.toggle("lockopen", on); LS.target = on ? 1 : 0; if (!on) selectPiece(null); pieces.forEach((p, i) => (p.wait = (on ? i : 14 - i) * 0.045)); document.getElementById("ll").textContent = on ? "סגירת המנעול" : "פתיחת המנעול"; if (on) { exploded = false; stages.forEach((s) => (s.target = 0)); selected = null; showStage(null); camTo(lockView(), 1.8); } else camTo(closedView(), 1.6); renderPieceChips(); setText(); }
-function clearSubs(p) { p.subs.forEach((s) => { p.g.remove(s.g); s.lb.remove(); }); p.subs = []; if (p.flow) { lock.remove(p.flow.g); p.flow = null; } }
+function clearSubs(p) { p.subs.forEach((s) => { p.g.remove(s.g); s.lb.remove(); if (s.card) s.card.remove(); }); p.subs = []; if (p.flow) { lock.remove(p.flow.g); p.flow = null; } }
 // ---------- process path: the parts of an opened piece, in order, joined by flowing arrows ----------
 const SEL_AT = new THREE.Vector3(0, 1.95, 1.2), SUB_K = 1.85, COL = 0.8, ROW = 0.58, CW = 0.31 * SUB_K, CH = 0.19 * SUB_K;
 function subGrid(n) { const m = small() ? 2 : 3; const cols = n <= m ? n : m; return { cols, rows: Math.ceil(n / cols) }; }
@@ -539,16 +561,49 @@ function selectPiece(p) {
   if (p && p.k === "id") { enterCore(); return; }
   if (LS.sel && LS.sel !== p) clearSubs(LS.sel);
   LS.sel = p; document.body.classList.toggle("pieceopen", !!p); renderPieceChips();
-  if (!p) { if (LS.target) camTo(lockView(), 1.2); showPiece(null); return; }
+  if (!p) { if (LS.target) camTo(lockView(), 1.2); showPiece(null); setText(); return; }
   // its sub-parts: small glass chips fanned around it, each with its own label
   const list = SUBS[p.k] || []; p.subs = list.map((sd, j) => { const g = new THREE.Group(); p.g.add(g); const m = new THREE.Mesh(new RoundedBoxGeometry(0.31, 0.19, 0.045, 3, 0.03), tileMat(p.k)); m.material.emissiveIntensity = 1.2; g.add(m); const face = new THREE.Mesh(FACE_GEO, new THREE.MeshBasicMaterial({ map: faceTexture(sd, j + 1, p.k === "id"), transparent: true, toneMapped: false })); face.position.z = 0.0235; face.renderOrder = 2; g.add(face); g.scale.setScalar(0.001); const d = document.createElement("div"); d.className = "lb sub"; d.innerHTML = `${sd[0]}<small>${sd[1]}</small>`; plb.appendChild(d); const s = { g, m, face, lb: d, sd, j, n: list.length, t: 0 }; m.userData.sub = { p, s }; face.userData.sub = { p, s }; d.onclick = () => { p.subs.forEach((q) => (q.on = q === s)); showPiece(p, sd); }; return s; });
-  buildFlow(p); showPiece(p);
+  buildFlow(p); showPiece(p); setText();
   const n = p.subs.length, rows = n ? subGrid(n).rows : 0; const wp = new THREE.Vector3(); lock.localToWorld(wp.set(0, SEL_AT.y - 0.33 - rows * ROW * 0.45, SEL_AT.z)); camTo({ tgt: [wp.x, wp.y, wp.z], dist: small() ? 10.5 : 8.8 }, 1.3);
 }
 function showPiece(p, sub) { if (!p) { panel.classList.remove("on"); return; } const [n, term, desc] = SYS[p.k]; document.getElementById("plv").textContent = sub ? `${String(pieces.indexOf(p) + 1).padStart(2, "0")} · ${n}` : `${String(pieces.indexOf(p) + 1).padStart(2, "0")} / 15`; document.getElementById("pt").innerHTML = sub ? `${sub[0]}<small>${sub[1]}</small>` : `${n}<small>${term}</small>`; document.getElementById("pd").textContent = sub ? sub[2] : desc + ` · ${(SUBS[p.k] || []).length} חלקים פנימיים: לחצו על אחד מהם.`; panel.classList.add("on"); }
 function renderPieceChips() { const ul = document.getElementById("pchips"); ul.innerHTML = ""; ul.hidden = !LS.target || MODE === "core"; pieces.forEach((p, i) => { const li = document.createElement("li"); const b = document.createElement("button"); b.setAttribute("aria-pressed", String(LS.sel === p)); b.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}`; b.onclick = () => selectPiece(LS.sel === p ? null : p); li.appendChild(b); ul.appendChild(li); }); }
 function pickLock(e) { ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam); const hits = ray.intersectObject(lock, true); for (const h of hits) { if (h.object.isLine || h.object.isPoints || !h.object.visible) continue; if (h.object.userData.sub) return { sub: h.object.userData.sub }; if (h.object.userData.piece) return { piece: h.object.userData.piece }; if (h.object.userData.lockBody) return { body: true }; } return null; }
 const _lw = new THREE.Vector3();
+
+// ---------- crisp cards: real text laid over each cube face, following the cube every frame ----------
+const cardsEl = document.createElement("div"); cardsEl.id = "cards"; document.body.appendChild(cardsEl);
+const _ca = new THREE.Vector3(), _cb = new THREE.Vector3(), _cc = new THREE.Vector3();
+function placeCard(el, obj, w, h, z, op, fsK) {
+  if (op < 0.03) { el.style.display = "none"; return; }
+  obj.localToWorld(_ca.set(0, 0, z)); obj.localToWorld(_cb.set(w / 2, 0, z)); obj.localToWorld(_cc.set(0, h / 2, z));
+  _ca.project(cam); _cb.project(cam); _cc.project(cam); if (_ca.z > 1) { el.style.display = "none"; return; }
+  const X = (_ca.x + 1) / 2 * innerWidth, Y = (1 - _ca.y) / 2 * innerHeight;
+  const W = 2 * Math.hypot((_cb.x - _ca.x) / 2 * innerWidth, (_cb.y - _ca.y) / 2 * innerHeight), H = 2 * Math.hypot((_cc.x - _ca.x) / 2 * innerWidth, (_cc.y - _ca.y) / 2 * innerHeight);
+  if (W < 14) { el.style.display = "none"; return; }
+  el.style.display = ""; el.style.width = W.toFixed(1) + "px"; el.style.height = H.toFixed(1) + "px"; el.style.left = (X - W / 2).toFixed(1) + "px"; el.style.top = (Y - H / 2).toFixed(1) + "px";
+  el.style.fontSize = (W * fsK).toFixed(2) + "px"; el.style.opacity = op.toFixed(3); el.style.zIndex = String(Math.round((1 - _ca.z) * 1e6));
+}
+pieces.forEach((p, i) => {
+  const el = document.createElement("div"); el.className = "tc" + (p.k === "id" ? " core" : ""); el.setAttribute("role", "button"); el.tabIndex = -1;
+  el.innerHTML = `<div class="top"><b>${SYS[p.k][0]}</b><i>${String(i + 1).padStart(2, "0")}</i></div><div class="bot">${SYS[p.k][1]}${p.k === "id" ? "<small>הליבה · לחצו כדי להיכנס</small>" : ""}</div>`;
+  el.onclick = () => { if (LS.target < 0.5) { openLock(true); return; } selectPiece(LS.sel === p ? null : p); };
+  cardsEl.appendChild(el); p.card = el; if (p.face) p.face.visible = false;
+});
+function subCard(p, q) {
+  const el = document.createElement("div"); el.className = "sc"; el.style.setProperty("--a", p.k === "id" ? "#ffc98a" : "#8fe6ff");
+  const cv = document.createElement("canvas"); cv.width = cv.height = 144; const x = cv.getContext("2d"); const a = p.k === "id" ? "#ffc98a" : "#8fe6ff";
+  x.translate(72, 72); x.scale(0.66, 0.66); x.strokeStyle = a; x.fillStyle = a; x.lineWidth = 12; x.lineCap = "round"; x.lineJoin = "round"; (ICONS[iconFor(q.sd)] || ICONS.network)(x);
+  el.appendChild(cv); el.insertAdjacentHTML("beforeend", `<div class="t"><b>${q.sd[0]}</b><small>${q.sd[1]}</small></div><em>${String(q.j + 1).padStart(2, "0")}</em>`);
+  el.onclick = (e) => { e.stopPropagation(); p.subs.forEach((r) => (r.on = r === q)); showPiece(p, q.sd); };
+  cardsEl.appendChild(el); q.card = el; if (q.face) q.face.visible = false;
+}
+function tickCards() {
+  const show = lock.visible && MODE !== "core";
+  pieces.forEach((p) => { const e = ease(p.open), dim = LS.sel && LS.sel !== p; const op = show ? ease(Math.max(0, e - 0.4) / 0.6) * (dim ? 0.22 : 1) * lockFade : 0; placeCard(p.card, p.g, TW * 0.96, TH * 0.96, TD / 2 + 0.004, op, LS.sel === p ? 0.115 : 0.118); p.card.style.pointerEvents = dim ? "none" : "auto";
+    p.subs.forEach((q) => { if (!q.card) subCard(p, q); const k = ease(Math.max(0, q.t - q.j * 0.08)); placeCard(q.card, q.g, 0.31, 0.19, 0.024, show ? k : 0, 0.082); q.card.classList.toggle("on", !!q.on); }); });
+}
 function tickLock(dt, t) {
   LS.open += Math.sign(LS.target - LS.open) * Math.min(Math.abs(LS.target - LS.open), dt * (still ? 100 : 0.75));
   const o = ease(LS.open);
@@ -617,7 +672,7 @@ function update(dt) {
       const lx = Math.min(innerWidth - 110, Math.max(110, (_p.x + 1) / 2 * innerWidth)); d.style.left = lx + "px"; d.style.top = ((1 - _p.y) / 2 * innerHeight) + "px"; d.style.opacity = s.pe; d.classList.toggle("l", side < 0); }); }
   lockFade += ((MODE === "core" ? 0 : 1) - lockFade) * Math.min(1, dt * 3); lock.visible = lockFade > 0.02; lock.scale.setScalar((0.6 + 0.4 * lockFade) * (1 + 0.25 * ease(LS.open)));
   bokeh.uniforms.aperture.value = 0.0009 * (1 - 0.7 * ease(xe)) * (1 - ease(LS.open)) * (1 - coreT);
-  tickLock(dt, t); coreT += ((MODE === "core" ? 1 : 0) - coreT) * Math.min(1, dt * (still ? 100 : 1.8)); rig.visible = coreT > 0.02; rig.scale.setScalar((0.15 + 0.85 * ease(coreT)) * (0.8 - 0.3 * ease(xe))); plb.style.display = lock.visible ? '' : 'none';
+  tickLock(dt, t); lock.updateMatrixWorld(true); tickCards(); coreT += ((MODE === "core" ? 1 : 0) - coreT) * Math.min(1, dt * (still ? 100 : 1.8)); rig.visible = coreT > 0.02; rig.scale.setScalar((0.15 + 0.85 * ease(coreT)) * (0.8 - 0.3 * ease(xe))); plb.style.display = lock.visible ? '' : 'none';
   if (!still && (T * 8 | 0) !== (window.__dt || 0)) { window.__dt = T * 8 | 0; doors[window.__dt % 3].draw(t); }
   controls.update(); cam.position.y = Math.min(RH + 0.95, Math.max(0.35, cam.position.y)); cam.position.x = Math.max(-AISLE + 0.35, Math.min(AISLE - 0.35, cam.position.x)); cam.position.z = Math.min(Z0 - 0.4, cam.position.z);
   bokeh.uniforms.focus.value = cam.position.distanceTo(controls.target);

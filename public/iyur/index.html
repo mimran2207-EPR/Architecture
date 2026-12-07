@@ -47,6 +47,11 @@ h1{font-size:clamp(34px,5.4vw,72px);line-height:1.02;font-weight:800;margin:0 0 
 .lb.sub.on{border-color:var(--gold);box-shadow:0 0 18px -6px var(--gold)}
 #plabels{position:fixed;inset:0;pointer-events:none}.lockopen #plabels .lb.tile,.lockopen #plabels .lb.sub{pointer-events:auto;cursor:pointer}@media(hover:hover){.lockopen #plabels .lb.tile:hover,.lockopen #plabels .lb.sub:hover{border-color:#ffc98a;background:#0a1a3acc}}
 .lockcta{margin-inline-end:8px}
+.kicker.he{direction:rtl;text-align:start;font:600 13px var(--mono);letter-spacing:0;color:#9fb6d6}.kicker.he b{color:var(--gold)}.kicker button{all:unset;pointer-events:auto;cursor:pointer;color:var(--cyan);text-decoration:underline;text-underline-offset:3px}.kicker button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.lb.tile.key{border-color:var(--gold);box-shadow:0 0 22px -6px var(--gold)}.lb.tile i{display:block;font:600 10px var(--mono);font-style:normal;color:var(--gold)}
+@media(max-width:760px){.kicker.he{display:block!important;font-size:11px;margin-bottom:4px}}
+body:not(.coremode) #chips,body:not(.coremode) #explode,body:not(.coremode) #labels{display:none}
+.coremode .lockcta .ic svg{transform:scaleX(-1)}
 .chips[hidden]{display:none}
 @media(max-width:760px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding-inline:14px}.chips li{flex:none}.lockopen .copy p,.lockopen .kicker{display:none}.lockopen .copy h1{font-size:24px}.lb.tile small{display:none}.lb.tile{font-size:10.5px;padding:2px 6px}}
 .lb.part{border-radius:6px;border-color:#5ee7ff66;background:#020a1ce6;padding:4px 10px;text-align:start}
@@ -63,13 +68,13 @@ h1{font-size:clamp(34px,5.4vw,72px);line-height:1.02;font-weight:800;margin:0 0 
 </head>
 <body>
 <div class="load" aria-hidden="true">LOADING · IDENTITY CORE</div>
-<div class="hint" aria-hidden="true">DRAG · SCROLL · CLICK A STAGE</div>
+<div class="hint" id="hint" aria-hidden="true">DRAG · SCROLL · CLICK THE LOCK</div>
 <div id="labels"></div>
 <div class="ui">
   <div class="copy">
-    <p class="kicker">IDENTITY &amp; ACCESS · V2 · 15 COMPONENTS</p>
-    <h1>המערכת כולה, בתוך מנעול</h1>
-    <p>בתוך המנעול נמצאים כל 15 הרכיבים של הפתרון. פתחו אותו, ולחצו על כל רכיב כדי לפרק אותו לחלקים הפנימיים שלו. הנברשת היא ליבת הזהות: אפשר לפרק גם אותה, קומה אחר קומה.</p>
+    <p class="kicker" id="crumb">IDENTITY &amp; ACCESS · V2 · 15 COMPONENTS</p>
+    <h1 id="ht">המערכת כולה, בתוך מנעול</h1>
+    <p id="hp">בתוך המנעול נמצאים כל 15 הרכיבים של הפתרון. פתחו אותו, ולחצו על כל רכיב כדי לפרק אותו לחלקים הפנימיים שלו. הנברשת היא ליבת הזהות: אפשר לפרק גם אותה, קומה אחר קומה.</p>
     <ul class="chips" id="pchips" aria-label="רכיבי המערכת" hidden></ul>
     <ul class="chips" id="chips" aria-label="קומות הליבה"></ul>
     <button class="cta lockcta" id="lockbtn"><span id="ll">פתיחת המנעול</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></span></button>
@@ -112,7 +117,7 @@ scene.environmentIntensity = 0.85;
 const cam = new THREE.PerspectiveCamera(24, 1, 0.1, 200);
 const controls = new OrbitControls(cam, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = 0.06; controls.enablePan = false; controls.minDistance = 4; controls.maxDistance = 26; controls.minPolarAngle = 0.9; controls.maxPolarAngle = 1.75; controls.autoRotate = !still; controls.autoRotateSpeed = 0.35;
-controls.target.set(0, 2.35, 0);
+controls.target.set(0, 1.5, 0.3);
 
 // ---------- lights: a product-shot rig ----------
 const key = new THREE.SpotLight(0xfff1dc, 110, 30, 0.5, 0.7, 1.6); key.position.set(4, 7, 5); key.target.position.set(0, 1.5, 0); key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0002; scene.add(key, key.target);
@@ -201,7 +206,7 @@ const smaa = new SMAAPass(1, 1); composer.addPass(smaa);
 
 // ---------- labels, panel, interaction ----------
 const lbBox = document.getElementById("labels"); let labels = [];
-function selectStage(s) { selected = s; if (!exploded) stages.forEach((q) => (q.target = q === s ? 1 : 0)); showStage(s); if (s) focusOn(s); else camTo({ tgt: [0, 2.35, 0], dist: 9.8 }); document.querySelectorAll("#chips button").forEach((b, i) => b.setAttribute("aria-pressed", String(stages[i] === s))); controls.autoRotate = false; }
+function selectStage(s) { selected = s; if (!exploded) stages.forEach((q) => (q.target = q === s ? 1 : 0)); showStage(s); if (s) focusOn(s); else { camTo(exploded ? { tgt: [0, 4.4, 0], dist: 22 } : { tgt: [0, 2.35, 0], dist: 9.8 }); if (MODE === "core") coreOverview(); } document.querySelectorAll("#chips button").forEach((b, i) => b.setAttribute("aria-pressed", String(stages[i] === s))); controls.autoRotate = false; }
 function buildChips() { const ul = document.getElementById("chips"); stages.forEach((s) => { const li = document.createElement("li"); const b = document.createElement("button"); b.setAttribute("aria-pressed", "false"); b.innerHTML = `<b>${STAGES[s.name][0]}</b>${STAGES[s.name][1]}`; b.onclick = () => selectStage(selected === s ? null : s); li.appendChild(b); ul.appendChild(li); }); }
 let partLabels = [];
 function buildPartLabels() { stages.forEach((s) => s.parts.filter((p) => p.role).forEach((p) => { const d = document.createElement("div"); d.className = "lb part"; d.innerHTML = `${p.role[0]}<small>${p.role[1]}</small>`; lbBox.appendChild(d); partLabels.push({ d, s, p }); })); }
@@ -213,10 +218,10 @@ const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 function pick(e) { ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam); if (!model) return null; const h = ray.intersectObject(model, true)[0]; if (!h) return null; let o = h.object; while (o && !STAGES[o.name]) o = o.parent; return o ? stages.find((s) => s.o === o) : null; }
 let down = null;
 renderer.domElement.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY }; controls.autoRotate = false; });
-renderer.domElement.addEventListener("pointerup", (e) => { if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return; const L = lock.visible ? pickLock(e) : null; if (L) { if (L.sub) { L.sub.p.subs.forEach((q) => (q.on = q === L.sub.s)); showPiece(L.sub.p, L.sub.s.sd); return; } if (LS.target < 0.5) { openLock(true); return; } if (L.piece) { selectPiece(LS.sel === L.piece ? null : L.piece); return; } return; } if (LS.target > 0.5) { if (LS.sel) selectPiece(null); return; } const s = pick(e); if (!s) { if (selected) selectStage(null); return; } selectStage(selected === s ? null : s); });
-renderer.domElement.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const L = lock.visible ? pickLock(e) : null; hoverPiece = L && L.piece ? L.piece : null; if (L) { renderer.domElement.style.cursor = "pointer"; hovered = null; return; } hovered = LS.target > 0.5 ? null : pick(e); renderer.domElement.style.cursor = hovered ? "pointer" : ""; });
-document.getElementById("lockbtn").addEventListener("click", () => openLock(LS.target < 0.5));
-document.getElementById("explode").addEventListener("click", () => { if (LS.target > 0.5) openLock(false); exploded = !exploded; stages.forEach((s, i) => { s.wait = i * 0.08; s.target = exploded ? 1 : 0; }); document.getElementById("xl").textContent = exploded ? "הרכבת הליבה" : "פירוק הליבה"; camTo(exploded ? { tgt: [0, 4.4, 0], dist: 22 } : { tgt: [0, 2.35, 0], dist: 9.8 }); if (!exploded) { selected = null; showStage(null); } });
+renderer.domElement.addEventListener("pointerup", (e) => { if (!down || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 6) return; if (MODE === "core") { const s = pick(e); if (!s) { if (selected) selectStage(null); return; } selectStage(selected === s ? null : s); return; } const L = pickLock(e); if (L) { if (L.sub) { L.sub.p.subs.forEach((q) => (q.on = q === L.sub.s)); showPiece(L.sub.p, L.sub.s.sd); return; } if (LS.target < 0.5) { openLock(true); return; } if (L.piece) { selectPiece(LS.sel === L.piece ? null : L.piece); return; } return; } if (LS.target > 0.5 && LS.sel) selectPiece(null); });
+renderer.domElement.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; if (MODE === "core") { hoverPiece = null; hovered = pick(e); renderer.domElement.style.cursor = hovered ? "pointer" : ""; return; } const L = pickLock(e); hoverPiece = L && L.piece ? L.piece : null; hovered = null; renderer.domElement.style.cursor = L ? "pointer" : ""; });
+document.getElementById("lockbtn").addEventListener("click", () => (MODE === "core" ? exitCore() : openLock(LS.target < 0.5)));
+document.getElementById("explode").addEventListener("click", () => { if (MODE !== "core") return; exploded = !exploded; stages.forEach((s, i) => { s.wait = i * 0.08; s.target = exploded ? 1 : 0; }); document.getElementById("xl").textContent = exploded ? "הרכבת הליבה" : "פירוק הליבה"; selected = null; document.querySelectorAll("#chips button").forEach((b) => b.setAttribute("aria-pressed", "false")); coreOverview(); camTo(exploded ? { tgt: [0, 4.4, 0], dist: 22 } : { tgt: [0, 2.35, 0], dist: 9.8 }); });
 // ---------- the padlock that holds the whole system: 15 glass tiles, one per component ----------
 const SUBS = {
   laptop: [
@@ -344,7 +349,7 @@ const GRID = [["laptop", "fw", "bff", "comms", "tower"], ["vault", "redis", "id"
 const LINKS = [["laptop", "fw", 0], ["fw", "bff", 0], ["bff", "id", 1], ["bff", "biz", 0], ["bff", "redis", 1], ["id", "redis", 1], ["id", "mgmt", 0], ["id", "comms", 0], ["comms", "tower", 0], ["biz", "tenant", 0], ["biz", "agw", 0], ["agw", "agent", 1], ["pass", "sync", 0], ["sync", "mgmt", 0], ["vault", "bff", 1], ["vault", "biz", 1]];
 const TW = 0.36, TH = 0.32, TD = 0.44, GAP = 0.022;
 circuit.wrapS = circuit.wrapT = THREE.RepeatWrapping;
-const lock = new THREE.Group(); lock.position.set(1.45, 0.95, 0.95); lock.rotation.y = 0.63; scene.add(lock);
+const lock = new THREE.Group(); lock.position.set(0, 0.95, 0.3); lock.rotation.y = 0.32; scene.add(lock);
 const tileMat = (k) => { const t = circuit.clone(); t.needsUpdate = true; t.offset.set(Math.random(), Math.random()); t.repeat.set(0.55, 0.5); return new THREE.MeshPhysicalMaterial({ color: k === "id" ? 0x2a5a8a : 0x1d63c4, metalness: 0.2, roughness: 0.05, transparent: true, opacity: 0.4, clearcoat: 1, clearcoatRoughness: 0.05, emissive: k === "id" ? 0xffa64a : 0x47c4ff, emissiveMap: t, emissiveIntensity: 3.2, envMapIntensity: 1.6, depthWrite: false }); };
 const edgeMat = (c = 0x8fe6ff) => new THREE.LineBasicMaterial({ color: c, transparent: true, opacity: 0.9 });
 const lit = (c, k = 2) => new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: k, metalness: 0.2, roughness: 0.4 });
@@ -397,11 +402,24 @@ const links = LINKS.map(([a, b, tok]) => { const m = new THREE.Mesh(new THREE.Bu
 // state
 const LS = { open: 0, target: 0, sel: null };
 const plb = document.createElement("div"); plb.id = "plabels"; document.body.appendChild(plb);
-pieces.forEach((p, i) => { const d = document.createElement("div"); d.className = "lb tile"; d.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}<small>${SYS[p.k][1]}</small>`; d.onclick = () => { if (LS.target < 0.5) { openLock(true); return; } selectPiece(LS.sel === p ? null : p); }; plb.appendChild(d); p.lb = d; });
+pieces.forEach((p, i) => { const d = document.createElement("div"); d.className = "lb tile"; d.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}<small>${SYS[p.k][1]}</small>`; d.onclick = () => { if (LS.target < 0.5) { openLock(true); return; } selectPiece(LS.sel === p ? null : p); }; plb.appendChild(d); p.lb = d; if (p.k === "id") { d.classList.add("key"); d.insertAdjacentHTML("beforeend", "<i>הליבה · כניסה פנימה</i>"); } });
 function lockView(d = 13.5) { const w = lock.localToWorld(new THREE.Vector3(0, 1.3, -0.55)); return { tgt: [w.x, w.y, w.z], dist: small() ? d * 1.35 : d }; }
-function openLock(on) { document.body.classList.toggle("lockopen", on); LS.target = on ? 1 : 0; if (!on) selectPiece(null); pieces.forEach((p, i) => (p.wait = (on ? i : 14 - i) * 0.045)); document.getElementById("ll").textContent = on ? "סגירת המנעול" : "פתיחת המנעול"; if (on) { exploded = false; stages.forEach((s) => (s.target = 0)); selected = null; showStage(null); camTo(lockView(), 1.8); } else camTo({ tgt: [0, 2.35, 0], dist: 9.8 }, 1.6); renderPieceChips(); }
+function closedView() { const w = lock.localToWorld(new THREE.Vector3(0, 0.55, 0)); return { tgt: [w.x, w.y, w.z], dist: small() ? 9.5 : 7.2 }; }
+// ---------- one story: lock -> 15 components -> component 08 (IdentityService) is the core chandelier ----------
+let MODE = "lock", coreT = 0; queueMicrotask(() => setText());
+const TXT = {
+  closed: { k: "IDENTITY & ACCESS · V2 · 15 COMPONENTS", h: "המערכת כולה, בתוך מנעול", p: "בתוך המנעול נמצאים כל 15 הרכיבים של הפתרון. פתחו אותו ולחצו על רכיב כדי לראות ממה הוא בנוי. מאחורי חור המנעול, במרכז, יושב שירות הזהות: הליבה של כל המערכת.", hint: "DRAG · SCROLL · CLICK THE LOCK" },
+  open: { k: "המנעול  ›  15 רכיבים", h: "15 רכיבים, מנעול אחד", p: "כל אריח הוא רכיב במערכת. לחצו על רכיב כדי לפרק אותו לחלקים. האריח במרכז, 08 שירות הזהות, הוא הליבה: לחיצה עליו נכנסת פנימה.", hint: "CLICK A COMPONENT" },
+  core: { k: "המנעול  ›  08 שירות הזהות  ›  הליבה", h: "ליבת הזהות", p: "זה רכיב 08 מבפנים. שבע קומות, וכל קומה עונה על שאלה אחת: מי זה, לאיזו רשות, ומה מותר לו. לחצו על קומה כדי לפרק אותה לחלקים.", hint: "DRAG · CLICK A FLOOR" },
+};
+function setText() { const st = MODE === "core" ? "core" : LS.target > 0.5 ? "open" : "closed"; const x = TXT[st]; const cr = document.getElementById("crumb"); cr.classList.toggle("he", st !== "closed"); if (st === "closed") cr.textContent = x.k; else { cr.innerHTML = st === "core" ? `<button type="button" data-go="lock">המנעול</button> › <span>08 שירות הזהות</span> › <b>הליבה</b>` : `<button type="button" data-go="close">המנעול</button> › <b>15 רכיבים</b>`; cr.querySelector("button").onclick = () => (st === "core" ? exitCore() : openLock(false)); } document.getElementById("ht").textContent = x.h; document.getElementById("hp").textContent = x.p; document.getElementById("hint").textContent = x.hint; document.body.classList.toggle("coremode", MODE === "core"); }
+function coreOverview() { const i = pieces.findIndex((q) => q.k === "id"); document.getElementById("plv").textContent = `${String(i + 1).padStart(2, "0")} / 15 · הליבה`; document.getElementById("pt").innerHTML = `שירות הזהות<small>IdentityService · Core</small>`; document.getElementById("pd").textContent = "השירות שעונה לכל המערכת על שלוש שאלות. כאן הוא מפורק לשבע קומות: לחצו על קומה כדי לראות את החלקים שלה."; panel.classList.add("on"); }
+function enterCore() { if (!model) return; MODE = "core"; if (LS.sel) { clearSubs(LS.sel); LS.sel = null; } exploded = true; selected = null; stages.forEach((s, i) => { s.wait = 0.45 + i * 0.08; s.target = 1; }); document.getElementById("ll").textContent = "חזרה למנעול"; document.getElementById("xl").textContent = "הרכבת הליבה"; document.querySelectorAll("#chips button").forEach((b) => b.setAttribute("aria-pressed", "false")); renderPieceChips(); coreOverview(); camTo({ tgt: [0, 4.4, 0], dist: small() ? 22 : 17.5 }, 2); setText(); }
+function exitCore() { MODE = "lock"; exploded = false; selected = null; stages.forEach((s) => { s.wait = 0; s.target = 0; }); showStage(null); document.getElementById("ll").textContent = "סגירת המנעול"; document.getElementById("xl").textContent = "פירוק הליבה"; renderPieceChips(); camTo(lockView(), 1.8); setText(); }
+function openLock(on) { document.body.classList.toggle("lockopen", on); LS.target = on ? 1 : 0; if (!on) selectPiece(null); pieces.forEach((p, i) => (p.wait = (on ? i : 14 - i) * 0.045)); document.getElementById("ll").textContent = on ? "סגירת המנעול" : "פתיחת המנעול"; if (on) { exploded = false; stages.forEach((s) => (s.target = 0)); selected = null; showStage(null); camTo(lockView(), 1.8); } else camTo(closedView(), 1.6); renderPieceChips(); setText(); }
 function clearSubs(p) { p.subs.forEach((s) => { p.g.remove(s.g); s.lb.remove(); }); p.subs = []; }
 function selectPiece(p) {
+  if (p && p.k === "id") { enterCore(); return; }
   if (LS.sel && LS.sel !== p) clearSubs(LS.sel);
   LS.sel = p; renderPieceChips();
   if (!p) { if (LS.target) camTo(lockView(), 1.2); showPiece(null); return; }
@@ -411,7 +429,7 @@ function selectPiece(p) {
   const wp = new THREE.Vector3(); lock.localToWorld(wp.set(0, 1.25, 1.2)); camTo({ tgt: [wp.x, wp.y, wp.z], dist: 6.4 }, 1.3);
 }
 function showPiece(p, sub) { if (!p) { panel.classList.remove("on"); return; } const [n, term, desc] = SYS[p.k]; document.getElementById("plv").textContent = sub ? `${String(pieces.indexOf(p) + 1).padStart(2, "0")} · ${n}` : `${String(pieces.indexOf(p) + 1).padStart(2, "0")} / 15`; document.getElementById("pt").innerHTML = sub ? `${sub[0]}<small>${sub[1]}</small>` : `${n}<small>${term}</small>`; document.getElementById("pd").textContent = sub ? sub[2] : desc + ` · ${(SUBS[p.k] || []).length} חלקים פנימיים: לחצו על אחד מהם.`; panel.classList.add("on"); }
-function renderPieceChips() { const ul = document.getElementById("pchips"); ul.innerHTML = ""; ul.hidden = !LS.target; document.getElementById("chips").hidden = !!LS.target; pieces.forEach((p, i) => { const li = document.createElement("li"); const b = document.createElement("button"); b.setAttribute("aria-pressed", String(LS.sel === p)); b.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}`; b.onclick = () => selectPiece(LS.sel === p ? null : p); li.appendChild(b); ul.appendChild(li); }); }
+function renderPieceChips() { const ul = document.getElementById("pchips"); ul.innerHTML = ""; ul.hidden = !LS.target || MODE === "core"; pieces.forEach((p, i) => { const li = document.createElement("li"); const b = document.createElement("button"); b.setAttribute("aria-pressed", String(LS.sel === p)); b.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}`; b.onclick = () => selectPiece(LS.sel === p ? null : p); li.appendChild(b); ul.appendChild(li); }); }
 function pickLock(e) { ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam); const hits = ray.intersectObject(lock, true); for (const h of hits) { if (h.object.isLine || h.object.isPoints || !h.object.visible) continue; if (h.object.userData.sub) return { sub: h.object.userData.sub }; if (h.object.userData.piece) return { piece: h.object.userData.piece }; if (h.object.userData.lockBody) return { body: true }; } return null; }
 const _lw = new THREE.Vector3();
 function tickLock(dt, t) {
@@ -419,7 +437,7 @@ function tickLock(dt, t) {
   const o = ease(LS.open);
   shackle.position.y = 0.85 + 0.35 * ease(Math.min(1, LS.open * 2.2)); shackle.rotation.y = -1.3 * ease(Math.min(1, Math.max(0, LS.open * 2.2 - 0.4))); shackle.children.forEach((m) => { if (m.material.opacity !== undefined) m.material.opacity = 0.42 * (1 - Math.max(0, o - 0.6) / 0.4 * 0.85); });
   keyhole.visible = o < 0.35; lockHalo.material.opacity = 0.5 * (1 - o * 0.6);
-  lock.position.y = 0.95 + Math.sin(t * 0.8) * 0.05 * (1 - o); lock.rotation.y = 0.63 + Math.sin(t * 0.4) * 0.08 * (1 - o);
+  lock.position.y = 0.95 + Math.sin(t * 0.8) * 0.05 * (1 - o); lock.rotation.y = 0.32 + Math.sin(t * 0.4) * 0.08 * (1 - o);
   const right = _lw.setFromMatrixColumn(cam.matrixWorld, 0).clone();
   pieces.forEach((p, i) => {
     if (p.wait > 0) p.wait -= dt; else p.open += Math.sign(LS.target - p.open) * Math.min(Math.abs(LS.target - p.open), dt * (still ? 100 : 0.9));
@@ -456,7 +474,7 @@ cam.position.set(6.5, 4.4, 9.5); controls.update();
 const clock = new THREE.Clock(); const _p = new THREE.Vector3(); let T = 0, xe = 0, lockFade = 1;
 function update(dt) {
   T += dt; const t = T;
-  if (intro.t >= 0 && intro.t < 1) { intro.t = Math.min(1, intro.t + dt / (still ? 0.01 : 3.2)); const u = ease(intro.t); const a0 = new THREE.Vector3(9, 8, 13), a1 = new THREE.Vector3(5.7, 3.0, 7.9); cam.position.copy(a0.lerp(a1, u)); }
+  if (intro.t >= 0 && intro.t < 1) { intro.t = Math.min(1, intro.t + dt / (still ? 0.01 : 3.2)); const u = ease(intro.t); const a0 = new THREE.Vector3(7, 6.5, 12), a1 = small() ? new THREE.Vector3(4.4, 3.0, 9.6) : new THREE.Vector3(3.1, 2.5, 6.9); cam.position.copy(a0.lerp(a1, u)); }
   if (camAnim.t < 1) { camAnim.t = Math.min(1, camAnim.t + dt / camAnim.dur); const u = ease(camAnim.t); const tg = camAnim.t0.clone().lerp(camAnim.t1, u); const off = cam.position.clone().sub(controls.target).normalize(); controls.target.copy(tg); cam.position.copy(tg).addScaledVector(off, camAnim.d0 + (camAnim.d1 - camAnim.d0) * u); }
   if (model) {
     model.rotation.y += dt * 0.08; xe += ((exploded ? 1 : 0) - xe) * Math.min(1, dt * 1.6); rig.position.y = 3.15 + 3.9 * ease(xe);
@@ -479,9 +497,9 @@ function update(dt) {
       const n = (sides[s.name] = (sides[s.name] || 0) + 1); const side = n % 2 ? 1 : -1; const R = [1.05, 0.86, 0.7, 0.56, 0.43, 0.31, 0.2][s.i] || 0.3;
       p.o.getWorldPosition(_p); const sc = 1 + (p.mv[1] - 1) * s.pe; _p.addScaledVector(right, side * (R * sc + 0.35)); _p.y += (n - 3) * 0.13; _p.project(cam);
       const lx = Math.min(innerWidth - 110, Math.max(110, (_p.x + 1) / 2 * innerWidth)); d.style.left = lx + "px"; d.style.top = ((1 - _p.y) / 2 * innerHeight) + "px"; d.style.opacity = s.pe; d.classList.toggle("l", side < 0); }); }
-  const busyView = exploded || stages.some((q) => q.open > 0.05); lockFade += ((busyView ? 0 : 1) - lockFade) * Math.min(1, dt * 3); lock.visible = lockFade > 0.02; lock.scale.setScalar(0.6 + 0.4 * lockFade);
+  lockFade += ((MODE === "core" ? 0 : 1) - lockFade) * Math.min(1, dt * 3); lock.visible = lockFade > 0.02; lock.scale.setScalar(0.6 + 0.4 * lockFade);
   bokeh.uniforms.aperture.value = 0.0022 * (1 - 0.7 * ease(xe)) * (1 - 0.6 * ease(LS.open));
-  tickLock(dt, t); rig.visible = LS.open < 0.35; plb.style.display = lock.visible ? '' : 'none';
+  tickLock(dt, t); coreT += ((MODE === "core" ? 1 : 0) - coreT) * Math.min(1, dt * (still ? 100 : 1.8)); rig.visible = coreT > 0.02; rig.scale.setScalar(0.15 + 0.85 * ease(coreT)); plb.style.display = lock.visible ? '' : 'none';
   net.pm.size = 0.2 + Math.sin(t * 1.5) * 0.04;
   controls.update();
   bokeh.uniforms.focus.value = cam.position.distanceTo(controls.target);

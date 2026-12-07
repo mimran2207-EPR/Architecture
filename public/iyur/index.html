@@ -43,10 +43,11 @@ h1{font-size:clamp(34px,5.4vw,72px);line-height:1.02;font-weight:800;margin:0 0 
 .lb.tile{transform:translate(-50%,-100%);border-radius:6px;padding:3px 9px;text-align:start;border-color:#5ee7ff55}
 .lb.tile small,.lb.sub small{display:block;font:600 9.5px var(--mono);color:var(--cyan)}
 .lb.tile b{font:600 10px var(--mono);color:var(--gold)}
-.lb.sub{border-radius:6px;padding:4px 10px;text-align:start;border-color:#ffc98a88;background:#0a0a14e6;max-width:220px;white-space:normal}
+.lb.sub{display:none!important;border-radius:6px;padding:4px 10px;text-align:start;border-color:#ffc98a88;background:#0a0a14e6;max-width:220px;white-space:normal}
 .lb.sub.on{border-color:var(--gold);box-shadow:0 0 18px -6px var(--gold)}
 #plabels{position:fixed;inset:0;pointer-events:none}.lockopen #plabels .lb.tile,.lockopen #plabels .lb.sub{pointer-events:auto;cursor:pointer}@media(hover:hover){.lockopen #plabels .lb.tile:hover,.lockopen #plabels .lb.sub:hover{border-color:#ffc98a;background:#0a1a3acc}}
 .lockcta{margin-inline-end:8px}
+.copy h1,.copy p{transition:opacity .35s cubic-bezier(.23,1,.32,1)}.pieceopen .copy h1,.pieceopen .copy #hp{opacity:0}.pieceopen .copy::before{opacity:.4}
 @media(min-width:761px){.copy{position:relative;isolation:isolate}.copy::before{content:"";position:absolute;inset:-90px -120px -70px -70px;background:radial-gradient(closest-side,#02081af2 35%,#02081a00);z-index:-1;pointer-events:none}}
 .kicker.he{direction:rtl;text-align:start;font:600 13px var(--mono);letter-spacing:0;color:#9fb6d6}.kicker.he b{color:var(--gold)}.kicker button{all:unset;pointer-events:auto;cursor:pointer;color:var(--cyan);text-decoration:underline;text-underline-offset:3px}.kicker button:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .lb.tile.key{border-color:var(--gold);box-shadow:0 0 22px -6px var(--gold)}.lb.tile i{display:block;font:600 10px var(--mono);font-style:normal;color:var(--gold)}
@@ -436,16 +437,90 @@ function coreOverview() { const i = pieces.findIndex((q) => q.k === "id"); docum
 function enterCore() { if (!model) return; MODE = "core"; if (LS.sel) { clearSubs(LS.sel); LS.sel = null; } exploded = true; selected = null; stages.forEach((s, i) => { s.wait = 0.45 + i * 0.08; s.target = 1; }); document.getElementById("ll").textContent = "חזרה למנעול"; document.getElementById("xl").textContent = "הרכבת הליבה"; document.querySelectorAll("#chips button").forEach((b) => b.setAttribute("aria-pressed", "false")); renderPieceChips(); coreOverview(); camTo({ tgt: [0, 2.1, 0], dist: small() ? 14 : 11 }, 2); setText(); }
 function exitCore() { MODE = "lock"; exploded = false; selected = null; stages.forEach((s) => { s.wait = 0; s.target = 0; }); showStage(null); document.getElementById("ll").textContent = "סגירת המנעול"; document.getElementById("xl").textContent = "פירוק הליבה"; renderPieceChips(); camTo(lockView(), 1.8); setText(); }
 function openLock(on) { document.body.classList.toggle("lockopen", on); LS.target = on ? 1 : 0; if (!on) selectPiece(null); pieces.forEach((p, i) => (p.wait = (on ? i : 14 - i) * 0.045)); document.getElementById("ll").textContent = on ? "סגירת המנעול" : "פתיחת המנעול"; if (on) { exploded = false; stages.forEach((s) => (s.target = 0)); selected = null; showStage(null); camTo(lockView(), 1.8); } else camTo(closedView(), 1.6); renderPieceChips(); setText(); }
-function clearSubs(p) { p.subs.forEach((s) => { p.g.remove(s.g); s.lb.remove(); }); p.subs = []; }
+function clearSubs(p) { p.subs.forEach((s) => { p.g.remove(s.g); s.lb.remove(); }); p.subs = []; if (p.flow) { lock.remove(p.flow.g); p.flow = null; } }
+// ---------- process path: the parts of an opened piece, in order, joined by flowing arrows ----------
+const SEL_AT = new THREE.Vector3(0, 1.95, 1.2), SUB_K = 1.85, COL = 0.8, ROW = 0.58, CW = 0.31 * SUB_K, CH = 0.19 * SUB_K;
+function subGrid(n) { const m = small() ? 2 : 3; const cols = n <= m ? n : m; return { cols, rows: Math.ceil(n / cols) }; }
+function subOffset(j, n) { const { cols } = subGrid(n); const r = Math.floor(j / cols), c = j % cols; const inRow = Math.min(cols, n - r * cols); const half = (inRow - 1) / 2; const x = r % 2 === 0 ? (half - c) * COL : (c - half) * COL; return new THREE.Vector3(x, -0.66 - r * ROW, 0.3); }
+const arrowMat = (c) => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false });
+function buildFlow(p) {
+  const n = p.subs.length; if (!n) return; const g = new THREE.Group(); lock.add(g); const segs = [];
+  const at = (j) => SEL_AT.clone().add(subOffset(j, n));
+  const edge = (a, b, j) => { const d = b.clone().sub(a); const hx = Math.abs(d.x) > Math.abs(d.y); const off = hx ? new THREE.Vector3(Math.sign(d.x) * (CW / 2 + 0.03), 0, 0) : new THREE.Vector3(0, Math.sign(d.y) * (CH / 2 + 0.03), 0); return [a.clone().add(off), b.clone().sub(off)]; };
+  // from the piece into the first part, then part to part
+  const pts = [[SEL_AT.clone().add(new THREE.Vector3(0, -0.36 * (1 + 0.4 + 0.55) * 0.5 - 0.02, 0.3)), at(0).add(new THREE.Vector3(0, CH / 2 + 0.03, 0))]];
+  for (let j = 0; j < n - 1; j++) pts.push(edge(at(j), at(j + 1), j));
+  pts.forEach(([a, b], k) => {
+    const len = a.distanceTo(b); if (len < 0.02) return; const dir = b.clone().sub(a).normalize();
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, Math.max(0.01, len - 0.07), 8), arrowMat(0x5ee7ff)); shaft.position.copy(a).addScaledVector(dir, (len - 0.07) / 2); shaft.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); g.add(shaft);
+    const head = new THREE.Mesh(new THREE.ConeGeometry(0.035, 0.08, 14), arrowMat(0xffc98a)); head.position.copy(b).addScaledVector(dir, -0.04); head.quaternion.copy(shaft.quaternion); g.add(head);
+    const pulse = new THREE.Sprite(new THREE.SpriteMaterial({ map: dotTex, color: 0xbff4ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); pulse.scale.setScalar(0.09); g.add(pulse);
+    segs.push({ a, b, shaft, head, pulse, k });
+  });
+  p.flow = { g, segs, t: 0 };
+}
+function tickFlow(p, dt, t) { const f = p.flow; f.t = Math.min(1, f.t + dt * 1.2); f.segs.forEach((sg) => { const v = ease(Math.max(0, Math.min(1, f.t * 2.2 - 0.6 - sg.k * 0.12))); sg.shaft.material.opacity = 0.75 * v; sg.head.material.opacity = 0.95 * v; const u = (t * 0.7 - sg.k * 0.35) % 1; const w = u < 0 ? u + 1 : u; sg.pulse.position.lerpVectors(sg.a, sg.b, w); sg.pulse.material.opacity = v * Math.sin(w * Math.PI); }); }
+
+
+// ---------- sub-part faces: the name, the professional term and a symbol, printed on the cube itself ----------
+const ICONS = {
+  screen(x) { x.strokeRect(-70, -52, 140, 92); x.beginPath(); x.moveTo(-30, 62); x.lineTo(30, 62); x.moveTo(0, 40); x.lineTo(0, 62); x.stroke(); [-40, -10, 20].forEach((v) => x.fillRect(v, -14, 18, 18)); },
+  cookie(x) { x.beginPath(); x.arc(0, 0, 62, 0.35, Math.PI * 2 - 0.1); x.lineTo(40, -10); x.closePath(); x.stroke(); [[-22, -18], [12, 22], [-18, 28], [24, -6]].forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 8, 0, 7); x.fill(); }); },
+  key(x) { x.beginPath(); x.arc(-34, 0, 30, 0, 7); x.stroke(); x.beginPath(); x.moveTo(-4, 0); x.lineTo(70, 0); x.moveTo(48, 0); x.lineTo(48, 24); x.moveTo(66, 0); x.lineTo(66, 18); x.stroke(); },
+  nokey(x) { ICONS.key(x); x.strokeStyle = "#ff8a7a"; x.beginPath(); x.moveTo(-70, 60); x.lineTo(70, -60); x.stroke(); },
+  shield(x) { x.beginPath(); x.moveTo(0, -66); x.lineTo(56, -42); x.quadraticCurveTo(56, 34, 0, 66); x.quadraticCurveTo(-56, 34, -56, -42); x.closePath(); x.stroke(); x.beginPath(); x.moveTo(-22, 2); x.lineTo(-4, 20); x.lineTo(26, -16); x.stroke(); },
+  door(x) { x.strokeRect(-40, -66, 80, 132); x.beginPath(); x.arc(22, 4, 7, 0, 7); x.fill(); x.beginPath(); x.moveTo(-70, 66); x.lineTo(70, 66); x.stroke(); },
+  db(x) { x.beginPath(); x.ellipse(0, -46, 56, 18, 0, 0, 7); x.stroke(); x.beginPath(); x.moveTo(-56, -46); x.lineTo(-56, 46); x.ellipse(0, 46, 56, 18, 0, Math.PI, 0, true); x.lineTo(56, -46); x.stroke(); x.beginPath(); x.ellipse(0, 0, 56, 18, 0, 0, Math.PI); x.stroke(); },
+  bolt(x) { x.beginPath(); x.moveTo(14, -68); x.lineTo(-40, 8); x.lineTo(0, 8); x.lineTo(-14, 68); x.lineTo(42, -12); x.lineTo(2, -12); x.closePath(); x.stroke(); },
+  mail(x) { x.strokeRect(-66, -42, 132, 84); x.beginPath(); x.moveTo(-66, -42); x.lineTo(0, 12); x.lineTo(66, -42); x.stroke(); },
+  phone(x) { x.strokeRect(-36, -66, 72, 132); x.beginPath(); x.arc(0, 48, 7, 0, 7); x.fill(); x.fillRect(-14, -54, 28, 6); },
+  vault(x) { x.strokeRect(-62, -58, 124, 116); x.beginPath(); x.arc(0, 0, 32, 0, 7); x.stroke(); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.6; x.beginPath(); x.moveTo(Math.cos(a) * 10, Math.sin(a) * 10); x.lineTo(Math.cos(a) * 32, Math.sin(a) * 32); x.stroke(); } },
+  lock(x) { x.strokeRect(-48, -6, 96, 72); x.beginPath(); x.arc(0, -6, 32, Math.PI, 0); x.stroke(); x.beginPath(); x.arc(0, 26, 9, 0, 7); x.fill(); },
+  user(x) { x.beginPath(); x.arc(0, -28, 28, 0, 7); x.stroke(); x.beginPath(); x.arc(0, 66, 58, Math.PI, 0); x.stroke(); },
+  building(x) { x.strokeRect(-50, -60, 100, 126); for (let r = 0; r < 4; r++) for (let c = 0; c < 3; c++) x.fillRect(-36 + c * 28, -46 + r * 26, 16, 14); },
+  sync(x) { x.beginPath(); x.arc(0, 0, 52, 0.3, Math.PI - 0.3); x.stroke(); x.beginPath(); x.arc(0, 0, 52, Math.PI + 0.3, -0.3); x.stroke(); [[48, 22, 1], [-48, -22, -1]].forEach(([a, b, d]) => { x.beginPath(); x.moveTo(a - 18 * d, b); x.lineTo(a, b + 18 * d); x.lineTo(a + 14 * d, b - 6 * d); x.stroke(); }); },
+  list(x) { for (let i = 0; i < 4; i++) { x.beginPath(); x.arc(-52, -45 + i * 30, 7, 0, 7); x.fill(); x.fillRect(-32, -50 + i * 30, 90, 10); } },
+  clock(x) { x.beginPath(); x.arc(0, 0, 62, 0, 7); x.stroke(); x.beginPath(); x.moveTo(0, -38); x.lineTo(0, 0); x.lineTo(28, 18); x.stroke(); },
+  code(x) { x.beginPath(); x.moveTo(-30, -44); x.lineTo(-66, 0); x.lineTo(-30, 44); x.moveTo(30, -44); x.lineTo(66, 0); x.lineTo(30, 44); x.moveTo(14, -56); x.lineTo(-14, 56); x.stroke(); },
+  chip(x) { x.strokeRect(-44, -44, 88, 88); x.strokeRect(-18, -18, 36, 36); for (let i = -1; i <= 1; i++) [[-44, -64], [44, 64]].forEach(([a, b]) => { x.beginPath(); x.moveTo(i * 22, a); x.lineTo(i * 22, b); x.moveTo(a, i * 22); x.lineTo(b, i * 22); x.stroke(); }); },
+  dice(x) { x.strokeRect(-56, -56, 112, 112); [[-26, -26], [26, 26], [0, 0], [26, -26], [-26, 26]].forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 10, 0, 7); x.fill(); }); },
+  check(x) { x.beginPath(); x.arc(0, 0, 62, 0, 7); x.stroke(); x.beginPath(); x.moveTo(-28, 2); x.lineTo(-6, 26); x.lineTo(32, -22); x.stroke(); },
+  gauge(x) { x.beginPath(); x.arc(0, 22, 62, Math.PI, 0); x.stroke(); x.beginPath(); x.moveTo(0, 22); x.lineTo(36, -18); x.stroke(); },
+  network(x) { const P = [[0, -54], [-54, 40], [54, 40], [0, 6]]; x.beginPath(); [[0, 3], [1, 3], [2, 3], [0, 1], [1, 2], [2, 0]].forEach(([a, b]) => { x.moveTo(...P[a]); x.lineTo(...P[b]); }); x.stroke(); P.forEach(([a, b]) => { x.beginPath(); x.arc(a, b, 13, 0, 7); x.fill(); }); },
+};
+const ICON_RULES = [[/no access token|no credentials|בלי/i, "nokey"], [/cookie|עוגי/i, "cookie"], [/login|\bui\b|browser|screen|מסך|form/i, "screen"], [/token|jwt|אסימון|sign|חתום/i, "key"], [/waf|firewall|ingress|חומת|filter|block|protect/i, "shield"], [/bff|door|דלת|gateway|proxy|שער/i, "door"], [/redis|cache|memory|זיכרון|ttl/i, "bolt"], [/sms|phone/i, "phone"], [/mail|smtp|comms|notif|הודע|deliver|send/i, "mail"], [/vault|secret|סוד|כספת/i, "vault"], [/tls|https|encrypt|lock|הצפנ/i, "lock"], [/user|identity|who|מי זה|משתמש/i, "user"], [/tenant|authority|רשות|municip/i, "building"], [/sync|replic|סנכרון/i, "sync"], [/audit|log|record|רשומ|יומן/i, "list"], [/expir|time|ttl|זמן|schedule|job|background/i, "clock"], [/api|endpoint|service|code|query|sql/i, "code"], [/agent|local|runtime|on-prem/i, "chip"], [/random|אקראי/i, "dice"], [/verif|valid|check|בודק|אימות/i, "check"], [/rate|limit|throttl|quota/i, "gauge"], [/db|database|postgres|sql|מסד|table/i, "db"]];
+const iconFor = (sd) => { const t = sd[1] + " " + sd[0]; for (const [re, k] of ICON_RULES) if (re.test(t)) return k; return "network"; };
+function wrapLines(x, text, max) { const words = text.split(" "); const lines = []; let cur = ""; for (const w of words) { const t = cur ? cur + " " + w : w; if (x.measureText(t).width > max && cur) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur); return lines; }
+function faceTexture(sd, num, gold) {
+  const W = 1024, H = 616, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d");
+  const rr = (a, b, w, h, r) => { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); };
+  const acc = gold ? "#ffc98a" : "#8fe6ff";
+  rr(8, 8, W - 16, H - 16, 56); const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "#0d2a63"); g.addColorStop(1, "#06122e"); x.fillStyle = g; x.fill();
+  x.save(); x.clip(); x.globalAlpha = 0.12; x.strokeStyle = acc; x.lineWidth = 2; for (let i = 0; i < W; i += 48) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, H); x.stroke(); } for (let j = 0; j < H; j += 48) { x.beginPath(); x.moveTo(0, j); x.lineTo(W, j); x.stroke(); } x.restore();
+  rr(8, 8, W - 16, H - 16, 56); x.lineWidth = 12; x.strokeStyle = acc; x.shadowColor = acc; x.shadowBlur = 24; x.stroke(); x.shadowBlur = 0;
+  // symbol, in its own ring, on the start (right) side
+  x.save(); x.translate(W - 170, H / 2 - 10); x.beginPath(); x.arc(0, 0, 118, 0, 7); x.fillStyle = "#020a1c"; x.fill(); x.lineWidth = 6; x.strokeStyle = acc + "aa"; x.stroke();
+  x.strokeStyle = acc; x.fillStyle = acc; x.lineWidth = 11; x.lineCap = "round"; x.lineJoin = "round"; x.shadowColor = acc; x.shadowBlur = 18; (ICONS[iconFor(sd)] || ICONS.network)(x); x.restore();
+  // number
+  x.font = "700 40px 'JetBrains Mono', monospace"; x.fillStyle = acc; x.textAlign = "left"; x.direction = "ltr"; x.fillText(String(num).padStart(2, "0"), 48, 76);
+  // the name, big and bold, and the professional term under it
+  const tx = W - 330; x.direction = "rtl"; x.textAlign = "right"; x.fillStyle = "#ffffff"; let fs = 104; x.font = `800 ${fs}px Heebo, Arial, sans-serif`; let L = wrapLines(x, sd[0], 620); if (L.length > 2) { fs = 84; x.font = `800 ${fs}px Heebo, Arial, sans-serif`; L = wrapLines(x, sd[0], 620); }
+  const terms = sd[1].split(" · "); x.font = "700 58px 'JetBrains Mono', monospace"; const T = [].concat(...terms.map((t) => wrapLines(x, t, 600))).slice(0, 3);
+  const blockH = L.length * fs * 1.05 + 26 + T.length * 68; let y = H / 2 - blockH / 2 + fs * 0.85;
+  x.font = `800 ${fs}px Heebo, Arial, sans-serif`; x.shadowColor = "#000"; x.shadowBlur = 12; L.forEach((l) => { x.fillText(l, tx, y); y += fs * 1.05; }); y += 26 - fs * 0.05 + 38;
+  x.direction = "ltr"; x.font = "700 58px 'JetBrains Mono', monospace"; x.fillStyle = acc; T.forEach((t) => { x.fillText(t, tx, y); y += 68; });
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = renderer.capabilities.getMaxAnisotropy(); return t;
+}
+const FACE_GEO = new THREE.PlaneGeometry(0.3, 0.18);
 function selectPiece(p) {
   if (p && p.k === "id") { enterCore(); return; }
   if (LS.sel && LS.sel !== p) clearSubs(LS.sel);
-  LS.sel = p; renderPieceChips();
+  LS.sel = p; document.body.classList.toggle("pieceopen", !!p); renderPieceChips();
   if (!p) { if (LS.target) camTo(lockView(), 1.2); showPiece(null); return; }
   // its sub-parts: small glass chips fanned around it, each with its own label
-  const list = SUBS[p.k] || []; p.subs = list.map((sd, j) => { const g = new THREE.Group(); p.g.add(g); const m = new THREE.Mesh(new RoundedBoxGeometry(0.2, 0.12, 0.05, 2, 0.02), tileMat(p.k)); m.material.emissiveIntensity = 2.2; g.add(m); g.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry, 30), edgeMat(0xffc98a))); g.scale.setScalar(0.001); const d = document.createElement("div"); d.className = "lb sub"; d.innerHTML = `${sd[0]}<small>${sd[1]}</small>`; plb.appendChild(d); const s = { g, m, lb: d, sd, j, n: list.length, t: 0 }; m.userData.sub = { p, s }; d.onclick = () => { p.subs.forEach((q) => (q.on = q === s)); showPiece(p, sd); }; return s; });
-  showPiece(p);
-  const wp = new THREE.Vector3(); lock.localToWorld(wp.set(0, 1.25, 1.2)); camTo({ tgt: [wp.x, wp.y, wp.z], dist: 6.4 }, 1.3);
+  const list = SUBS[p.k] || []; p.subs = list.map((sd, j) => { const g = new THREE.Group(); p.g.add(g); const m = new THREE.Mesh(new RoundedBoxGeometry(0.31, 0.19, 0.045, 3, 0.03), tileMat(p.k)); m.material.emissiveIntensity = 1.2; g.add(m); const face = new THREE.Mesh(FACE_GEO, new THREE.MeshBasicMaterial({ map: faceTexture(sd, j + 1, p.k === "id"), transparent: true, toneMapped: false })); face.position.z = 0.0235; face.renderOrder = 2; g.add(face); g.scale.setScalar(0.001); const d = document.createElement("div"); d.className = "lb sub"; d.innerHTML = `${sd[0]}<small>${sd[1]}</small>`; plb.appendChild(d); const s = { g, m, face, lb: d, sd, j, n: list.length, t: 0 }; m.userData.sub = { p, s }; face.userData.sub = { p, s }; d.onclick = () => { p.subs.forEach((q) => (q.on = q === s)); showPiece(p, sd); }; return s; });
+  buildFlow(p); showPiece(p);
+  const n = p.subs.length, rows = n ? subGrid(n).rows : 0; const wp = new THREE.Vector3(); lock.localToWorld(wp.set(0, SEL_AT.y - 0.33 - rows * ROW * 0.45, SEL_AT.z)); camTo({ tgt: [wp.x, wp.y, wp.z], dist: small() ? 10.5 : 8.8 }, 1.3);
 }
 function showPiece(p, sub) { if (!p) { panel.classList.remove("on"); return; } const [n, term, desc] = SYS[p.k]; document.getElementById("plv").textContent = sub ? `${String(pieces.indexOf(p) + 1).padStart(2, "0")} · ${n}` : `${String(pieces.indexOf(p) + 1).padStart(2, "0")} / 15`; document.getElementById("pt").innerHTML = sub ? `${sub[0]}<small>${sub[1]}</small>` : `${n}<small>${term}</small>`; document.getElementById("pd").textContent = sub ? sub[2] : desc + ` · ${(SUBS[p.k] || []).length} חלקים פנימיים: לחצו על אחד מהם.`; panel.classList.add("on"); }
 function renderPieceChips() { const ul = document.getElementById("pchips"); ul.innerHTML = ""; ul.hidden = !LS.target || MODE === "core"; pieces.forEach((p, i) => { const li = document.createElement("li"); const b = document.createElement("button"); b.setAttribute("aria-pressed", String(LS.sel === p)); b.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}`; b.onclick = () => selectPiece(LS.sel === p ? null : p); li.appendChild(b); ul.appendChild(li); }); }
@@ -463,14 +538,15 @@ function tickLock(dt, t) {
     p.sel += ((LS.sel === p ? 1 : 0) - p.sel) * Math.min(1, dt * 4); p.hover += ((hoverPiece === p ? 1 : 0) - p.hover) * Math.min(1, dt * 10);
     const e = ease(p.open), s = ease(p.sel), dim = LS.sel && LS.sel !== p ? 1 : 0;
     p.g.position.copy(p.home).lerp(p.away, e); p.g.position.y += Math.sin(t * 1.1 + i) * 0.03 * e;
-    if (s > 0.001) p.g.position.lerp(new THREE.Vector3(0, 1.25, 1.2), s);
+    if (s > 0.001) p.g.position.lerp(SEL_AT, s);
     if (dim) { p.g.position.z -= 1.6; p.g.position.y -= 0.3; }
     p.g.rotation.y = -(p.c - 2) * 0.42 * e * (1 - s) + Math.sin(t * 0.5 + i) * 0.12 * e * (1 - s);
-    const sc = 1 + 0.4 * e + 1.1 * s + 0.08 * p.hover - (dim ? 0.3 : 0) * e; p.g.scale.setScalar(sc);
+    const sc = 1 + 0.4 * e + 0.55 * s + 0.08 * p.hover - (dim ? 0.3 : 0) * e; p.g.scale.setScalar(sc);
     p.shell.material.opacity = 0.4 - 0.16 * e - (dim ? 0.18 : 0); p.ed.material.opacity = dim ? 0.25 : 0.9; p.icon.visible = !dim; p.shell.material.emissiveIntensity = 3.2 - 1.6 * e + 1.2 * p.hover;
     p.icon.scale.setScalar(Math.max(0.001, ease(Math.max(0, e - 0.3) / 0.7)) * (1 + 0.15 * s)); p.icon.rotation.y = t * 0.6 * e;
     // sub-parts orbit the chosen piece
-    p.subs.forEach((q) => { q.t = Math.min(1, q.t + dt * 1.4); const a = (q.j / q.n) * Math.PI * 2 + Math.PI / 2; const r = 0.42; q.g.position.set(Math.cos(a) * r, Math.sin(a) * r * 0.72, 0.32); q.g.scale.setScalar(Math.max(0.001, ease(Math.max(0, q.t - q.j * 0.08)) / sc * 2.1)); q.g.rotation.y = Math.sin(t + q.j) * 0.2; });
+    p.subs.forEach((q) => { q.t = Math.min(1, q.t + dt * 1.4); const o = subOffset(q.j, q.n); q.g.position.copy(o).divideScalar(sc); q.g.position.y += Math.sin(t * 1.3 + q.j) * 0.008; q.g.scale.setScalar(Math.max(0.001, ease(Math.max(0, q.t - q.j * 0.08)) / sc * SUB_K * (q.on ? 1.1 : 1))); if (q.face) q.face.material.color.setScalar(q.on ? 1.3 : 1); q.g.rotation.y = Math.sin(t * 0.6 + q.j) * 0.06; });
+    if (p.flow) tickFlow(p, dt, t);
     // tile labels
     const show = e > 0.6 && !LS.sel; p.g.getWorldPosition(_lw); _lw.y += 0.2 * sc + 0.05; _lw.project(cam); p.lb.style.left = (_lw.x + 1) / 2 * innerWidth + "px"; p.lb.style.top = (1 - _lw.y) / 2 * innerHeight + "px"; p.lb.style.opacity = show && _lw.z < 1 ? 1 : 0; p.lb.classList.toggle("on", p.hover > 0.5);
     p.subs.forEach((q) => { q.g.getWorldPosition(_lw); const side = Math.cos((q.j / q.n) * Math.PI * 2 + Math.PI / 2) >= 0 ? 1 : -1; _lw.addScaledVector(right, side * 0.32); _lw.project(cam); q.lb.style.left = Math.min(innerWidth - 120, Math.max(120, (_lw.x + 1) / 2 * innerWidth)) + "px"; q.lb.style.top = (1 - _lw.y) / 2 * innerHeight + "px"; q.lb.style.opacity = q.t > 0.6 ? 1 : 0; q.lb.classList.toggle("l", side < 0); q.lb.classList.toggle("on", q.on); });

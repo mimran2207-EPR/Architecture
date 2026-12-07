@@ -1,4 +1,5 @@
 import * as React from "react";
+import "./legacy/museum.css";
 
 import { stages, purposeFor, people } from "./pages/people/peopleData.js";
 import { routes } from "./router.js";

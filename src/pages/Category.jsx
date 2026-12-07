@@ -1,39 +1,34 @@
-import { Breadcrumbs, ConceptTile, NotFound } from "../components/Layout.jsx";
-import { categoryById, conceptsInCategory } from "../data/content.js";
+import { Breadcrumbs, ConceptCard, NotFound, PageHead, useDocumentTitle } from "../components/ui.jsx";
+import { categories, categoryById, conceptsInCategory } from "../data/content.js";
 import { routes } from "../router.js";
+import { useSeenConcepts } from "../storage.js";
 
 export function CategoryPage({ id }) {
-  const e = categoryById.get(id);
-  if (!e) {
-    return <NotFound />;
-  }
-  const i = conceptsInCategory(id);
+  const category = categoryById.get(id);
+  const [seen] = useSeenConcepts();
+  useDocumentTitle(category?.name);
+  if (!category) return <NotFound />;
+  const list = conceptsInCategory(id);
+  const read = list.filter((c) => seen.has(c.id)).length;
   return (
-    <div className="container page">
-      <Breadcrumbs
-        items={[
-          {
-            label: "דף הבית",
-            to: routes.home,
-          },
-          {
-            label: e.name,
-          },
-        ]}
-      />
-      <header className="page-head">
-        <span className="page-icon" aria-hidden>
-          {e.icon}
-        </span>
-        <div>
-          <h1>{e.name}</h1>
-          <p className="lead">{e.blurb}</p>
-        </div>
-      </header>
-      <ul className="tile-grid">
-        {i.map((r) => (
-          <li key={r.id}>
-            <ConceptTile c={r} />
+    <div className="wrap page">
+      <Breadcrumbs items={[{ label: "כל הנושאים", to: routes.topics }, { label: category.name }]} />
+      <nav className="cat-tabs" aria-label="נושאים">
+        {categories.map((c) => (
+          <a key={c.id} href={routes.category(c.id)} aria-current={c.id === id ? "page" : undefined}>
+            {c.name}
+          </a>
+        ))}
+      </nav>
+      <PageHead title={category.name} lead={category.blurb}>
+        <p className="muted" style={{ marginTop: 8, fontSize: "0.98rem" }}>
+          {list.length} מושגים{read > 0 && ` · קראת ${read}`}
+        </p>
+      </PageHead>
+      <ul className="card-grid">
+        {list.map((c) => (
+          <li key={c.id}>
+            <ConceptCard concept={c} seen={seen.has(c.id)} />
           </li>
         ))}
       </ul>

@@ -1,4 +1,6 @@
 import * as React from "react";
+import "../legacy/journey.css";
+import "../legacy/people.css";
 import { stopAudio } from "../audio.js";
 import { conceptById } from "../data/content.js";
 import { JourneyScene } from "./scene.js";

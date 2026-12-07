@@ -1,169 +1,160 @@
 import * as React from "react";
-import { AskButton } from "./ask/Ask.jsx";
-import { setCurrentConcept } from "./ask/askContext.js";
-import { SiteFooter, SiteHeader } from "./components/Layout.jsx";
-import { SpiralBackground } from "./components/SpiralBackground.jsx";
-import { categoryById, conceptById } from "./data/content.js";
-import { FocusHome } from "./focus/FocusHome.jsx";
-import { LearnPage } from "./focus/Learn.jsx";
-import { JourneyPage } from "./journey/Journey.jsx";
+import { SiteFooter, SiteHeader } from "./components/Header.jsx";
+import { SearchDialog } from "./components/SearchDialog.jsx";
+import { NotFound } from "./components/ui.jsx";
+import { FocusHome } from "./pages/learn/FocusHome.jsx";
+import { LearnPage } from "./pages/learn/Learn.jsx";
 import { CategoryPage } from "./pages/Category.jsx";
 import { ConceptPage } from "./pages/Concept.jsx";
-import { FilmPage } from "./pages/Film.jsx";
 import { GlossaryPage } from "./pages/Glossary.jsx";
 import { HomePage } from "./pages/Home.jsx";
 import { PathPage } from "./pages/Path.jsx";
-import { PeoplePage } from "./pages/people/People.jsx";
-import { QuizPage } from "./pages/Quiz.jsx";
-import { IyurPage } from "./pages/Iyur.jsx";
-import { ResidentPage } from "./pages/Resident.jsx";
 import { SolutionPage } from "./pages/solution/Solution.jsx";
+import { TopicsPage } from "./pages/Topics.jsx";
+import { FilmPage, ResidentPage } from "./pages/watch/Videos.jsx";
+import { IyurPage } from "./pages/watch/Iyur.jsx";
+import { WatchPage } from "./pages/watch/Watch.jsx";
 import { useRoute } from "./router.js";
-import { stopSpeaking } from "./speech.js";
+import { stopAudio } from "./audio.js";
 
-export const RELOAD_KEY = "x3d-reloaded";
-
-export const RELOAD_WINDOW_MS = 60000; /* 6e4 */
-
-export /* 6e4 */
-class ChunkLoadError extends Error {}
-
-export function lazyWithReload(o) {
+// Heavy pages load only when opened. If a chunk is missing because the site was
+// redeployed while the tab was open, reload once (at most once a minute).
+const RELOAD_KEY = "x3d-reloaded";
+function lazyWithReload(load) {
   return React.lazy(() =>
-    o().catch(() => {
-      let e;
+    load().catch((err) => {
+      let last = null;
       try {
-        e = Number(sessionStorage.getItem(RELOAD_KEY)) || null;
-      } catch {
-        throw new ChunkLoadError();
-      }
-      if (e === null || Date.now() - e > RELOAD_WINDOW_MS) {
-        try {
+        last = Number(sessionStorage.getItem(RELOAD_KEY)) || null;
+        if (last === null || Date.now() - last > 60000) {
           sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
-        } catch {
-          throw new ChunkLoadError();
+          location.reload();
+          return new Promise(() => {});
         }
-        location.reload();
-        return new Promise(() => {});
+      } catch {
+        /* storage blocked: fall through to the error screen */
       }
-      throw new ChunkLoadError();
+      throw err;
     }),
   );
 }
 
-export class ExplorerErrorBoundary extends React.Component {
-  state = {
-    failed: false,
-  };
+const Explorer3D = lazyWithReload(() => import("./Explorer3D.jsx"));
+const Museum = lazyWithReload(() => import("./Museum.jsx"));
+const JourneyPage = lazyWithReload(() => import("./journey/Journey.jsx").then((m) => ({ default: m.JourneyPage })));
+const PeoplePage = lazyWithReload(() => import("./pages/people/People.jsx").then((m) => ({ default: m.PeoplePage })));
+
+class LoadBoundary extends React.Component {
+  state = { failed: false };
   static getDerivedStateFromError() {
-    return {
-      failed: true,
-    };
+    return { failed: true };
   }
   render() {
-    return this.state.failed ? (
-      <div className="container page x3d-notice-page">
-        <p>לא הצלחנו לטעון את ההדמיה. ייתכן שהאתר התעדכן בזמן שהדף היה פתוח.</p>
-        <button
-          type="button"
-          className="x3d-btn"
-          onClick={() => location.reload()}
-        >
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div className="wrap page">
+        <h1>לא הצלחנו לטעון את הדף</h1>
+        <p className="lead">ייתכן שהאתר התעדכן בזמן שהדף היה פתוח. טעינה מחדש בדרך כלל פותרת את זה.</p>
+        <button type="button" className="btn btn-primary" onClick={() => location.reload()}>
           טעינה מחדש
         </button>
       </div>
-    ) : (
-      this.props.children
     );
   }
 }
 
-export const Museum = React.lazy(() => import("./Museum.jsx"));
+const IMMERSIVE = new Set(["learn", "journey", "gallery"]);
 
-export const Explorer3D = lazyWithReload(() => import("./Explorer3D.jsx"));
-
-export const SITE_TITLE = "טכנולוגיה בגובה העיניים";
+function Page({ route }) {
+  switch (route.page) {
+    case "home":
+      return <HomePage />;
+    case "solution":
+      return <SolutionPage />;
+    case "topics":
+      return <TopicsPage />;
+    case "category":
+      return <CategoryPage id={route.id} key={route.id} />;
+    case "concept":
+      return <ConceptPage id={route.id} key={route.id} />;
+    case "path":
+      return <PathPage />;
+    case "glossary":
+      return <GlossaryPage />;
+    case "focus":
+      return <FocusHome />;
+    case "learn":
+      return <LearnPage />;
+    case "watch":
+      return <WatchPage />;
+    case "iyur":
+      return <IyurPage />;
+    case "film":
+      return <FilmPage />;
+    case "resident":
+      return <ResidentPage />;
+    case "explore":
+      return <Explorer3D />;
+    case "journey":
+      return <JourneyPage />;
+    case "people":
+      return <PeoplePage />;
+    case "gallery":
+      return <Museum />;
+    default:
+      return <NotFound />;
+  }
+}
 
 export function App() {
-  const o = useRoute();
-  const e =
-    o.page === "focus" ||
-    o.page === "learn" ||
-    o.page === "journey" ||
-    o.page === "quiz" ||
-    o.page === "gallery";
+  const route = useRoute();
+  const [searchOpen, setSearchOpen] = React.useState(false);
+  const immersive = IMMERSIVE.has(route.page);
+
   React.useEffect(() => {
-    const i =
-      o.page === "concept"
-        ? conceptById.get(o.id)?.name
-        : o.page === "category"
-          ? categoryById.get(o.id)?.name
-          : o.page === "path"
-            ? "מסלול למתחילים"
-            : o.page === "glossary"
-              ? "מילון מהיר"
-              : o.page === "people"
-                ? "המומחים"
-                : o.page === "iyur"
-                  ? "איור: המערכת בתוך מנעול"
-                  : o.page === "gallery"
-                  ? "האנשים שבנו את העתיד"
-                  : o.page === "home"
-                    ? "כל הנושאים"
-                    : undefined;
-    document.title = i ? `${i} · ${SITE_TITLE}` : SITE_TITLE;
-    stopSpeaking();
-    if (o.page !== "concept" && o.page !== "learn") {
-      setCurrentConcept(null);
-    }
-  }, [o]);
+    stopAudio();
+  }, [route]);
+
+  React.useEffect(() => {
+    document.body.classList.toggle("is-immersive", immersive);
+  }, [immersive]);
+
+  // "/" opens the concept search from anywhere except while typing.
+  React.useEffect(() => {
+    const onKey = (e) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable;
+      if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    const onOpen = () => setSearchOpen(true);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("open-search", onOpen);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("open-search", onOpen);
+    };
+  }, []);
+
   return (
     <>
-      {o.page !== "journey" && o.page !== "gallery" && (
-        <SpiralBackground hero={o.page === "focus"} />
-      )}
-      <a className="skip" href="#main">
+      <a className="skip" href="#main" onClick={(e) => {
+        e.preventDefault();
+        document.getElementById("main")?.focus();
+      }}>
         דילוג לתוכן
       </a>
-      {!e && <SiteHeader />}
-      <main id="main" tabIndex={-1} className={e ? "focus-main" : undefined}>
-        {o.page === "focus" && <FocusHome />}
-        {o.page === "learn" && <LearnPage />}
-        {o.page === "journey" && <JourneyPage />}
-        {o.page === "home" && <HomePage />}
-        {o.page === "category" && <CategoryPage id={o.id} key={o.id} />}
-        {o.page === "concept" && <ConceptPage id={o.id} key={o.id} />}
-        {o.page === "path" && <PathPage />}
-        {o.page === "glossary" && <GlossaryPage />}
-        {o.page === "quiz" && <QuizPage />}
-        {o.page === "people" && <PeoplePage />}
-        {o.page === "solution" && <SolutionPage />}
-        {o.page === "film" && <FilmPage />}
-        {o.page === "resident" && <ResidentPage />}
-        {o.page === "iyur" && <IyurPage />}
-        {o.page === "explore" && (
-          <ExplorerErrorBoundary>
-            <React.Suspense
-              fallback={<p className="gallery-loading">טוען את ההדמיה…</p>}
-            >
-              <Explorer3D />
-            </React.Suspense>
-          </ExplorerErrorBoundary>
-        )}
-        {o.page === "gallery" && (
-          <React.Suspense fallback={<p className="gallery-loading">טוען…</p>}>
-            <Museum />
+      {!immersive && <SiteHeader currentPage={route.page} onSearch={() => setSearchOpen(true)} />}
+      <main id="main" tabIndex={-1}>
+        <LoadBoundary key={route.page}>
+          <React.Suspense fallback={<p className="loading-note" role="status">טוען…</p>}>
+            <Page route={route} />
           </React.Suspense>
-        )}
+        </LoadBoundary>
       </main>
-      {!e && <SiteFooter />}
-      {o.page !== "journey" && (
-        <AskButton
-          raised={
-            o.page === "learn" || o.page === "quiz" || o.page === "gallery"
-          }
-        />
-      )}
+      {!immersive && <SiteFooter />}
+      <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }

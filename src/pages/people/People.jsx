@@ -1,5 +1,6 @@
 import * as React from "react";
-import { Breadcrumbs } from "../../components/Layout.jsx";
+import { Breadcrumbs } from "../../components/ui.jsx";
+import "../../legacy/people.css";
 import {
   PAGE_SIZE,
   UNKNOWN_COUNTRY,

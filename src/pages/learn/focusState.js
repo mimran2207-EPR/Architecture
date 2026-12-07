@@ -1,5 +1,5 @@
 import * as React from "react";
-import { concepts } from "../data/content.js";
+import { concepts } from "../../data/content.js";
 
 export const FOCUS_KEY = "tbg-focus-v1";
 

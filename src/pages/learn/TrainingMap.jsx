@@ -1,5 +1,7 @@
 import * as React from "react";
-import { categories, conceptsInCategory } from "../data/content.js";
+import { Icon } from "../../components/Icon.jsx";
+import "../../legacy/map.css";
+import { categories, conceptsInCategory } from "../../data/content.js";
 
 export function TrainingMap({ current, known, onPick, onClose }) {
   const LRef = React.useRef(null);
@@ -20,11 +22,11 @@ export function TrainingMap({ current, known, onPick, onClose }) {
         <h1>מפת ההדרכה</h1>
         <button
           type="button"
-          className="focus-exit"
+          className="icon-btn"
           onClick={onClose}
           aria-label="חזרה למושג"
         >
-          ✕
+          <Icon name="close" />
         </button>
       </header>
       <p className="map-legend">

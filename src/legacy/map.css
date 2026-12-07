@@ -1,0 +1,157 @@
+
+.map-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+}
+.map-table th,
+.map-table td {
+  overflow-wrap: anywhere;
+  padding: 12px 14px;
+  text-align: start;
+  vertical-align: top;
+  width: 50%;
+}
+.map-table th {
+  background: var(--surface-2);
+  font-size: 0.95rem;
+}
+.map-table td {
+  border-top: 1px solid var(--border);
+}
+.map-table td:first-child,
+.map-table th:first-child {
+  border-inline-end: 1px solid var(--border);
+}
+.map-table td:last-child {
+  font-weight: 700;
+}
+.training-map {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  padding: 10px 12px 0;
+  width: min(100%, 92rem);
+  margin-inline: auto;
+}
+.map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.map-head h1 {
+  font-size: clamp(1.9rem, min(8.5vw, 5.6vh), 4rem);
+  font-weight: 800;
+}
+.map-legend {
+  margin: 6px 0 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  color: var(--muted);
+  font-size: clamp(1rem, min(4.2vw, 2.6vh), 1.5rem);
+}
+.map-body {
+  overflow-y: auto;
+  padding-bottom: calc(20px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+.map-topic h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(1.3rem, min(5.6vw, 3.6vh), 2.4rem);
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.map-topic-count {
+  margin-inline-start: auto;
+  color: var(--muted);
+  font-size: 0.8em;
+}
+.map-topic ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+@media (min-width: 900px) {
+  .map-topic ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.map-concept {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: clamp(56px, 8vh, 84px);
+  padding: 8px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: clamp(1.15rem, min(5vw, 3vh), 1.8rem);
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+.map-concept:hover {
+  border-color: var(--accent);
+}
+.map-concept.is-done {
+  background: var(--green-soft);
+  border-color: transparent;
+}
+.map-concept.is-now {
+  border: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+.map-mark {
+  flex: none;
+  width: 1.4em;
+  text-align: center;
+  color: var(--muted);
+}
+.map-concept.is-done .map-mark {
+  color: var(--green);
+}
+.map-concept.is-now .map-mark {
+  color: var(--accent);
+}
+.map-name {
+  flex: 1;
+  min-width: 0;
+}
+.map-abbr {
+  flex: none;
+  font-size: 0.8em;
+  font-weight: 800;
+  color: var(--accent-ink);
+}
+.map-concept.is-now,
+.abbr {
+  background: linear-gradient(135deg, var(--accent-soft), var(--violet-soft));
+}
+.map-concept.is-now {
+  border-color: var(--violet);
+}
+.focus-home .focus-settings,
+.chapter,
+.focus-promise span,
+.pairs li,
+.where-list li,
+.alts li,
+.statement,
+.map-concept {
+  background-color: var(--surface);
+}

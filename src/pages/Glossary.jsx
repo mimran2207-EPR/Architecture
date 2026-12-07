@@ -1,55 +1,29 @@
 import * as React from "react";
-import { Breadcrumbs } from "../components/Layout.jsx";
-import {
-  categories,
-  concepts,
-  conceptsInCategory,
-  searchConcepts,
-} from "../data/content.js";
+import { Breadcrumbs, PageHead, useDocumentTitle } from "../components/ui.jsx";
+import { categories, concepts, conceptsInCategory, searchConcepts } from "../data/content.js";
 import { routes } from "../router.js";
 
 export function GlossaryPage() {
-  const [o, setO] = React.useState("");
-  const i = o.trim();
-  const r = i ? new Set(searchConcepts(i).map((d) => d.id)) : null;
-  let l = 0;
-  const c = categories.map((d) => ({
-    k: d,
-    rows: conceptsInCategory(d.id)
-      .map((m) => ({
-        c: m,
-        num: ++l,
-      }))
-      .filter(({ c: c_1 }) => !r || r.has(c_1.id)),
-  }));
+  useDocumentTitle("מילון מהיר");
+  const [query, setQuery] = React.useState("");
+  const q = query.trim();
+  const matches = q ? new Set(searchConcepts(q).map((c) => c.id)) : null;
+
+  const groups = categories
+    .map((cat) => ({
+      cat,
+      rows: conceptsInCategory(cat.id).filter((c) => !matches || matches.has(c.id)),
+    }))
+    .filter((g) => g.rows.length);
+  const total = groups.reduce((n, g) => n + g.rows.length, 0);
+
   return (
-    <div className="container page">
-      <Breadcrumbs
-        items={[
-          {
-            label: "דף הבית",
-            to: routes.home,
-          },
-          {
-            label: "מילון מהיר",
-          },
-        ]}
+    <div className="wrap page">
+      <Breadcrumbs items={[{ label: "ללמוד", to: routes.focus }, { label: "מילון מהיר" }]} />
+      <PageHead
+        title="מילון מהיר"
+        lead={`כל ${concepts.length} המושגים, לפי סדר הנושאים. לכל מושג: השם שלו בשקפים, הקיצור, ומה הוא במשפט אחד.`}
       />
-      <header className="page-head">
-        <span className="page-icon" aria-hidden>
-          📖
-        </span>
-        <div>
-          <h1>מילון מהיר</h1>
-          <p className="lead">
-            {"כל "}
-            {concepts.length}
-            {
-              " המושגים מהמצגת, לפי סדר הנושאים. לכל מושג: השם שלו בשקפים, ומה הוא במשפט אחד."
-            }
-          </p>
-        </div>
-      </header>
       <div className="gloss-tools">
         <label className="sr-only" htmlFor="gloss-filter">
           סינון המילון
@@ -57,88 +31,79 @@ export function GlossaryPage() {
         <input
           id="gloss-filter"
           type="search"
-          value={o}
-          onChange={(d) => setO(d.target.value)}
-          placeholder="סינון: הקלד מושג או מונח מהשקפים"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="סינון: מושג, מונח מהשקפים או מילה מהדוגמה"
           autoComplete="off"
         />
         <nav aria-label="קפיצה לנושא" className="topic-jump">
-          {c
-            .filter((d) => d.rows.length)
-            .map(({ k }) => (
-              <a
-                href="#/glossary"
-                onClick={(m) => {
-                  m.preventDefault();
-                  return document
-                    .getElementById(`topic-${k.id}`)
-                    ?.scrollIntoView({
-                      behavior: "smooth",
-                    });
-                }}
-                key={k.id}
-              >
-                <span aria-hidden>{k.icon}</span> {k.name}
-              </a>
-            ))}
+          {groups.map(({ cat }) => (
+            <a
+              key={cat.id}
+              href={routes.glossary}
+              onClick={(e) => {
+                e.preventDefault();
+                document.getElementById(`topic-${cat.id}`)?.scrollIntoView({ behavior: "smooth" });
+              }}
+            >
+              {cat.name}
+            </a>
+          ))}
         </nav>
+        <p className="sr-only" role="status">
+          {q ? `נמצאו ${total} מושגים` : ""}
+        </p>
       </div>
-      {c
-        .filter((d) => d.rows.length)
-        .map(({ k, rows }) => (
-          <section
-            id={`topic-${k.id}`}
-            className="gloss-group"
-            aria-labelledby={`h-${k.id}`}
-            key={k.id}
-          >
-            <h2 id={`h-${k.id}`} className="gloss-topic">
-              <span aria-hidden>{k.icon}</span> {k.name}
-            </h2>
+
+      {groups.map(({ cat, rows }) => (
+        <section id={`topic-${cat.id}`} className="gloss-group" aria-labelledby={`h-${cat.id}`} key={cat.id}>
+          <h2 id={`h-${cat.id}`}>
+            <a href={routes.category(cat.id)} style={{ color: "inherit", textDecoration: "none" }}>
+              {cat.name}
+            </a>
+          </h2>
+          <div className="table-wrap">
             <table className="gloss-table">
               <thead>
                 <tr>
-                  <th scope="col" className="col-num">
-                    <span className="sr-only">מספר</span>
-                  </th>
                   <th scope="col">המושג</th>
                   <th scope="col">בשקפים</th>
                   <th scope="col">קיצור</th>
-                  <th scope="col">מה זה במשפט אחד</th>
+                  <th scope="col">במשפט אחד</th>
                 </tr>
               </thead>
               <tbody>
-                {rows.map(({ c: c_1, num }) => (
-                  <tr key={c_1.id}>
-                    <td className="col-num">{num}</td>
+                {rows.map((c) => (
+                  <tr key={c.id}>
                     <th scope="row">
-                      <a href={routes.concept(c_1.id)}>{c_1.name}</a>
+                      <a href={routes.concept(c.id)}>{c.name}</a>
                     </th>
                     <td className="col-term">
-                      <bdi dir="ltr">{c_1.term}</bdi>
+                      <bdi dir="ltr">{c.term}</bdi>
                     </td>
                     <td className="col-abbr">
-                      {c_1.abbr ? (
+                      {c.abbr ? (
                         <>
-                          <bdi dir="ltr" className="abbr-cell-short">
-                            {c_1.abbr.short}
-                          </bdi>
-                          <bdi dir="ltr" className="abbr-cell-full">
-                            {c_1.abbr.full}
+                          <bdi dir="ltr">{c.abbr.short}</bdi>
+                          <span className="sr-only">, </span>
+                          <br />
+                          <bdi dir="ltr" style={{ fontSize: "0.88rem" }}>
+                            {c.abbr.full}
                           </bdi>
                         </>
                       ) : (
-                        <span className="abbr-cell-none">אין קיצור</span>
+                        <span className="none">—</span>
                       )}
                     </td>
-                    <td>{c_1.oneLiner}</td>
+                    <td>{c.oneLiner}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
-          </section>
-        ))}
-      {r && r.size === 0 && <p className="lead">לא נמצא מושג כזה במצגת.</p>}
+          </div>
+        </section>
+      ))}
+      {q && total === 0 && <p className="empty">לא מצאנו מושג כזה. אפשר לנסות מילה אחרת.</p>}
     </div>
   );
 }

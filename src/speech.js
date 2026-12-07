@@ -1,69 +1,34 @@
-import * as React from "react";
+// Browser text-to-speech in Hebrew, used when a recorded clip is missing.
+const synth = () => (typeof window !== "undefined" ? window.speechSynthesis : undefined);
 
-export const getSynth = () =>
-  typeof window !== "undefined" ? window.speechSynthesis : undefined;
-
-export function pickHebrewVoice() {
-  const o = getSynth()?.getVoices() ?? [];
-  return (
-    o.find((e) => e.lang?.toLowerCase().startsWith("he")) ??
-    o.find((e) => e.lang?.toLowerCase().startsWith("iw"))
-  );
+function hebrewVoice() {
+  const voices = synth()?.getVoices() ?? [];
+  return voices.find((v) => /^(he|iw)/i.test(v.lang ?? ""));
 }
 
-export let speakingId = null;
-
-export const speechListeners = new Set();
-
-export const notifySpeech = () => speechListeners.forEach((o) => o());
+let current = null;
 
 export function stopSpeaking() {
-  speakingId = null;
-  getSynth()?.cancel();
-  notifySpeech();
+  current = null;
+  synth()?.cancel();
 }
 
-export function speak(o, e) {
-  const i = getSynth();
-  if (!i) {
+export function speak(id, lines, onDone) {
+  const s = synth();
+  if (!s) {
+    onDone?.();
     return;
   }
-  i.cancel();
-  speakingId = o;
-  notifySpeech();
-  const r = pickHebrewVoice();
-  e.forEach((l, c) => {
-    const d = new SpeechSynthesisUtterance(l);
-    d.lang = "he-IL";
-    if (r) {
-      d.voice = r;
-    }
-    d.rate = 0.9;
-    if (c === e.length - 1) {
-      d.onend = () => speakingId === o && stopSpeaking();
-    }
-    d.onerror = () => speakingId === o && stopSpeaking();
-    i.speak(d);
+  s.cancel();
+  current = id;
+  const voice = hebrewVoice();
+  lines.forEach((line, i) => {
+    const u = new SpeechSynthesisUtterance(line);
+    u.lang = "he-IL";
+    if (voice) u.voice = voice;
+    u.rate = 0.9;
+    if (i === lines.length - 1) u.onend = () => current === id && onDone?.();
+    u.onerror = () => current === id && onDone?.();
+    s.speak(u);
   });
-}
-
-export function useSpeech(o) {
-  const [, setE] = React.useState(0);
-  const [i, setI] = React.useState(() => !!pickHebrewVoice());
-  React.useEffect(() => {
-    const l = () => setE((m) => m + 1);
-    speechListeners.add(l);
-    const c = getSynth();
-    const d = () => setI(!!pickHebrewVoice());
-    c?.addEventListener?.("voiceschanged", d);
-    return () => {
-      speechListeners.delete(l);
-      c?.removeEventListener?.("voiceschanged", d);
-    };
-  }, []);
-  return {
-    playing: speakingId === o,
-    supported: !!getSynth(),
-    hebrew: i,
-  };
 }

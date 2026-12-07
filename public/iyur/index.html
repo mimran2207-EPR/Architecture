@@ -421,13 +421,13 @@ function tileFace(k, num) {
 const pieces = [];
 GRID.forEach((row, r) => row.forEach((k, c) => {
   const g = new THREE.Group(); lock.add(g);
-  const home = new THREE.Vector3((c - 2) * (TW + GAP), (1 - r) * (TH + GAP) + 0.33, 0);
+  const home = new THREE.Vector3((2 - c) * (TW + GAP), (1 - r) * (TH + GAP) + 0.33, 0);
   const shell = new THREE.Mesh(new RoundedBoxGeometry(TW, TH, TD, 3, 0.03), tileMat(k)); g.add(shell);
   const ed = new THREE.LineSegments(new THREE.EdgesGeometry(shell.geometry, 30), edgeMat(k === "id" ? 0xffc98a : 0x8fe6ff)); g.add(ed);
   const icon = new THREE.Group(); icon.scale.setScalar(0.001); g.add(icon); ICON[SYS[k][3]](icon);
   const face = new THREE.Mesh(new THREE.PlaneGeometry(TW * 0.94, TH * 0.94), new THREE.MeshBasicMaterial({ map: tileFace(k, pieces.length + 1), transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); face.position.z = TD / 2 + 0.003; face.renderOrder = 3; g.add(face);
   // exploded spot: three arcs, outer (client/edge), middle (core), inner (data), fanned in front of the racks
-  const ang = (c - 2) * 0.5, R = 2.35 + (r === 1 ? 0.3 : 0);
+  const ang = (2 - c) * 0.5, R = 2.35 + (r === 1 ? 0.3 : 0);
   const away = new THREE.Vector3(Math.sin(ang) * R, 1.95 - r * 0.86, Math.cos(ang) * R - R + 0.35);
   const piece = { k, g, shell, ed, icon, face, home, away, r, c, open: 0, sel: 0, hover: 0, subs: [] };
   [shell, face].forEach((m) => (m.userData.piece = piece));
@@ -563,7 +563,7 @@ function tickLock(dt, t) {
     p.g.position.copy(p.home).lerp(p.away, e); p.g.position.y += Math.sin(t * 1.1 + i) * 0.03 * e;
     if (s > 0.001) p.g.position.lerp(SEL_AT, s);
     if (dim) { p.g.position.z -= 1.6; p.g.position.y -= 0.3; }
-    p.g.rotation.y = -(p.c - 2) * 0.42 * e * (1 - s) + Math.sin(t * 0.5 + i) * 0.12 * e * (1 - s);
+    p.g.rotation.y = (p.c - 2) * 0.42 * e * (1 - s) + Math.sin(t * 0.5 + i) * 0.12 * e * (1 - s);
     const sc = 1 + 0.4 * e + 0.55 * s + 0.08 * p.hover - (dim ? 0.3 : 0) * e; p.g.scale.setScalar(sc);
     p.shell.material.opacity = 0.4 - 0.16 * e - (dim ? 0.18 : 0); p.ed.material.opacity = dim ? 0.25 : 0.9; p.icon.visible = !dim; p.shell.material.emissiveIntensity = 3.2 - 1.6 * e + 1.2 * p.hover;
     p.icon.scale.setScalar(Math.max(0.001, ease(Math.max(0, e - 0.3) / 0.7)) * (1 + 0.15 * s)); p.face.material.opacity = ease(Math.max(0, e - 0.4) / 0.6) * (dim ? 0.3 : 1) * lockFade; p.icon.rotation.y = t * 0.6 * e;

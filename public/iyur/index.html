@@ -48,6 +48,7 @@ h1{font-size:clamp(34px,5.4vw,72px);line-height:1.02;font-weight:800;margin:0 0 
 #plabels{position:fixed;inset:0;pointer-events:none}.lockopen #plabels .lb.tile,.lockopen #plabels .lb.sub{pointer-events:auto;cursor:pointer}@media(hover:hover){.lockopen #plabels .lb.tile:hover,.lockopen #plabels .lb.sub:hover{border-color:#ffc98a;background:#0a1a3acc}}
 .lockcta{margin-inline-end:8px}
 .pieceopen #pchips{display:none!important}
+.tc .lg{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;object-fit:contain;transform:translate(-50%,-38%);filter:drop-shadow(0 0 .3em #000a)}.sc{position:absolute}.sc .lg{position:absolute;bottom:.35em;left:.45em;height:1.5em;max-width:3em;object-fit:contain}
 #cards{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
 .tc,.sc{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;direction:rtl;font-family:Heebo,system-ui,sans-serif;color:#fff;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision;transition:filter .2s}
 .tc{display:flex;flex-direction:column;justify-content:space-between;--a:#8fe6ff}
@@ -573,6 +574,11 @@ function renderPieceChips() { const ul = document.getElementById("pchips"); ul.i
 function pickLock(e) { ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam); const hits = ray.intersectObject(lock, true); for (const h of hits) { if (h.object.isLine || h.object.isPoints || !h.object.visible) continue; if (h.object.userData.sub) return { sub: h.object.userData.sub }; if (h.object.userData.piece) return { piece: h.object.userData.piece }; if (h.object.userData.lockBody) return { body: true }; } return null; }
 const _lw = new THREE.Vector3();
 
+
+// ---------- technology logos: shown when the official file is placed in ./logos/ (e.g. logos/angular.svg) ----------
+const LOGO_RULES = [[/angular|browser|login ui/i, "angular"], [/redis/i, "redis"], [/postgres/i, "postgresql"], [/sql server|tenant sql|mssql/i, "sqlserver"], [/\biis\b/i, "iis"], [/\.net|identityservice|commsgateway|backend services|agent gateway/i, "dotnet"], [/jwt/i, "jwt"], [/vault|secret store/i, "vault"], [/smtp|sms|delivery provider/i, "sms"]];
+const logoFor = (txt) => { for (const [re, k] of LOGO_RULES) if (re.test(txt)) return k; return null; };
+function addLogo(el, txt, cls) { const k = logoFor(txt); if (!k) return; const im = new Image(); im.className = cls; im.alt = ""; im.decoding = "async"; im.onload = () => el.classList.add("haslogo"); im.onerror = () => im.remove(); im.src = `./logos/${k}.svg`; el.appendChild(im); }
 // ---------- crisp cards: real text laid over each cube face, following the cube every frame ----------
 const cardsEl = document.createElement("div"); cardsEl.id = "cards"; document.body.appendChild(cardsEl);
 const _ca = new THREE.Vector3(), _cb = new THREE.Vector3(), _cc = new THREE.Vector3();
@@ -590,7 +596,7 @@ pieces.forEach((p, i) => {
   const el = document.createElement("div"); el.className = "tc" + (p.k === "id" ? " core" : ""); el.setAttribute("role", "button"); el.tabIndex = -1;
   el.innerHTML = `<div class="top"><b>${SYS[p.k][0]}</b><i>${String(i + 1).padStart(2, "0")}</i></div><div class="bot">${SYS[p.k][1]}${p.k === "id" ? "<small>הליבה · לחצו כדי להיכנס</small>" : ""}</div>`;
   el.onclick = () => { if (LS.target < 0.5) { openLock(true); return; } selectPiece(LS.sel === p ? null : p); };
-  cardsEl.appendChild(el); p.card = el; if (p.face) p.face.visible = false;
+  addLogo(el, SYS[p.k][1] + ' ' + p.k, 'lg'); cardsEl.appendChild(el); p.card = el; if (p.face) p.face.visible = false;
 });
 function subCard(p, q) {
   const el = document.createElement("div"); el.className = "sc"; el.style.setProperty("--a", p.k === "id" ? "#ffc98a" : "#8fe6ff");
@@ -598,7 +604,7 @@ function subCard(p, q) {
   x.translate(72, 72); x.scale(0.66, 0.66); x.strokeStyle = a; x.fillStyle = a; x.lineWidth = 12; x.lineCap = "round"; x.lineJoin = "round"; (ICONS[iconFor(q.sd)] || ICONS.network)(x);
   el.appendChild(cv); el.insertAdjacentHTML("beforeend", `<div class="t"><b>${q.sd[0]}</b><small>${q.sd[1]}</small></div><em>${String(q.j + 1).padStart(2, "0")}</em>`);
   el.onclick = (e) => { e.stopPropagation(); p.subs.forEach((r) => (r.on = r === q)); showPiece(p, q.sd); };
-  cardsEl.appendChild(el); q.card = el; if (q.face) q.face.visible = false;
+  addLogo(el, q.sd[1], 'lg'); cardsEl.appendChild(el); q.card = el; if (q.face) q.face.visible = false;
 }
 function tickCards() {
   const show = lock.visible && MODE !== "core";

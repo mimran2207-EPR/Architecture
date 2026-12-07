@@ -43,7 +43,7 @@ h1{font-size:clamp(34px,5.4vw,72px);line-height:1.02;font-weight:800;margin:0 0 
 .lb.tile{transform:translate(-50%,-100%);border-radius:6px;padding:3px 9px;text-align:start;border-color:#5ee7ff55}
 .lb.tile small,.lb.sub small{display:block;font:600 9.5px var(--mono);color:var(--cyan)}
 .lb.tile b{font:600 10px var(--mono);color:var(--gold)}
-.lb.sub{display:none!important;border-radius:6px;padding:4px 10px;text-align:start;border-color:#ffc98a88;background:#0a0a14e6;max-width:220px;white-space:normal}
+.lb.tile{display:none!important}.lb.sub{display:none!important;border-radius:6px;padding:4px 10px;text-align:start;border-color:#ffc98a88;background:#0a0a14e6;max-width:220px;white-space:normal}
 .lb.sub.on{border-color:var(--gold);box-shadow:0 0 18px -6px var(--gold)}
 #plabels{position:fixed;inset:0;pointer-events:none}.lockopen #plabels .lb.tile,.lockopen #plabels .lb.sub{pointer-events:auto;cursor:pointer}@media(hover:hover){.lockopen #plabels .lb.tile:hover,.lockopen #plabels .lb.sub:hover{border-color:#ffc98a;background:#0a1a3acc}}
 .lockcta{margin-inline-end:8px}
@@ -396,6 +396,28 @@ const ICON = {
   sync(g) { Cy(g, 0.04, 0.12, lit(0x2dd4bf, 0.8), 0, 0); [0, 1].forEach((i) => { const a = Tor(g, 0.09, 0.008, lit(0x2dd4bf, 2), 0, 0, 0, Math.PI * 0.8); a.rotation.set(Math.PI / 2, 0, i * Math.PI); }); },
   dblock(g) { ICON.db(g); B(g, 0.06, 0.05, 0.03, goldM(), 0, 0.1, 0); Tor(g, 0.02, 0.006, new THREE.MeshStandardMaterial({ color: 0xdfe8f5, metalness: 1, roughness: 0.2 }), 0, 0.13, 0, Math.PI); },
 };
+
+// ---------- tile faces: number + name on a top band, the professional term on a bottom band, the 3D symbol shows through the middle ----------
+function tileFace(k, num) {
+  const W = 1024, H = 910, c = document.createElement("canvas"); c.width = W; c.height = H; const x = c.getContext("2d"); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  const gold = k === "id", acc = gold ? "#ffc98a" : "#8fe6ff"; const [name, term] = SYS[k];
+  const rr = (a, b, w, h, r) => { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); };
+  const fit = (txt, weight, size, max, fam) => { let f = size; x.font = `${weight} ${f}px ${fam}`; while (x.measureText(txt).width > max && f > 40) { f -= 4; x.font = `${weight} ${f}px ${fam}`; } return f; };
+  function draw() {
+    x.clearRect(0, 0, W, H);
+    // top band: number + name
+    rr(24, 24, W - 48, 250, 40); const g1 = x.createLinearGradient(0, 24, 0, 274); g1.addColorStop(0, "#0d2a63f2"); g1.addColorStop(1, "#071a42e6"); x.fillStyle = g1; x.fill(); x.lineWidth = 8; x.strokeStyle = acc; x.shadowColor = acc; x.shadowBlur = 18; x.stroke(); x.shadowBlur = 0;
+    x.direction = "ltr"; x.textAlign = "left"; x.font = "700 64px 'JetBrains Mono', monospace"; x.fillStyle = acc; x.fillText(String(num).padStart(2, "0"), 64, 176);
+    x.direction = "rtl"; x.textAlign = "right"; x.fillStyle = "#fff"; const f = fit(name, 800, 130, 760, "Heebo, Arial, sans-serif"); x.shadowColor = "#000"; x.shadowBlur = 10; x.fillText(name, W - 64, 150 + f * 0.33); x.shadowBlur = 0;
+    // bottom band: the professional term (and, on the core, the way in)
+    rr(24, H - 214, W - 48, 190, 36); x.fillStyle = "#04102ae6"; x.fill(); x.lineWidth = 6; x.strokeStyle = acc + "aa"; x.stroke();
+    x.direction = "ltr"; x.textAlign = "center"; x.fillStyle = acc; if (gold) { const f2 = fit(term, 700, 64, 900, "'JetBrains Mono', monospace"); x.fillText(term, W / 2, H - 132); x.direction = "rtl"; x.font = "800 56px Heebo, Arial, sans-serif"; x.fillStyle = "#ffd9a8"; x.fillText("הליבה · לחצו כדי להיכנס", W / 2, H - 62); }
+    else { const f2 = fit(term, 700, 80, 920, "'JetBrains Mono', monospace"); x.fillText(term, W / 2, H - 119 + f2 * 0.35); }
+    t.needsUpdate = true;
+  }
+  draw(); if (document.fonts) document.fonts.ready.then(draw);
+  return t;
+}
 const pieces = [];
 GRID.forEach((row, r) => row.forEach((k, c) => {
   const g = new THREE.Group(); lock.add(g);
@@ -403,11 +425,12 @@ GRID.forEach((row, r) => row.forEach((k, c) => {
   const shell = new THREE.Mesh(new RoundedBoxGeometry(TW, TH, TD, 3, 0.03), tileMat(k)); g.add(shell);
   const ed = new THREE.LineSegments(new THREE.EdgesGeometry(shell.geometry, 30), edgeMat(k === "id" ? 0xffc98a : 0x8fe6ff)); g.add(ed);
   const icon = new THREE.Group(); icon.scale.setScalar(0.001); g.add(icon); ICON[SYS[k][3]](icon);
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(TW * 0.94, TH * 0.94), new THREE.MeshBasicMaterial({ map: tileFace(k, pieces.length + 1), transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); face.position.z = TD / 2 + 0.003; face.renderOrder = 3; g.add(face);
   // exploded spot: three arcs, outer (client/edge), middle (core), inner (data), fanned in front of the racks
   const ang = (c - 2) * 0.5, R = 2.35 + (r === 1 ? 0.3 : 0);
   const away = new THREE.Vector3(Math.sin(ang) * R, 1.95 - r * 0.86, Math.cos(ang) * R - R + 0.35);
-  const piece = { k, g, shell, ed, icon, home, away, r, c, open: 0, sel: 0, hover: 0, subs: [] };
-  [shell].forEach((m) => (m.userData.piece = piece));
+  const piece = { k, g, shell, ed, icon, face, home, away, r, c, open: 0, sel: 0, hover: 0, subs: [] };
+  [shell, face].forEach((m) => (m.userData.piece = piece));
   pieces.push(piece);
 }));
 // the shackle, and the keyhole on the identity tile
@@ -543,7 +566,7 @@ function tickLock(dt, t) {
     p.g.rotation.y = -(p.c - 2) * 0.42 * e * (1 - s) + Math.sin(t * 0.5 + i) * 0.12 * e * (1 - s);
     const sc = 1 + 0.4 * e + 0.55 * s + 0.08 * p.hover - (dim ? 0.3 : 0) * e; p.g.scale.setScalar(sc);
     p.shell.material.opacity = 0.4 - 0.16 * e - (dim ? 0.18 : 0); p.ed.material.opacity = dim ? 0.25 : 0.9; p.icon.visible = !dim; p.shell.material.emissiveIntensity = 3.2 - 1.6 * e + 1.2 * p.hover;
-    p.icon.scale.setScalar(Math.max(0.001, ease(Math.max(0, e - 0.3) / 0.7)) * (1 + 0.15 * s)); p.icon.rotation.y = t * 0.6 * e;
+    p.icon.scale.setScalar(Math.max(0.001, ease(Math.max(0, e - 0.3) / 0.7)) * (1 + 0.15 * s)); p.face.material.opacity = ease(Math.max(0, e - 0.4) / 0.6) * (dim ? 0.3 : 1) * lockFade; p.icon.rotation.y = t * 0.6 * e;
     // sub-parts orbit the chosen piece
     p.subs.forEach((q) => { q.t = Math.min(1, q.t + dt * 1.4); const o = subOffset(q.j, q.n); q.g.position.copy(o).divideScalar(sc); q.g.position.y += Math.sin(t * 1.3 + q.j) * 0.008; q.g.scale.setScalar(Math.max(0.001, ease(Math.max(0, q.t - q.j * 0.08)) / sc * SUB_K * (q.on ? 1.1 : 1))); if (q.face) q.face.material.color.setScalar(q.on ? 1.3 : 1); q.g.rotation.y = Math.sin(t * 0.6 + q.j) * 0.06; });
     if (p.flow) tickFlow(p, dt, t);

@@ -5,12 +5,9 @@
 
 | קובץ | מופיע על |
 |---|---|
-| angular.svg | הדפדפן, מסך הכניסה |
-| iis.svg | שכבת התיווך, שרת IIS |
-| dotnet.svg | שירות הזהות, שירות ההודעות, שירותים עסקיים, שער הרכיב המקומי |
-| redis.svg | זיכרון המערכת |
-| postgresql.svg | מסד הניהול |
-| sqlserver.svg | מסדי הרשויות |
-| vault.svg | כספת הסודות |
-| jwt.svg | אסימון חתום |
-| sms.svg | ספק משלוח |
+| angular.svg | Angular |
+| dotnet.svg | Municipal BFF, PayerService, IdentityService, CommGateway |
+| redis.svg | החלקים של Redis בתוך שני המסדים |
+| postgresql.svg | PostgreSQL · Redis |
+| sqlserver.svg | SQL Server · Redis |
+| sms.svg | SendGrid · INFORU |

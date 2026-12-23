@@ -24,7 +24,7 @@ export const navGroups = [
     label: "לראות",
     pages: ["watch", "iyur", "explore", "journey", "film", "resident"],
     links: [
-      { page: "iyur", href: routes.iyur, title: "איור: המערכת בתוך מנעול", text: "15 הרכיבים בתלת־ממד. לוחצים ומפרקים." },
+      { page: "iyur", href: routes.iyur, title: "איור: המערכת בתוך מנעול", text: "מפת הגבייה העירונית: 9 רכיבים בתלת־ממד." },
       { page: "explore", href: routes.explore, title: "הדמיה 3D של הכניסה", text: "Login באמצעות OTP, רכיב אחרי רכיב." },
       { page: "journey", href: routes.journey, title: "סרטון המסע", text: "מהכניסה לאתר ועד שהקבלה מגיעה לטלפון." },
       { page: "film", href: routes.film, title: "סרטון Login לארכיטקטים", text: "BFF, ‏JWT ו־Redis, בכ־4 דקות." },

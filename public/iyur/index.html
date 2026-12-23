@@ -303,7 +303,7 @@ renderer.domElement.addEventListener("pointermove", (e) => { if (e.pointerType !
 document.getElementById("lockbtn").addEventListener("click", () => (MODE === "core" ? exitCore() : LS.sel ? selectPiece(null) : openLock(LS.target < 0.5)));
 document.getElementById("explode").addEventListener("click", () => { if (MODE !== "core") return; exploded = !exploded; stages.forEach((s, i) => { s.wait = i * 0.08; s.target = exploded ? 1 : 0; }); document.getElementById("xl").textContent = exploded ? "הרכבת הליבה" : "פירוק הליבה"; selected = null; document.querySelectorAll("#chips button").forEach((b) => b.setAttribute("aria-pressed", "false")); coreOverview(); camTo(exploded ? { tgt: [0, 2.1, 0], dist: small() ? 14 : 11 } : { tgt: [0, 1.55, 0], dist: small() ? 10.5 : 8.6 }); });
 // ---------- the padlock that holds the whole system: 15 glass tiles, one per component ----------
-// Source: "מערכת הגבייה העירונית · מפת גישה ותלויות", 15.12.2026. Every text here comes from that map.
+// Source: "מערכת הגבייה העירונית · מפת גישה ותלויות", 15.12.2026. SYS and LINKS are transcribed from the map; FACTS, STAGES and ROLE are our own wording of it.
 // name, role, note, 3D symbol, kind (svc = service, data = store, ext = external or not built yet)
 const SYS = {
   web: ["Angular", "דפדפן במחשב ובנייד", "גישה חיצונית · עוגייה בלבד", "client", "svc"],
@@ -434,7 +434,7 @@ const N = pieces.length, pad = (i) => String(i + 1).padStart(2, "0"), ID_NO = pa
 let MODE = "lock", coreT = 0; queueMicrotask(() => setText());
 const TXT = {
   closed: { k: `A2W · 15.12.2026 · ${N} COMPONENTS`, h: "מערכת הגבייה העירונית, בתוך מנעול", p: "בתוך המנעול נמצאים תשעת הרכיבים של המערכת. פתחו אותו כדי לראות את מפת הגישה והתלויות.", hint: "DRAG · SCROLL · CLICK THE LOCK" },
-  open: { h: "מפת המערכת", p: "מפת גישה ותלויות, 15 בדצמבר 2026. לחצו על רכיב כדי לראות את הפרטים ואת הקשרים שלו.", hint: "CLICK A COMPONENT" },
+  open: { h: "מפת המערכת", p: "מפת גישה ותלויות, 15 בדצמבר 2026. לחצו על רכיב כדי לראות את הפרטים ואת הקשרים שלו. לחיצה על IdentityService נכנסת פנימה.", hint: "CLICK A COMPONENT" },
   core: { h: "IdentityService", p: "רכיב " + ID_NO + " מבפנים: זיהוי, קוד חד־פעמי וחתימה, והנפקת אסימוני שירות ומשתמש. לחצו על פלח כדי לקרוא עליו.", hint: "DRAG · CLICK A LAYER" },
 };
 function setText() { const st = MODE === "core" ? "core" : LS.target > 0.5 ? "open" : "closed"; const x = TXT[st]; const cr = document.getElementById("crumb"); cr.classList.toggle("he", st !== "closed"); const sel = st === "open" && LS.sel ? LS.sel : null;
@@ -515,7 +515,7 @@ function selectPiece(p) {
   const n = p.subs.length, rows = n ? subGrid(n).rows : 0; const wp = new THREE.Vector3(); lock.localToWorld(wp.set(small() ? 0 : -0.62, SEL_AT.y + 0.42 - (0.66 + rows * ROW) * 0.62, SEL_AT.z)); camTo({ tgt: [wp.x, wp.y, wp.z], dist: small() ? 8.6 : 6.9 }, 1.3);
 }
 function showPiece(p, sub) { if (!p) { panel.classList.remove("on"); return; } const [n, term, desc] = SYS[p.k]; document.getElementById("plv").textContent = sub ? `${String(pieces.indexOf(p) + 1).padStart(2, "0")} · ${n}` : `${String(pieces.indexOf(p) + 1).padStart(2, "0")} / ${pad(N - 1)}`; document.getElementById("pt").innerHTML = sub ? `${sub[0]}<small>${sub[1]}</small>` : `${n}<small>${term}</small>`; document.getElementById("pd").textContent = sub ? sub[2] : desc; panel.classList.add("on"); }
-function renderPieceChips() { const ul = document.getElementById("pchips"); ul.innerHTML = ""; ul.hidden = !LS.target || MODE === "core"; pieces.forEach((p, i) => { const li = document.createElement("li"); const b = document.createElement("button"); b.setAttribute("aria-pressed", String(LS.sel === p)); b.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}`; b.onclick = () => selectPiece(LS.sel === p ? null : p); li.appendChild(b); ul.appendChild(li); }); }
+function renderPieceChips() { const ul = document.getElementById("pchips"); ul.innerHTML = ""; ul.hidden = !LS.target || MODE === "core"; pieces.forEach((p, i) => { const li = document.createElement("li"); const b = document.createElement("button"); b.dir = "ltr"; b.setAttribute("aria-pressed", String(LS.sel === p)); b.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}`; b.onclick = () => selectPiece(LS.sel === p ? null : p); li.appendChild(b); ul.appendChild(li); }); }
 function pickLock(e) { ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(ndc, cam); const hits = ray.intersectObject(lock, true); for (const h of hits) { if (h.object.isLine || h.object.isPoints || !h.object.visible) continue; if (h.object.userData.sub) return { sub: h.object.userData.sub }; if (h.object.userData.piece) return { piece: h.object.userData.piece }; if (h.object.userData.lockBody) return { body: true }; } return null; }
 const _lw = new THREE.Vector3();
 

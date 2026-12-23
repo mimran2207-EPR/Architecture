@@ -327,6 +327,7 @@ const FACTS = {
   bff: [["שרת ביניים", "BFF", "שרת הביניים של המערכת."], ["נקודת כניסה", "Entry door", "נקודת הכניסה של הבקשות מהדפדפן."], ["סשן בזיכרון השרת", "Session · Memory", "בניסוי, הסשן נשמר בזיכרון השרת."]],
   payer: [["שירות פנימי", "Internal service", "שירות משלמים פנימי."], ["תשע פעולות קריאה", "Read · 9", "תשע פעולות קריאה. הן מוצעות."]],
   admin: [["ניהול זהויות", "Identity", "ניהול זהויות, לשימוש התמיכה."], ["אפיון בלבד", "Spec only", "הרכיב נמצא באפיון בלבד."], ["הרשאות פתוחות", "Open item", "נושא ההרשאות עדיין פתוח."]],
+  id: [["זיהוי", "Identification", "שירות הזהות מטפל בזיהוי."], ["קוד חד־פעמי", "OTP", "שירות הזהות מטפל בקוד החד־פעמי."], ["חתימה", "Signing", "שירות הזהות חותם."], ["אסימון שירות", "Service token", "שירות הזהות מנפיק אסימוני שירות."], ["אסימון משתמש", "User token", "שירות הזהות מנפיק אסימוני משתמש."]],
   sql: [["מסד הרשות", "SQL Server", "מסד הנתונים של הרשות."], ["מטמון נפרד", "Redis", "מטמון נפרד מהמסד. מטמון המשלמים הוא בגדר הצעה."]],
   pg: [["זהויות והרשאות", "PostgreSQL", "הזהויות וההרשאות נשמרות במסד."], ["אתגרים וסשנים", "Redis", "האתגרים והסשנים נשמרים ברדיס."]],
   comm: [["אימות אסימון שירות", "Service token", "מאמת את אסימון השירות."], ["שליחה", "Send", "שולח את ההודעה דרך הספקים החיצוניים."], ["שמירת ניסיון", "Attempt log", "הניסיון נשמר במסד נפרד לוגית."]],
@@ -426,7 +427,7 @@ function linkPoints(L) { const a = L.a.g.position, b = L.b.g.position, sa = L.a.
 // state
 const LS = { open: 0, target: 0, sel: null };
 const plb = document.createElement("div"); plb.id = "plabels"; document.body.appendChild(plb);
-pieces.forEach((p, i) => { const d = document.createElement("div"); d.className = "lb tile"; d.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}<small>${SYS[p.k][1]}</small>`; d.onclick = () => { if (LS.target < 0.5) { openLock(true); return; } selectPiece(LS.sel === p ? null : p); }; plb.appendChild(d); p.lb = d; if (p.k === "id") { d.classList.add("key"); d.insertAdjacentHTML("beforeend", "<i>כניסה פנימה</i>"); } });
+pieces.forEach((p, i) => { const d = document.createElement("div"); d.className = "lb tile"; d.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}<small>${SYS[p.k][1]}</small>`; d.onclick = () => { if (LS.target < 0.5) { openLock(true); return; } selectPiece(LS.sel === p ? null : p); }; plb.appendChild(d); p.lb = d; if (p.k === "id") { d.classList.add("key"); } });
 function lockView() { const d = 10.9 * Math.max(1, 1.67 / (innerWidth / innerHeight)); const w = lock.localToWorld(new THREE.Vector3(0, small() ? 0.75 : 1.18, 0.35)); return { tgt: [w.x, w.y, w.z], dist: small() ? 16 : d }; }
 function closedView() { const w = lock.localToWorld(new THREE.Vector3(0, 0.55, 0)); return { tgt: [w.x, w.y, w.z], dist: small() ? 9.5 : 7.2 }; }
 // ---------- one story: lock -> the map of components -> IdentityService is the core pearl ----------
@@ -434,7 +435,7 @@ const N = pieces.length, pad = (i) => String(i + 1).padStart(2, "0"), ID_NO = pa
 let MODE = "lock", coreT = 0; queueMicrotask(() => setText());
 const TXT = {
   closed: { k: `A2W · 15.12.2026 · ${N} COMPONENTS`, h: "מערכת הגבייה העירונית, בתוך מנעול", p: "בתוך המנעול נמצאים תשעת הרכיבים של המערכת. פתחו אותו כדי לראות את מפת הגישה והתלויות.", hint: "DRAG · SCROLL · CLICK THE LOCK" },
-  open: { h: "מפת המערכת", p: "מפת גישה ותלויות, 15 בדצמבר 2026. לחצו על רכיב כדי לראות את הפרטים ואת הקשרים שלו. לחיצה על IdentityService נכנסת פנימה.", hint: "CLICK A COMPONENT" },
+  open: { h: "מפת המערכת", p: "מפת גישה ותלויות, 15 בדצמבר 2026. לחצו על רכיב כדי לראות את הפרטים ואת הקשרים שלו.", hint: "CLICK A COMPONENT" },
   core: { h: "IdentityService", p: "רכיב " + ID_NO + " מבפנים: זיהוי, קוד חד־פעמי וחתימה, והנפקת אסימוני שירות ומשתמש. לחצו על פלח כדי לקרוא עליו.", hint: "DRAG · CLICK A LAYER" },
 };
 function setText() { const st = MODE === "core" ? "core" : LS.target > 0.5 ? "open" : "closed"; const x = TXT[st]; const cr = document.getElementById("crumb"); cr.classList.toggle("he", st !== "closed"); const sel = st === "open" && LS.sel ? LS.sel : null;
@@ -505,14 +506,13 @@ function faceTexture(sd, num, gold) {
 }
 const FACE_GEO = new THREE.PlaneGeometry(0.3, 0.18);
 function selectPiece(p) {
-  if (p && p.k === "id") { enterCore(); return; }
   if (LS.sel && LS.sel !== p) clearSubs(LS.sel);
   LS.sel = p; document.body.classList.toggle("pieceopen", !!p); renderPieceChips();
   if (!p) { if (LS.target) camTo(lockView(), 1.2); showPiece(null); setText(); return; }
   // its sub-parts: small glass chips fanned around it, each with its own label
   const list = SUBS[p.k] || []; p.subs = list.map((sd, j) => { const g = new THREE.Group(); p.g.add(g); const m = new THREE.Mesh(new RoundedBoxGeometry(0.31, 0.19, 0.045, 3, 0.03), tileMat(p.k)); m.material.emissiveIntensity = 1.2; g.add(m); const face = new THREE.Mesh(FACE_GEO, new THREE.MeshBasicMaterial({ map: faceTexture(sd, j + 1, p.k === "id"), transparent: true, toneMapped: false })); face.position.z = 0.0235; face.renderOrder = 2; g.add(face); g.scale.setScalar(0.001); const d = document.createElement("div"); d.className = "lb sub"; d.innerHTML = `${sd[0]}<small>${sd[1]}</small>`; plb.appendChild(d); const s = { g, m, face, lb: d, sd, j, n: list.length, t: 0 }; m.userData.sub = { p, s }; face.userData.sub = { p, s }; d.onclick = () => { p.subs.forEach((q) => (q.on = q === s)); showPiece(p, sd); }; return s; });
   showPiece(p); setText();
-  const n = p.subs.length, rows = n ? subGrid(n).rows : 0; const wp = new THREE.Vector3(); lock.localToWorld(wp.set(small() ? 0 : -0.62, SEL_AT.y + 0.42 - (0.66 + rows * ROW) * 0.62, SEL_AT.z)); camTo({ tgt: [wp.x, wp.y, wp.z], dist: small() ? 8.6 : 6.9 }, 1.3);
+  const n = p.subs.length, rows = n ? subGrid(n).rows : 0; const wp = new THREE.Vector3(); lock.localToWorld(wp.set(small() ? 0 : -0.62, SEL_AT.y + 0.42 - (0.66 + rows * ROW) * 0.62, SEL_AT.z)); camTo({ tgt: [wp.x, wp.y, wp.z], dist: small() ? 8.6 + Math.max(0, rows - 3) * 1.9 : 6.9 + Math.max(0, rows - 2) * 1.5 }, 1.3);
 }
 function showPiece(p, sub) { if (!p) { panel.classList.remove("on"); return; } const [n, term, desc] = SYS[p.k]; document.getElementById("plv").textContent = sub ? `${String(pieces.indexOf(p) + 1).padStart(2, "0")} · ${n}` : `${String(pieces.indexOf(p) + 1).padStart(2, "0")} / ${pad(N - 1)}`; document.getElementById("pt").innerHTML = sub ? `${sub[0]}<small>${sub[1]}</small>` : `${n}<small>${term}</small>`; document.getElementById("pd").textContent = sub ? sub[2] : desc; panel.classList.add("on"); }
 function renderPieceChips() { const ul = document.getElementById("pchips"); ul.innerHTML = ""; ul.hidden = !LS.target || MODE === "core"; pieces.forEach((p, i) => { const li = document.createElement("li"); const b = document.createElement("button"); b.dir = "ltr"; b.setAttribute("aria-pressed", String(LS.sel === p)); b.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b>${SYS[p.k][0]}`; b.onclick = () => selectPiece(LS.sel === p ? null : p); li.appendChild(b); ul.appendChild(li); }); }
